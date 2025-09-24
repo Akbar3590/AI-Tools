@@ -1,0 +1,13 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  background-color: #fff;
+}
+
+#output .alert {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  border-radius: 8px;
+}

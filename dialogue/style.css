@@ -1,0 +1,84 @@
+/* // Tool built for https://freeaitoolsonline.com/ */
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  background: #fff;
+  padding: 2rem;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #0d6efd;
+  font-weight: 600;
+}
+
+.tool-section {
+  max-width: 900px;
+  margin: auto;
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 16px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.06);
+}
+
+label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+input.form-control {
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 1rem;
+}
+
+button.btn-primary {
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font-weight: 500;
+  background-color: #0d6efd;
+  border: none;
+}
+
+button.btn-primary:hover {
+  background-color: #0b5ed7;
+}
+
+.output-box {
+  white-space: pre-wrap;
+  background: #ffffff;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  min-height: 150px;
+}
+
+.info-card {
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  margin-top: 2rem;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.04);
+}
+
+.info-card i {
+  font-size: 2rem;
+  color: #0d6efd;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+@media (max-width: 576px) {
+  .tool-section {
+    padding: 1rem;
+  }
+
+  button.btn-primary {
+    width: 100%;
+  }
+}

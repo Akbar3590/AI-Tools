@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Comments to Code Automatically - AI Code Documentation Tool</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Automatically add intelligent comments to your code using AI. Supports multiple programming languages and generates comprehensive documentation.">
+    <meta name="keywords" content="code comments, AI documentation, automatic commenting, code analysis, programming tools, code documentation">
+    <meta name="author" content="Free AI Tools Online">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Add Comments to Code Automatically - AI Code Documentation Tool">
+    <meta property="og:description" content="Automatically add intelligent comments to your code using AI. Supports multiple programming languages.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://freeaitoolsonline.com/add-comments-to-code">
+    <meta property="og:site_name" content="Free AI Tools Online">
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Add Comments to Code Automatically - AI Code Documentation Tool">
+    <meta name="twitter:description" content="Automatically add intelligent comments to your code using AI. Supports multiple programming languages.">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Override Fetch Script -->
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="text-center mb-4">
+        <h2 class="display-4 fw-bold text-gradient mb-3">Add Comments to Code Automatically</h2>
+        <p class="lead text-muted">Transform your code with intelligent AI-generated comments and documentation.<br>Supports multiple programming languages and coding styles.</p>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container-fluid px-3">
+        <div class="main-content-wrapper">
+            <!-- Left Panel - Code Input -->
+            <div class="code-input-panel">
+                <div class="input-card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="bi bi-code-slash me-2"></i>Your Code
+                        </h5>
+                        <div class="header-actions">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="clearCode">
+                                <i class="bi bi-trash me-1"></i>Clear
+                            </button>
+                            <button type="button" class="btn btn-outline-info btn-sm" id="loadSample">
+                                <i class="bi bi-file-code me-1"></i>Load Sample
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body p-0">
+                        <!-- Language and Style Selection -->
+                        <div class="code-options">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="languageSelect" class="form-label">Programming Language</label>
+                                    <select class="form-select" id="languageSelect">
+                                        <option value="javascript">JavaScript</option>
+                                        <option value="python">Python</option>
+                                        <option value="java">Java</option>
+                                        <option value="cpp">C++</option>
+                                        <option value="csharp">C#</option>
+                                        <option value="php">PHP</option>
+                                        <option value="ruby">Ruby</option>
+                                        <option value="go">Go</option>
+                                        <option value="rust">Rust</option>
+                                        <option value="typescript">TypeScript</option>
+                                        <option value="swift">Swift</option>
+                                        <option value="kotlin">Kotlin</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="commentStyle" class="form-label">Comment Style</label>
+                                    <select class="form-select" id="commentStyle">
+                                        <option value="detailed">Detailed Explanations</option>
+                                        <option value="concise">Concise & Clear</option>
+                                        <option value="beginner">Beginner-Friendly</option>
+                                        <option value="professional">Professional Documentation</option>
+                                        <option value="inline">Inline Comments Only</option>
+                                        <option value="block">Block Comments Only</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="commentLevel" class="form-label">Comment Level</label>
+                                    <select class="form-select" id="commentLevel">
+                                        <option value="minimal">Minimal</option>
+                                        <option value="moderate" selected>Moderate</option>
+                                        <option value="comprehensive">Comprehensive</option>
+                                        <option value="verbose">Verbose</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Code Input Area -->
+                        <div class="code-input-container">
+                            <textarea 
+                                id="codeInput" 
+                                class="form-control code-textarea" 
+                                placeholder="Paste your code here or click 'Load Sample' to see an example..."
+                                rows="20"
+                                spellcheck="false"
+                            ></textarea>
+                            <div class="code-stats">
+                                <span id="lineCount">Lines: 0</span>
+                                <span id="charCount">Characters: 0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="additional-options">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="includeDocstrings" checked>
+                                    <label class="form-check-label" for="includeDocstrings">
+                                        Include Function Documentation
+                                    </label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="explainComplexLogic" checked>
+                                    <label class="form-check-label" for="explainComplexLogic">
+                                        Explain Complex Logic
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-lg" id="generateComments">
+                                <i class="bi bi-magic me-2"></i>Generate Comments
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Commented Code Output -->
+            <div class="code-output-panel">
+                <div class="output-card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="bi bi-file-text me-2"></i>Commented Code
+                        </h5>
+                        <div class="header-actions">
+                            <button type="button" class="btn btn-outline-success btn-sm" id="copyCode" disabled>
+                                <i class="bi bi-clipboard me-1"></i>Copy Code
+                            </button>
+                            <button type="button" class="btn btn-outline-primary btn-sm" id="downloadCode" disabled>
+                                <i class="bi bi-download me-1"></i>Download
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body p-0">
+                        <!-- Output Display -->
+                        <div class="output-container" id="outputContainer">
+                            <div class="output-placeholder">
+                                <i class="bi bi-file-code display-1 text-muted mb-3"></i>
+                                <h5 class="text-muted">AI-Generated Comments</h5>
+                                <p class="text-muted">Your code with intelligent comments will appear here</p>
+                                <div class="placeholder-features">
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        Function documentation
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        Variable explanations
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        Logic flow descriptions
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        Best practice suggestions
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Code Output Area (Hidden initially) -->
+                        <div class="code-output-container d-none" id="codeOutputContainer">
+                            <pre><code id="codeOutput" class="language-javascript"></code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer d-none" id="outputFooter">
+                        <div class="output-stats">
+                            <span id="outputLineCount">Lines: 0</span>
+                            <span id="outputCharCount">Characters: 0</span>
+                            <span id="commentsAdded">Comments Added: 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features-section mt-5">
+        <div class="container">
+            <div class="features-card">
+                <div class="features-header text-center mb-4">
+                    <h3 class="features-title">
+                        <i class="bi bi-stars text-warning me-2"></i>Powerful Features
+                    </h3>
+                    <p class="features-subtitle">Everything you need for intelligent code documentation</p>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-translate"></i>
+                            </div>
+                            <h6 class="feature-title">Multi-Language Support</h6>
+                            <p class="feature-description">Supports 12+ programming languages including JavaScript, Python, Java, C++, and more.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-gear"></i>
+                            </div>
+                            <h6 class="feature-title">Customizable Styles</h6>
+                            <p class="feature-description">Choose from detailed, concise, beginner-friendly, or professional comment styles.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-brain"></i>
+                            </div>
+                            <h6 class="feature-title">AI-Powered Analysis</h6>
+                            <p class="feature-description">Advanced AI understands code context and generates meaningful, accurate comments.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-download"></i>
+                            </div>
+                            <h6 class="feature-title">Export & Share</h6>
+                            <p class="feature-description">Copy to clipboard or download your commented code in the original format.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Features -->
+                <div class="row g-4 mt-3">
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <h6 class="info-title">
+                                <i class="bi bi-lightbulb text-warning me-2"></i>What Gets Commented
+                            </h6>
+                            <ul class="info-list">
+                                <li>Function and method descriptions</li>
+                                <li>Variable purpose and usage</li>
+                                <li>Complex algorithm explanations</li>
+                                <li>Loop and condition logic</li>
+                                <li>Error handling explanations</li>
+                                <li>Performance considerations</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <h6 class="info-title">
+                                <i class="bi bi-shield-check text-success me-2"></i>Best Practices
+                            </h6>
+                            <ul class="info-list">
+                                <li>Follows language-specific conventions</li>
+                                <li>Maintains code readability</li>
+                                <li>Provides context without redundancy</li>
+                                <li>Explains the "why" not just "what"</li>
+                                <li>Includes examples where helpful</li>
+                                <li>Suggests improvements when applicable</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Modal -->
+    <div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center py-4">
+                    <div class="spinner-border text-primary mb-3" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <h5 id="loadingText">Analyzing your code...</h5>
+                    <p class="text-muted mb-0">AI is generating intelligent comments for your code</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="notificationToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                <strong class="me-auto">Success</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Operation completed successfully!
+            </div>
+        </div>
+    </div>
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Add Comments to Code Automatically",
+        "description": "Automatically add intelligent comments to your code using AI. Supports multiple programming languages and generates comprehensive documentation.",
+        "url": "https://freeaitoolsonline.com/add-comments-to-code",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Free AI Tools Online"
+        },
+        "featureList": [
+            "Multi-language support",
+            "AI-powered code analysis",
+            "Customizable comment styles",
+            "Function documentation",
+            "Export and download options"
+        ]
+    }
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Prism.js for syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+

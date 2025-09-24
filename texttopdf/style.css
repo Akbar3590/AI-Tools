@@ -1,0 +1,45 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+/* Dashed Upload Box (not used here but reusable) */
+.upload-box {
+  background: linear-gradient(to bottom, #f9f9f9, #f1f1f1);
+  border: 2px dashed #0d6efd;
+  transition: background 0.3s ease-in-out;
+}
+
+.upload-box:hover {
+  background: #e8f0ff;
+  cursor: pointer;
+}
+
+/* Button Styling */
+.btn-primary {
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+}
+.btn-success {
+  border-radius: 8px;
+}
+
+/* Page Styling */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+h2 {
+  font-weight: 600;
+  color: #0d6efd;
+}
+
+label {
+  font-weight: 500;
+}
+
+textarea.form-control {
+  resize: vertical;
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: 10px;
+}

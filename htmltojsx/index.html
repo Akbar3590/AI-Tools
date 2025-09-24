@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML to JSX Converter - Free Online Tool</title>
+    <meta name="description" content="Convert HTML code into JSX format instantly with our free HTML to JSX Converter. Perfect for React developers to quickly transform HTML markup into JSX syntax.">
+    <meta name="keywords" content="HTML to JSX, JSX Converter, HTML to React, free tool, convert HTML code, React development">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Schema.org for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "HTML to JSX Converter",
+        "operatingSystem": "Any",
+        "applicationCategory": "DeveloperApplication",
+        "description": "Free HTML to JSX Converter tool for React developers to instantly transform HTML code into JSX syntax.",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Tool built for https://freeaitoolsonline.com/ -->
+
+    <section class="py-4 px-3 px-md-4">
+        <h2 class="mb-2 text-center text-primary fw-bold">HTML to JSX Converter</h2>
+        <p class="text-center text-dark mb-4 fw-bold">Quickly transform your HTML into clean React JSX code in seconds.</p>
+        <br>
+
+
+        <!-- Input Section -->
+        <div class="row g-4">
+            <div class="col-12 col-lg-6">
+                <label for="htmlInput" class="form-label">Enter HTML Code</label>
+                <textarea id="htmlInput" class="form-control" rows="12" placeholder="Paste your HTML code here..."></textarea>
+            </div>
+            <div class="col-12 col-lg-6">
+                <label for="jsxOutput" class="form-label">JSX Output</label>
+                <textarea id="jsxOutput" class="form-control" rows="12" readonly placeholder="Your JSX code will appear here..."></textarea>
+            </div>
+        </div>
+
+        <!-- Loader -->
+        <div class="d-flex justify-content-center">
+            <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="mt-4 d-flex flex-wrap gap-2 justify-content-center">
+            <button id="convertBtn" class="btn btn-primary btn-rounded px-4">Convert to JSX</button>
+            <button id="copyBtn" class="btn btn-success btn-rounded px-4">Copy JSX</button>
+            <button id="clearBtn" class="btn btn-secondary btn-rounded px-4">Clear</button>
+        </div>
+    </section>
+
+    <!-- Tips and Tricks section -->
+    <section class="tips-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Check Class Names</h5>
+                            <p class="card-text">Remember that in JSX, "class" becomes "className". Ensure your HTML code is updated before using it in React.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Self-Closing Tags</h5>
+                            <p class="card-text">In JSX, some tags like img, input, and br need to be self-closed with a slash (/).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Use Curly Braces</h5>
+                            <p class="card-text">When inserting JavaScript variables or expressions, use curly braces inside JSX for dynamic values.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use section -->
+    <section class="how-to-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+                    <div class="card how-to-card">
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <h5>Paste HTML</h5>
+                                            <p>Copy your HTML code and paste it into the left-hand input box.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <h5>Click Convert</h5>
+                                            <p>Press the convert button to transform your HTML into JSX syntax.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">3</div>
+                                        <div class="step-content">
+                                            <h5>Copy JSX</h5>
+                                            <p>Use the copy button to copy your JSX output and paste it directly into your React project.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">4</div>
+                                        <div class="step-content">
+                                            <h5>Modify & Use</h5>
+                                            <p>Make any necessary modifications to your JSX code before using it in your application.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

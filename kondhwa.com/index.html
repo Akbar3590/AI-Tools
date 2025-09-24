@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix Pro - Computer Repair & Services</title>
+    <meta name="description" content="Professional computer repair and IT services. Expert laptop repair, virus removal, networking solutions, and tech accessories in your local area.">
+    
+    <!-- External Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Dark mode variables */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --accent-color: #3b82f6;
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1f2937;
+            --bg-secondary: #111827;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --border-color: #374151;
+            --accent-color: #60a5fa;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% {
+                transform: translate3d(0,0,0);
+            }
+            40%, 43% {
+                transform: translate3d(0,-30px,0);
+            }
+            70% {
+                transform: translate3d(0,-15px,0);
+            }
+            90% {
+                transform: translate3d(0,-4px,0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .animate-bounce-custom {
+            animation: bounce 2s infinite;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+        
+        /* Hero gradient background */
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        /* Service card hover effects */
+        .service-card {
+            transition: all 0.3s ease;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        /* Chat widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chat-popup {
+            width: 300px;
+            height: 400px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: none;
+        }
+        
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: var(--accent-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Testimonial slider */
+        .testimonial-slider {
+            overflow: hidden;
+        }
+        
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        /* FAQ accordion */
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-content {
+            max-height: 200px;
+        }
+        
+        /* Price estimator */
+        .price-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        /* Form styles */
+        .form-input {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        
+        .form-input:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Mobile responsive adjustments */
+        @media (max-width: 768px) {
+            .chat-popup {
+                width: 280px;
+                height: 350px;
+            }
+            
+            .scroll-top {
+                bottom: 70px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 bg-white dark:bg-gray-900 shadow-md transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-laptop text-2xl text-blue-600 mr-2"></i>
+                    <h1 class="text-xl font-bold text-gray-800 dark:text-white">TechFix Pro</h1>
+                </div>
+                
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 transition-colors">About</a>
+                    <a href="#services" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 transition-colors">Services</a>
+                    <a href="#products" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 transition-colors">Products</a>
+                    <a href="#testimonials" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 transition-colors">Reviews</a>
+                    <a href="#contact" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 transition-colors">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:inline"></i>
+                    </button>
+                    <button class="md:hidden p-2" id="mobile-menu-btn">
+                        <i class="fas fa-bars text-gray-800 dark:text-white"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="md:hidden hidden mt-4 pb-4" id="mobile-menu">
+                <a href="#home" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Home</a>
+                <a href="#about" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">About</a>
+                <a href="#services" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Services</a>
+                <a href="#products" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Products</a>
+                <a href="#testimonials" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Reviews</a>
+                <a href="#contact" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center justify-center text-white relative overflow-hidden">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="animate-fade-in-up">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Expert Computer Repair <br>
+                    <span class="text-yellow-300">& IT Services</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">
+                    Fast, Reliable, and Affordable Tech Solutions for Your Business & Home
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <a href="#contact" class="bg-yellow-400 text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-yellow-300 transition-colors">
+                        Get Free Quote
+                    </a>
+                    <a href="#services" class="border-2 border-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-gray-900 transition-colors">
+                        View Services
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating icons animation -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <i class="fas fa-laptop absolute top-20 left-10 text-4xl opacity-20 animate-bounce-custom"></i>
+            <i class="fas fa-mobile-alt absolute top-40 right-20 text-3xl opacity-20 animate-bounce-custom" style="animation-delay: 0.5s;"></i>
+            <i class="fas fa-desktop absolute bottom-40 left-20 text-3xl opacity-20 animate-bounce-custom" style="animation-delay: 1s;"></i>
+            <i class="fas fa-tablet-alt absolute bottom-20 right-10 text-4xl opacity-20 animate-bounce-custom" style="animation-delay: 1.5s;"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">About TechFix Pro</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Your trusted technology partner since 2015</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Our Mission</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        At TechFix Pro, we're dedicated to providing exceptional computer repair and IT services to individuals and businesses. 
+                        Our expert technicians bring years of experience and cutting-edge knowledge to solve your technology challenges quickly and efficiently.
+                    </p>
+                    
+                    <div class="grid grid-cols-3 gap-6 mt-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">500+</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-300">Happy Customers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">8+</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-300">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">24/7</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-300">Support Available</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-700 p-8 rounded-lg shadow-lg">
+                    <h4 class="text-xl font-bold mb-4">Why Choose Us?</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Certified and experienced technicians</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Same-day service available</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Warranty on all repairs</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Competitive pricing</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span>Free diagnostic & consultation</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Our Services</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Comprehensive technology solutions for all your needs</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="services-grid">
+                <!-- Services will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Estimator -->
+    <section id="price-estimator" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto bg-white dark:bg-gray-700 rounded-lg shadow-lg p-8">
+                <h3 class="text-3xl font-bold text-center mb-8">Service Price Estimator</h3>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Select Service Type:</label>
+                        <select id="service-type" class="form-input w-full p-3 rounded-lg">
+                            <option value="">Choose a service...</option>
+                            <option value="50">Laptop Repair</option>
+                            <option value="40">Desktop Repair</option>
+                            <option value="30">Virus Removal</option>
+                            <option value="60">Data Recovery</option>
+                            <option value="35">Software Installation</option>
+                            <option value="45">Hardware Upgrade</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Issue Complexity:</label>
+                        <select id="complexity" class="form-input w-full p-3 rounded-lg">
+                            <option value="1">Simple (1x)</option>
+                            <option value="1.5">Moderate (1.5x)</option>
+                            <option value="2">Complex (2x)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="urgent-service" class="mr-2">
+                            <span>Urgent Service (+$20)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-lg font-medium mb-2">Estimated Cost:</div>
+                        <div id="estimated-price" class="price-display">$0</div>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mt-2">*Final price may vary based on actual diagnosis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Tech Products & Accessories</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Quality hardware and accessories for all your tech needs</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="products-grid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Booking -->
+    <section id="booking" class="py-20 bg-blue-600 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto text-center">
+                <h3 class="text-3xl font-bold mb-8">Book Your Appointment</h3>
+                <p class="text-xl mb-8 opacity-90">Schedule a convenient time for our expert technicians to help you</p>
+                
+                <form id="appointment-form" class="bg-white text-gray-900 p-8 rounded-lg shadow-lg">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <input type="text" id="booking-name" placeholder="Your Name" class="form-input w-full p-3 rounded-lg" required>
+                        </div>
+                        <div>
+                            <input type="email" id="booking-email" placeholder="Email Address" class="form-input w-full p-3 rounded-lg" required>
+                        </div>
+                        <div>
+                            <input type="tel" id="booking-phone" placeholder="Phone Number" class="form-input w-full p-3 rounded-lg" required>
+                        </div>
+                        <div>
+                            <select id="booking-service" class="form-input w-full p-3 rounded-lg" required>
+                                <option value="">Select Service</option>
+                                <option value="laptop-repair">Laptop Repair</option>
+                                <option value="desktop-repair">Desktop Repair</option>
+                                <option value="virus-removal">Virus Removal</option>
+                                <option value="data-recovery">Data Recovery</option>
+                                <option value="software-installation">Software Installation</option>
+                            </select>
+                        </div>
+                        <div>
+                            <input type="date" id="booking-date" class="form-input w-full p-3 rounded-lg" required>
+                        </div>
+                        <div>
+                            <select id="booking-time" class="form-input w-full p-3 rounded-lg" required>
+                                <option value="">Select Time</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <textarea id="booking-message" placeholder="Describe your issue..." class="form-input w-full p-3 rounded-lg h-24"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="mt-6 bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Book Appointment
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">What Our Customers Say</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Real feedback from satisfied clients</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="testimonial-slider relative">
+                    <div class="testimonial-track" id="testimonial-track">
+                        <!-- Testimonials will be dynamically loaded here -->
+                    </div>
+                </div>
+                
+                <div class="flex justify-center mt-8 space-x-4">
+                    <button id="prev-testimonial" class="bg-blue-600 text-white p-3 rounded-full hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="next-testimonial" class="bg-blue-600 text-white p-3 rounded-full hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Find answers to common questions</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto" id="faq-container">
+                <!-- FAQ items will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Latest Tech Tips & News</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Stay updated with the latest in technology</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="blog-grid">
+                <!-- Blog posts will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="py-16 bg-blue-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-3xl font-bold mb-4">Stay Updated</h3>
+            <p class="text-xl mb-8 opacity-90">Subscribe to our newsletter for tech tips and special offers</p>
+            
+            <div class="max-w-md mx-auto">
+                <form id="newsletter-form" class="flex">
+                    <input type="email" id="newsletter-email" placeholder="Enter your email" class="flex-1 p-3 rounded-l-lg text-gray-900" required>
+                    <button type="submit" class="bg-yellow-400 text-gray-900 px-6 py-3 rounded-r-lg font-semibold hover:bg-yellow-300 transition-colors">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Get In Touch</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Ready to fix your tech problems? Contact us today!</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div>
+                    <div class="bg-white dark:bg-gray-700 p-8 rounded-lg shadow-lg mb-8">
+                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-blue-600 mr-4"></i>
+                                <span>123 Tech Street, Digital City, TC 12345</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-blue-600 mr-4"></i>
+                                <span>(555) 123-4567</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-blue-600 mr-4"></i>
+                                <span>info@techfixpro.com</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="text-xl font-bold mb-4">Business Hours</h4>
+                            <div class="space-y-2 text-gray-600 dark:text-gray-300">
+                                <div class="flex justify-between">
+                                    <span>Monday - Friday:</span>
+                                    <span>9:00 AM - 6:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Saturday:</span>
+                                    <span>10:00 AM - 4:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Sunday:</span>
+                                    <span>Closed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Google Maps Embed -->
+                    <div class="bg-gray-300 h-64 rounded-lg flex items-center justify-center">
+                        <p class="text-gray-600">Interactive Map Location</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <form id="contact-form" class="bg-white dark:bg-gray-700 p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6">Send us a Message</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <input type="text" id="contact-name" placeholder="Your Name" class="form-input w-full p-3 rounded-lg" required>
+                                <input type="email" id="contact-email" placeholder="Email Address" class="form-input w-full p-3 rounded-lg" required>
+                            </div>
+                            <input type="text" id="contact-subject" placeholder="Subject" class="form-input w-full p-3 rounded-lg" required>
+                            <textarea id="contact-message" placeholder="Your Message" class="form-input w-full p-3 rounded-lg h-32" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="mt-6 bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-laptop text-2xl text-blue-400 mr-2"></i>
+                        <h3 class="text-xl font-bold">TechFix Pro</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">Your trusted technology partner for all computer repair and IT service needs.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><span class="text-gray-400">Laptop Repair</span></li>
+                        <li><span class="text-gray-400">Virus Removal</span></li>
+                        <li><span class="text-gray-400">Data Recovery</span></li>
+                        <li><span class="text-gray-400">Network Setup</span></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope mr-2"></i> info@techfixpro.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> 123 Tech Street</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 TechFix Pro. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div id="chat-popup" class="chat-popup">
+            <div class="bg-blue-600 text-white p-4 rounded-t-lg flex justify-between items-center">
+                <h4 class="font-semibold">Live Chat Support</h4>
+                <button id="close-chat" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-4 flex-1 overflow-y-auto" id="chat-messages">
+                <div class="mb-4">
+                    <div class="bg-gray-200 dark:bg-gray-600 p-3 rounded-lg mb-2">
+                        <p class="text-sm">Hi! How can we help you today?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t">
+                <div class="flex">
+                    <input type="text" id="chat-input" placeholder="Type your message..." class="flex-1 p-2 border rounded-l-lg text-sm">
+                    <button id="send-chat" class="bg-blue-600 text-white px-4 py-2 rounded-r-lg hover:bg-blue-700">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button id="chat-toggle" class="bg-blue-600 text-white w-16 h-16 rounded-full shadow-lg hover:bg-blue-700 transition-colors flex items-center justify-center">
+            <i class="fas fa-comment text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Data Storage
+        const servicesData = [
+            {
+                icon: 'fas fa-laptop',
+                title: 'Laptop Repair',
+                description: 'Complete laptop diagnostics, screen replacement, keyboard repair, and hardware upgrades.',
+                price: 'From $50'
+            },
+            {
+                icon: 'fas fa-desktop',
+                title: 'Desktop Repair',
+                description: 'Motherboard repair, power supply replacement, RAM upgrades, and system optimization.',
+                price: 'From $40'
+            },
+            {
+                icon: 'fas fa-shield-virus',
+                title: 'Virus Removal',
+                description: 'Complete malware removal, antivirus installation, and system security enhancement.',
+                price: 'From $30'
+            },
+            {
+                icon: 'fas fa-hdd',
+                title: 'Data Recovery',
+                description: 'Professional data recovery from damaged drives, deleted files, and corrupted systems.',
+                price: 'From $60'
+            },
+            {
+                icon: 'fas fa-cogs',
+                title: 'Software Installation',
+                description: 'Operating system installation, software setup, driver updates, and system configuration.',
+                price: 'From $35'
+            },
+            {
+                icon: 'fas fa-network-wired',
+                title: 'Network Setup',
+                description: 'WiFi setup, network troubleshooting, router configuration, and connectivity issues.',
+                price: 'From $45'
+            }
+        ];
+
+        const productsData = [
+            {
+                name: 'Wireless Mouse',
+                price: '$25',
+                category: 'Accessories',
+                description: 'Ergonomic wireless mouse with precision tracking'
+            },
+            {
+                name: 'Mechanical Keyboard',
+                price: '$89',
+                category: 'Accessories',
+                description: 'RGB backlit mechanical keyboard for gaming and productivity'
+            },
+            {
+                name: 'USB-C Hub',
+                price: '$45',
+                category: 'Adapters',
+                description: 'Multi-port USB-C hub with HDMI, USB 3.0, and charging'
+            },
+            {
+                name: 'External SSD',
+                price: '$120',
+                category: 'Storage',
+                description: '1TB portable SSD with high-speed data transfer'
+            },
+            {
+                name: 'Wireless Router',
+                price: '$89',
+                category: 'Networking',
+                description: 'Dual-band WiFi 6 router for fast internet connectivity'
+            },
+            {
+                name: 'Laptop Stand',
+                price: '$35',
+                category: 'Accessories',
+                description: 'Adjustable aluminum laptop stand for ergonomic positioning'
+            },
+            {
+                name: 'Webcam HD',
+                price: '$65',
+                category: 'Accessories',
+                description: '1080p HD webcam with auto-focus and noise reduction'
+            },
+            {
+                name: 'Cable Management',
+                price: '$15',
+                category: 'Organization',
+                description: 'Complete cable management solution for clean desk setup'
+            }
+        ];
+
+        const testimonialsData = [
+            {
+                name: 'Sarah Johnson',
+                rating: 5,
+                text: 'Excellent service! They fixed my laptop screen in just 2 hours. Professional and affordable.',
+                service: 'Laptop Screen Repair'
+            },
+            {
+                name: 'Mike Chen',
+                rating: 5,
+                text: 'Great experience with virus removal. My computer is running like new again. Highly recommend!',
+                service: 'Virus Removal'
+            },
+            {
+                name: 'Jennifer Davis',
+                rating: 4,
+                text: 'Professional data recovery service. They saved all my important files when I thought they were lost forever.',
+                service: 'Data Recovery'
+            },
+            {
+                name: 'Robert Wilson',
+                rating: 5,
+                text: 'Fast and reliable network setup. They configured my entire home office network perfectly.',
+                service: 'Network Setup'
+            },
+            {
+                name: 'Lisa Anderson',
+                rating: 5,
+                text: 'Outstanding customer service and technical expertise. They explained everything clearly.',
+                service: 'Computer Upgrade'
+            }
+        ];
+
+        const faqData = [
+            {
+                question: 'How long does a typical repair take?',
+                answer: 'Most repairs are completed within 24-48 hours. Simple issues like virus removal or software installation can often be done the same day.'
+            },
+            {
+                question: 'Do you offer a warranty on repairs?',
+                answer: 'Yes, we provide a 90-day warranty on all repairs and 30 days on parts replacement. We stand behind our work.'
+            },
+            {
+                question: 'What are your diagnostic fees?',
+                answer: 'We offer FREE diagnostics for all devices. You only pay if you proceed with the recommended repair.'
+            },
+            {
+                question: 'Do you provide on-site services?',
+                answer: 'Yes, we offer on-site services for businesses and home users within a 20-mile radius for an additional service fee.'
+            },
+            {
+                question: 'What payment methods do you accept?',
+                answer: 'We accept cash, credit cards (Visa, MasterCard, American Express), debit cards, and mobile payments (Apple Pay, Google Pay).'
+            },
+            {
+                question: 'Can you recover data from a completely dead hard drive?',
+                answer: 'In many cases, yes. We have specialized equipment and expertise to recover data from failed drives. Success depends on the type and extent of damage.'
+            }
+        ];
+
+        const blogData = [
+            {
+                title: '5 Signs Your Computer Needs Professional Repair',
+                excerpt: 'Learn to identify warning signs that indicate your computer needs expert attention before major problems occur.',
+                date: 'March 15, 2024',
+                category: 'Maintenance Tips'
+            },
+            {
+                title: 'How to Protect Your Data from Ransomware',
+                excerpt: 'Essential security practices to safeguard your important files and prevent costly ransomware attacks.',
+                date: 'March 10, 2024',
+                category: 'Security'
+            },
+            {
+                title: 'SSD vs HDD: Which Storage Option is Right for You?',
+                excerpt: 'Compare the benefits and drawbacks of solid-state drives versus traditional hard drives for your needs.',
+                date: 'March 5, 2024',
+                category: 'Hardware'
+            },
+            {
+                title: 'Optimizing Your Home Network for Better Performance',
+                excerpt: 'Simple tips to improve your WiFi speed and connectivity throughout your home or office.',
+                date: 'February 28, 2024',
+                category: 'Networking'
+            },
+            {
+                title: 'Essential Software Every Computer Should Have',
+                excerpt: 'A curated list of must-have software applications for security, productivity, and maintenance.',
+                date: 'February 20, 2024',
+                category: 'Software'
+            },
+            {
+                title: 'When to Repair vs Replace Your Laptop',
+                excerpt: 'Cost-effective decision making guide to help you determine whether repair or replacement is the better option.',
+                date: 'February 15, 2024',
+                category: 'Decision Guide'
+            }
+        ];
+
+        // DOM Content Loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeWebsite();
+        });
+
+        function initializeWebsite() {
+            // Initialize all components
+            loadServices();
+            loadProducts();
+            loadTestimonials();
+            loadFAQ();
+            loadBlog();
+            initializeThemeToggle();
+            initializeNavigation();
+            initializeScrollEffects();
+            initializePriceEstimator();
+            initializeForms();
+            initializeChatWidget();
+            initializeTestimonialSlider();
+        }
+
+        // Load Services
+        function loadServices() {
+            const servicesGrid = document.getElementById('services-grid');
+            servicesGrid.innerHTML = servicesData.map(service => `
+                <div class="service-card p-6 rounded-lg text-center">
+                    <div class="text-4xl text-blue-600 mb-4">
+                        <i class="${service.icon}"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">${service.title}</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">${service.description}</p>
+                    <div class="text-blue-600 font-semibold text-lg">${service.price}</div>
+                </div>
+            `).join('');
+        }
+
+        // Load Products
+        function loadProducts() {
+            const productsGrid = document.getElementById('products-grid');
+            productsGrid.innerHTML = productsData.map(product => `
+                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-48 bg-gray-200 dark:bg-gray-600 flex items-center justify-center">
+                        <i class="fas fa-cube text-4xl text-gray-400"></i>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-sm text-blue-600 mb-1">${product.category}</div>
+                        <h3 class="font-bold mb-2">${product.name}</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">${product.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-600">${product.price}</span>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load Testimonials
+        function loadTestimonials() {
+            const testimonialTrack = document.getElementById('testimonial-track');
+            testimonialTrack.innerHTML = testimonialsData.map(testimonial => `
+                <div class="w-full flex-shrink-0 px-4">
+                    <div class="bg-white dark:bg-gray-700 p-8 rounded-lg shadow-lg text-center max-w-2xl mx-auto">
+                        <div class="flex justify-center mb-4">
+                            ${Array(testimonial.rating).fill('<i class="fas fa-star text-yellow-400"></i>').join('')}
+                        </div>
+                        <p class="text-lg italic mb-6 text-gray-600 dark:text-gray-300">"${testimonial.text}"</p>
+                        <div class="font-bold text-lg">${testimonial.name}</div>
+                        <div class="text-blue-600 text-sm">${testimonial.service}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load FAQ
+        function loadFAQ() {
+            const faqContainer = document.getElementById('faq-container');
+            faqContainer.innerHTML = faqData.map((faq, index) => `
+                <div class="faq-item bg-white dark:bg-gray-700 rounded-lg mb-4 shadow-sm">
+                    <button class="faq-button w-full p-6 text-left flex justify-between items-center" data-index="${index}">
+                        <span class="font-semibold">${faq.question}</span>
+                        <i class="fas fa-chevron-down transform transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-0">
+                        <p class="text-gray-600 dark:text-gray-300 pb-6">${faq.answer}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add click event listeners to FAQ buttons
+            document.querySelectorAll('.faq-button').forEach(button => {
+                button.addEventListener('click', toggleFAQ);
+            });
+        }
+
+        // Load Blog
+        function loadBlog() {
+            const blogGrid = document.getElementById('blog-grid');
+            blogGrid.innerHTML = blogData.map(post => `
+                <article class="bg-white dark:bg-gray-700 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-48 bg-gray-200 dark:bg-gray-600 flex items-center justify-center">
+                        <i class="fas fa-newspaper text-4xl text-gray-400"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-blue-600 text-sm mb-2">${post.category} • ${post.date}</div>
+                        <h3 class="text-xl font-bold mb-3">${post.title}</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">${post.excerpt}</p>
+                        <a href="#" class="text-blue-600 font-semibold hover:text-blue-700 transition-colors">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Theme Toggle
+        function initializeThemeToggle() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+        }
+
+        // Navigation
+        function initializeNavigation() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('.nav-link, #mobile-menu a');
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Smooth scrolling for navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                    
+                    // Close mobile menu
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Scroll Effects
+        function initializeScrollEffects() {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scroll-top');
+
+            window.addEventListener('scroll', function() {
+                // Navbar background change
+                if (window.scrollY > 50) {
+                    navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                    navbar.style.backdropFilter = 'blur(10px)';
+                } else {
+                    navbar.style.backgroundColor = '';
+                    navbar.style.backdropFilter = '';
+                }
+
+                // Show/hide scroll to top button
+                if (window.scrollY > 300) {
+                    scrollTop.classList.add('visible');
+                } else {
+                    scrollTop.classList.remove('visible');
+                }
+            });
+
+            // Scroll to top functionality
+            scrollTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Price Estimator
+        function initializePriceEstimator() {
+            const serviceType = document.getElementById('service-type');
+            const complexity = document.getElementById('complexity');
+            const urgentService = document.getElementById('urgent-service');
+            const estimatedPrice = document.getElementById('estimated-price');
+
+            function calculatePrice() {
+                const basePrice = parseInt(serviceType.value) || 0;
+                const multiplier = parseFloat(complexity.value) || 1;
+                const urgentFee = urgentService.checked ? 20 : 0;
+                
+                const total = (basePrice * multiplier) + urgentFee;
+                estimatedPrice.textContent = `$${total}`;
+            }
+
+            serviceType.addEventListener('change', calculatePrice);
+            complexity.addEventListener('change', calculatePrice);
+            urgentService.addEventListener('change', calculatePrice);
+        }
+
+        // Forms
+        function initializeForms() {
+            // Contact Form
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('contact-name').value,
+                    email: document.getElementById('contact-email').value,
+                    subject: document.getElementById('contact-subject').value,
+                    message: document.getElementById('contact-message').value,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Store in localStorage
+                const contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+                contacts.push(formData);
+                localStorage.setItem('contacts', JSON.stringify(contacts));
+                
+                alert('Thank you for your message! We will get back to you soon.');
+                contactForm.reset();
+            });
+
+            // Appointment Form
+            const appointmentForm = document.getElementById('appointment-form');
+            appointmentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const appointmentData = {
+                    name: document.getElementById('booking-name').value,
+                    email: document.getElementById('booking-email').value,
+                    phone: document.getElementById('booking-phone').value,
+                    service: document.getElementById('booking-service').value,
+                    date: document.getElementById('booking-date').value,
+                    time: document.getElementById('booking-time').value,
+                    message: document.getElementById('booking-message').value,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Store in localStorage
+                const appointments = JSON.parse(localStorage.getItem('appointments') || '[]');
+                appointments.push(appointmentData);
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+                
+                alert('Appointment booked successfully! We will confirm your appointment via email or phone.');
+                appointmentForm.reset();
+            });
+
+            // Newsletter Form
+            const newsletterForm = document.getElementById('newsletter-form');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('newsletter-email').value;
+                const subscribers = JSON.parse(localStorage.getItem('newsletter-subscribers') || '[]');
+                
+                if (!subscribers.includes(email)) {
+                    subscribers.push(email);
+                    localStorage.setItem('newsletter-subscribers', JSON.stringify(subscribers));
+                    alert('Thank you for subscribing to our newsletter!');
+                } else {
+                    alert('You are already subscribed to our newsletter.');
+                }
+                
+                newsletterForm.reset();
+            });
+
+            // Set minimum date for appointment booking to today
+            const bookingDate = document.getElementById('booking-date');
+            const today = new Date().toISOString().split('T')[0];
+            bookingDate.setAttribute('min', today);
+        }
+
+        // Chat Widget
+        function initializeChatWidget() {
+            const chatToggle = document.getElementById('chat-toggle');
+            const chatPopup = document.getElementById('chat-popup');
+            const closeChat = document.getElementById('close-chat');
+            const chatInput = document.getElementById('chat-input');
+            const sendChat = document.getElementById('send-chat');
+            const chatMessages = document.getElementById('chat-messages');
+
+            chatToggle.addEventListener('click', function() {
+                chatPopup.style.display = chatPopup.style.display === 'none' ? 'flex' : 'none';
+                if (chatPopup.style.display === 'flex') {
+                    chatPopup.style.flexDirection = 'column';
+                }
+            });
+
+            closeChat.addEventListener('click', function() {
+                chatPopup.style.display = 'none';
+            });
+
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    // Add user message
+                    const userMessage = document.createElement('div');
+                    userMessage.className = 'mb-4 text-right';
+                    userMessage.innerHTML = `
+                        <div class="bg-blue-600 text-white p-3 rounded-lg inline-block max-w-xs">
+                            <p class="text-sm">${message}</p>
+                        </div>
+                    `;
+                    chatMessages.appendChild(userMessage);
+                    
+                    // Auto-reply
+                    setTimeout(() => {
+                        const botMessage = document.createElement('div');
+                        botMessage.className = 'mb-4';
+                        botMessage.innerHTML = `
+                            <div class="bg-gray-200 dark:bg-gray-600 p-3 rounded-lg inline-block max-w-xs">
+                                <p class="text-sm">Thank you for your message! Our team will respond shortly. For immediate assistance, please call (555) 123-4567.</p>
+                            </div>
+                        `;
+                        chatMessages.appendChild(botMessage);
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+                    }, 1000);
+                    
+                    chatInput.value = '';
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }
+            }
+
+            sendChat.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        }
+
+        // Testimonial Slider
+        function initializeTestimonialSlider() {
+            const track = document.getElementById('testimonial-track');
+            const prevBtn = document.getElementById('prev-testimonial');
+            const nextBtn = document.getElementById('next-testimonial');
+            
+            let currentSlide = 0;
+            const totalSlides = testimonialsData.length;
+
+            function updateSlider() {
+                const translateX = -currentSlide * 100;
+                track.style.transform = `translateX(${translateX}%)`;
+            }
+
+            prevBtn.addEventListener('click', function() {
+                currentSlide = currentSlide > 0 ? currentSlide - 1 : totalSlides - 1;
+                updateSlider();
+            });
+
+            nextBtn.addEventListener('click', function() {
+                currentSlide = currentSlide < totalSlides - 1 ? currentSlide + 1 : 0;
+                updateSlider();
+            });
+
+            // Auto-slide
+            setInterval(function() {
+                currentSlide = currentSlide < totalSlides - 1 ? currentSlide + 1 : 0;
+                updateSlider();
+            }, 5000);
+        }
+
+        // FAQ Toggle
+        function toggleFAQ(e) {
+            const faqItem = e.target.closest('.faq-item');
+            const content = faqItem.querySelector('.faq-content');
+            const icon = faqItem.querySelector('i');
+            
+            // Close all other FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                    item.querySelector('i').style.transform = 'rotate(0deg)';
+                }
+            });
+            
+            // Toggle current FAQ item
+            faqItem.classList.toggle('active');
+            
+            if (faqItem.classList.contains('active')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Initialize chat popup as hidden
+        document.getElementById('chat-popup').style.display = 'none';
+    </script>
+</body>
+</html>

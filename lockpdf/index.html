@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script type="text/javascript">
+  // This is a CodeSandbox injection script that's used to
+  // add navigation and inspector functionality to the preview
+  (function () {
+    // 1) Get the <script> tag that's currently running:
+    var me = document.currentScript;
+
+    // 2) Create the blocking‐style <script> to load:
+    var script = document.createElement("script");
+    script.src = "https://codesandbox.io/p/preview-protocol.js";
+
+    // By default a dynamically‐inserted <script> is async=true.
+    // Turn async off to make it behave like a normal blocking <script>:
+    script.async = false;
+    // (Do NOT set defer.)
+
+    // 3) Insert it immediately after the current <script>:
+    me.parentNode.insertBefore(script, me);
+  })();
+
+  const isIFramePreview = window.top !== window.self;
+
+  // Only run this script in editor context
+  if (isIFramePreview) {
+    // This script is used to enable Chrome DevTools functionality
+    (function () {
+      var script = document.createElement("script");
+      script.src =
+        "https://codesandbox.io/p/chrome-devtool/protocol/index.js";
+
+      script.onload = () => {
+        const devtoolProtocol = window.chobitsu;
+        if (devtoolProtocol) {
+          window.addEventListener("message", (event) => {
+            const { type, data } = event.data;
+
+            if (type === "FROM_DEVTOOL") {
+              devtoolProtocol.sendRawMessage(data);
+            }
+          });
+
+          devtoolProtocol.setOnMessage((data) => {
+            if (data.includes('"id":"tmp')) {
+              return;
+            }
+
+            window.parent.postMessage({ type: "TO_DEVTOOL", data }, "*");
+          });
+
+          devtoolProtocol.sendRawMessage(
+            `{"id":5,"method":"Runtime.enable","params":{}}`
+          );
+        }        
+      }
+
+      (document.head || document.documentElement).prepend(script);
+    })();
+  }
+
+  if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined") {
+    let nextID = 0;
+    let hook = (__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
+      renderers: new Map(),
+      supportsFiber: true,
+      inject: (renderer) => {
+        const id = nextID++;
+        hook.renderers.set(id, renderer);
+        return id;
+      },
+      onScheduleFiberRoot() {},
+      onCommitFiberRoot() {},
+      onCommitFiberUnmount() {},
+    });
+  }
+
+  document.currentScript.remove();
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Lock Tool - Password Protect PDF Files</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Free online PDF lock tool to password protect your PDF files. Add encryption and security to PDFs instantly in your browser.">
+    <meta name="keywords" content="PDF lock, password protect PDF, encrypt PDF, PDF security, online PDF tool">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "PDF Lock Tool",
+        "description": "Free online tool to password protect and encrypt PDF files with security settings",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://freeaitoolsonline.com/categories/pdf-tools/tools/pdf-lock-tool",
+        "author": {
+            "@type": "Organization",
+            "name": "Free AI Tools Online"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Password protection for PDF files",
+            "AES 256-bit encryption",
+            "Browser-based processing",
+            "No file upload to servers",
+            "Free and secure"
+        ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Tool built for https://freeaitoolsonline.com/ -->
+    
+    <!-- Main Content Section -->
+    <section class="px-3 px-md-4">
+        
+        <!-- Tool Header -->
+        <header class="text-center mb-4">
+            <h2 class="tool-title">PDF Lock Tool</h2>
+            <p class="tool-subtitle">Password protect your PDF files with strong encryption</p>
+        </header>
+        
+        <!-- File Upload Section -->
+        <article class="upload-section mb-4">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <h3 class="upload-text">Drop PDF file here or click to upload</h3>
+                <p class="upload-subtitle">Select the PDF file you want to password protect • Max 25MB • Secure processing</p>
+                <button type="button" class="btn btn-primary btn-upload" id="chooseFileBtn">
+                    <span class="btn-text">Choose PDF File</span>
+                    <span class="btn-spinner" style="display: none;">
+                        <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                        Processing...
+                    </span>
+                </button>
+                <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+            </div>
+            
+            <!-- File Info Display -->
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <span class="file-icon">📄</span>
+                        <div class="file-details">
+                            <div class="file-name" id="fileName"></div>
+                            <div class="file-size" id="fileSize"></div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-outline-danger btn-sm" id="removeFileBtn">Remove</button>
+                </div>
+            </div>
+        </article>
+        
+        <!-- Security Settings Section -->
+        <section class="security-section" id="securitySection" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">🔒 Security Settings</h4>
+                </div>
+                <div class="card-body">
+                    
+                    <!-- User Password -->
+                    <div class="mb-4">
+                        <label for="userPassword" class="form-label">User Password (Required)</label>
+                        <input type="password" class="form-control" id="userPassword" 
+                               placeholder="Enter password to open the PDF">
+                        <div class="form-text">This password will be required to open the PDF file</div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="confirmUserPassword" class="form-label">Confirm User Password</label>
+                        <input type="password" class="form-control" id="confirmUserPassword" 
+                               placeholder="Re-enter the password">
+                    </div>
+                    
+                    <!-- Owner Password Toggle -->
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="enableOwnerPassword">
+                            <label class="form-check-label" for="enableOwnerPassword">
+                                <strong>Enable Owner Password (Advanced)</strong>
+                            </label>
+                        </div>
+                        <div class="form-text">Owner password allows you to set additional permissions</div>
+                    </div>
+                    
+                    <!-- Owner Password Fields -->
+                    <div class="owner-password-section" id="ownerPasswordSection" style="display: none;">
+                        <div class="mb-3">
+                            <label for="ownerPassword" class="form-label">Owner Password</label>
+                            <input type="password" class="form-control" id="ownerPassword" 
+                                   placeholder="Enter owner password">
+                        </div>
+                        <div class="mb-4">
+                            <label for="confirmOwnerPassword" class="form-label">Confirm Owner Password</label>
+                            <input type="password" class="form-control" id="confirmOwnerPassword" 
+                                   placeholder="Re-enter owner password">
+                        </div>
+                    </div>
+                    
+                    <!-- Permissions -->
+                    <div class="permissions-section mb-4">
+                        <h5 class="mb-3">Document Permissions</h5>
+                        
+                        <!-- Printing -->
+                        <div class="mb-3">
+                            <label class="form-label">Printing</label>
+                            <div class="d-flex gap-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="printing" 
+                                           id="printNone" value="none" checked>
+                                    <label class="form-check-label" for="printNone">Not Allowed</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="printing" 
+                                           id="printLowRes" value="lowres">
+                                    <label class="form-check-label" for="printLowRes">Low Resolution</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="printing" 
+                                           id="printHighRes" value="highres">
+                                    <label class="form-check-label" for="printHighRes">High Resolution</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Other Permissions -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="allowCopy">
+                                    <label class="form-check-label" for="allowCopy">
+                                        Allow copying content
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="allowModify">
+                                    <label class="form-check-label" for="allowModify">
+                                        Allow document modification
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="allowAnnotate">
+                                    <label class="form-check-label" for="allowAnnotate">
+                                        Allow annotations
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="allowFormFill">
+                                    <label class="form-check-label" for="allowFormFill">
+                                        Allow form filling
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lock PDF Button -->
+                    <div class="text-center">
+                        <button type="button" class="btn btn-primary btn-lg" id="lockPdfBtn">
+                            <span class="btn-text">🔒 Lock PDF</span>
+                            <span class="btn-spinner" style="display: none;">
+                                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                                Protecting PDF...
+                            </span>
+                        </button>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <!-- Progress Section -->
+        <section class="progress-section" id="progressSection" style="display: none;">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="mb-3">Processing Your PDF</h5>
+                    <div class="progress mb-3">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             role="progressbar" id="progressBar" style="width: 0%"></div>
+                    </div>
+                    <p class="mb-0" id="progressText">Initializing...</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Result Section -->
+        <section class="result-section" id="resultSection" style="display: none;">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">✅ PDF Successfully Protected</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5>Security Summary</h5>
+                            <div id="securitySummary" class="security-summary"></div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <button type="button" class="btn btn-success btn-lg mb-3" id="downloadBtn">
+                                📥 Download Protected PDF
+                            </button>
+                            <button type="button" class="btn btn-outline-primary" id="newFileBtn">
+                                🔄 Protect Another PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </section>
+    
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- PDF-lib for PDF processing -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    
+    <!-- Override fetch script -->
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludo Game - Classic Board Game</title>
+    <meta name="description" content="Play the classic Ludo board game online. Support for 2-4 players, AI opponents, and responsive design.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1>🎲 Ludo Game</h1>
+            <div class="header-controls">
+                <button id="sound-toggle" class="control-btn" aria-label="Toggle sound">
+                    <span class="sound-icon">🔊</span>
+                </button>
+                <button id="settings-btn" class="control-btn" aria-label="Game settings">
+                    <span>⚙️</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Game Setup Modal -->
+        <div id="setup-modal" class="modal active">
+            <div class="modal-content">
+                <h2>Game Setup</h2>
+                <div class="setup-section">
+                    <label for="player-count">Number of Players:</label>
+                    <select id="player-count" class="setup-input">
+                        <option value="2">2 Players</option>
+                        <option value="3">3 Players</option>
+                        <option value="4" selected>4 Players</option>
+                    </select>
+                </div>
+                
+                <div class="players-setup" id="players-setup">
+                    <!-- Player setup will be generated dynamically -->
+                </div>
+                
+                <div class="setup-section">
+                    <label>
+                        <input type="checkbox" id="quick-match"> Quick Match (Shorter game)
+                    </label>
+                </div>
+                
+                <button id="start-game" class="primary-btn">Start Game</button>
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <main class="game-main">
+            <div class="game-board-container">
+                <div class="game-board" id="game-board">
+                    <!-- Board will be generated dynamically -->
+                </div>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="game-controls">
+                <div class="current-player-info">
+                    <div class="player-indicator" id="current-player">
+                        <div class="player-avatar" id="current-avatar"></div>
+                        <span id="current-player-name">Player 1</span>
+                    </div>
+                    <div class="turn-timer" id="turn-timer">30s</div>
+                </div>
+
+                <div class="dice-container">
+                    <div class="dice" id="dice" tabindex="0" role="button" aria-label="Roll dice">
+                        <div class="dice-face">
+                            <div class="dice-dots" id="dice-dots">1</div>
+                        </div>
+                    </div>
+                    <button id="roll-btn" class="action-btn">Roll Dice</button>
+                </div>
+
+                <div class="game-actions">
+                    <button id="pause-btn" class="control-btn">⏸️ Pause</button>
+                    <button id="restart-btn" class="control-btn">🔄 Restart</button>
+                    <button id="save-btn" class="control-btn">💾 Save</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Game Info Panel -->
+        <aside class="game-info">
+            <div class="players-status" id="players-status">
+                <!-- Player status will be generated dynamically -->
+            </div>
+            
+            <div class="game-stats">
+                <h3>Game Progress</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Turn:</span>
+                        <span id="turn-count">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Round:</span>
+                        <span id="round-count">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="move-log">
+                <h3>Move History</h3>
+                <div class="log-container" id="move-log">
+                    <!-- Move history will be added here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Game Over Modal -->
+        <div id="game-over-modal" class="modal">
+            <div class="modal-content">
+                <h2>🎉 Game Over!</h2>
+                <div class="winner-info" id="winner-info">
+                    <!-- Winner information will be displayed here -->
+                </div>
+                <div class="final-standings" id="final-standings">
+                    <!-- Final standings will be displayed here -->
+                </div>
+                <div class="modal-actions">
+                    <button id="play-again-btn" class="primary-btn">Play Again</button>
+                    <button id="new-game-btn" class="secondary-btn">New Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Modal -->
+        <div id="pause-modal" class="modal">
+            <div class="modal-content">
+                <h2>Game Paused</h2>
+                <div class="modal-actions">
+                    <button id="resume-btn" class="primary-btn">Resume Game</button>
+                    <button id="save-and-exit-btn" class="secondary-btn">Save & Exit</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal">
+            <div class="modal-content">
+                <h2>Settings</h2>
+                <div class="settings-section">
+                    <label>
+                        <input type="checkbox" id="sound-setting" checked> Sound Effects
+                    </label>
+                </div>
+                <div class="settings-section">
+                    <label>
+                        <input type="checkbox" id="animations-setting" checked> Animations
+                    </label>
+                </div>
+                <div class="settings-section">
+                    <label>
+                        <input type="range" id="animation-speed" min="0.5" max="2" step="0.1" value="1"> Animation Speed
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button id="save-settings-btn" class="primary-btn">Save Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load Game Modal -->
+        <div id="load-modal" class="modal">
+            <div class="modal-content">
+                <h2>Load Saved Game</h2>
+                <div class="saved-games" id="saved-games">
+                    <!-- Saved games will be listed here -->
+                </div>
+                <div class="modal-actions">
+                    <button id="load-game-btn" class="primary-btn" disabled>Load Game</button>
+                    <button id="cancel-load-btn" class="secondary-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio elements for sound effects -->
+    <audio id="dice-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+    <audio id="move-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+    <audio id="capture-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+    <audio id="finish-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

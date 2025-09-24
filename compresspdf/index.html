@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compress PDF - Free PDF Compression Tool</title>
+  <meta name="description" content="Reduce PDF file size instantly with our free Compress PDF tool. Works 100% in your browser. No watermark. No upload." />
+  <meta name="keywords" content="Compress PDF, PDF compression, reduce PDF size, shrink PDF, optimize PDF" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="tool-wrapper">
+    <h2>Compress PDF Tool</h2>
+    <p>Reduce PDF file size instantly. 100% browser-based, secure, and fast. No uploads, no watermarks.</p>
+
+    <div id="drop-area">
+      <p>Drop your PDF file here<br>or <label for="fileElem">click to browse files</label></p>
+      <input type="file" id="fileElem" accept="application/pdf" />
+    </div>
+
+    <div class="compression-level">
+      <label for="compressionRange">Choose Compression Level:</label>
+      <select id="compressionRange">
+        <option value="low">Low (Best Quality)</option>
+        <option value="medium" selected>Medium (Balanced)</option>
+        <option value="high">High (Smallest Size)</option>
+      </select>
+    </div>
+
+    <button id="compressBtn">Compress PDF</button>
+    <a id="downloadBtn" href="#" download="compressed.pdf" class="download-btn" style="display: none;">Download Compressed PDF</a>
+
+    <section class="features">
+      <div class="feature">
+        <span>🧰</span>
+        <h5>Fast & Lightweight</h5>
+        <p>Compress your PDF in seconds with no server-side processing.</p>
+      </div>
+      <div class="feature">
+        <span>🔒</span>
+        <h5>Privacy First</h5>
+        <p>Your files never leave your device. Full browser-based compression.</p>
+      </div>
+      <div class="feature">
+        <span>🆓</span>
+        <h5>Completely Free</h5>
+        <p>Use the tool as much as you like with no restrictions or cost.</p>
+      </div>
+    </section>
+
+    <h3>How It Works</h3>
+    <ol>
+      <li>Upload your PDF</li>
+      <li>Select compression level</li>
+      <li>Click Compress</li>
+      <li>Download optimized PDF</li>
+    </ol>
+  </main>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Compress PDF Tool",
+    "operatingSystem": "All",
+    "applicationCategory": "Utility",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.00",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

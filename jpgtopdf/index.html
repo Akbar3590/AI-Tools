@@ -1,0 +1,218 @@
+<!-- Tool built for https://freeaitoolsonline.com/ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JPG to PDF Converter - Free Online Tool</title>
+  <meta name="description" content="Convert JPG images to PDF easily with our free online JPG to PDF converter. Fast, secure, and works directly in your browser without any installation." />
+  <meta name="keywords" content="JPG to PDF, image to pdf, convert jpg, free online jpg to pdf, jpg pdf converter" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff;
+      color: #333;
+      padding: 20px;
+    }
+    h2 {
+      font-weight: 600;
+      color: #0d6efd;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .upload-area {
+      border: 2px dashed #0d6efd;
+      padding: 40px;
+      text-align: center;
+      border-radius: 8px;
+      background: #f9f9f9;
+    }
+    .upload-area:hover {
+      background: #eef7ff;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background-color: #0d6efd;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+    .btn-primary:hover {
+      background-color: #0b5ed7;
+    }
+    .features {
+      margin-top: 2rem;
+    }
+    .features .col {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .tips {
+      margin-top: 2rem;
+    }
+    .card {
+      border: none;
+      background-color: #f1f5ff;
+      margin-bottom: 1rem;
+    }
+    .download-link {
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>JPG to PDF Converter</h2>
+  <p class="text-center mb-4">Convert your JPG images to PDF format instantly. No registration required, works completely in your browser.</p>
+
+  <div class="text-center mb-4">
+    <span class="badge bg-light text-dark border me-2">JPG</span>
+    <span class="badge bg-primary text-white">→ PDF</span>
+  </div>
+
+  <div class="upload-area mb-4" id="drop-area">
+    <input type="file" id="fileInput" accept="image/jpeg" hidden multiple />
+    <div onclick="document.getElementById('fileInput').click()">
+      <img src="https://img.icons8.com/ios-filled/50/0d6efd/upload.png" alt="Upload Icon" />
+      <p>Drag and drop your JPG files here<br><strong>or click to browse</strong></p>
+    </div>
+    <div id="fileList"></div>
+  </div>
+
+  <div class="text-center">
+    <button class="btn btn-primary" onclick="convertToPDF()">Convert to PDF</button>
+    <div id="downloadLink" class="download-link">
+      <a href="#" class="btn btn-success mt-3" id="pdfDownload" download="converted.pdf">Download PDF</a>
+    </div>
+  </div>
+
+  <section class="features row mt-5">
+    <div class="col-md-4 col-12 mb-3">
+      <div class="col h-100">
+        <h5>🔒 100% Secure</h5>
+        <p>Your files never leave your browser. No uploads or storage on servers.</p>
+      </div>
+    </div>
+    <div class="col-md-4 col-12 mb-3">
+      <div class="col h-100">
+        <h5>⚡ Fast Conversion</h5>
+        <p>Instantly turn JPG images into PDFs without losing image quality.</p>
+      </div>
+    </div>
+    <div class="col-md-4 col-12 mb-3">
+      <div class="col h-100">
+        <h5>📱 Works Everywhere</h5>
+        <p>Compatible with all devices and browsers. No software installation needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tips row mt-5">
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h6>💡 Conversion Tips</h6>
+        <ul>
+          <li>Upload clear, high-resolution JPGs for best results.</li>
+          <li>You can select multiple JPGs for batch conversion.</li>
+          <li>Preview images before converting if needed.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h6>⭐ Document Quality</h6>
+        <ul>
+          <li>Images are compressed slightly to reduce file size.</li>
+          <li>Maintain aspect ratio for clean PDF layout.</li>
+          <li>Final PDF is A4 size and images are centered.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const dropArea = document.getElementById('drop-area');
+    const fileList = document.getElementById('fileList');
+    const downloadLink = document.getElementById('downloadLink');
+    const pdfDownload = document.getElementById('pdfDownload');
+    let images = [];
+
+    fileInput.addEventListener('change', (e) => {
+      images = Array.from(e.target.files);
+      showFileNames();
+    });
+
+    dropArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropArea.classList.add('bg-light');
+    });
+
+    dropArea.addEventListener('dragleave', () => {
+      dropArea.classList.remove('bg-light');
+    });
+
+    dropArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropArea.classList.remove('bg-light');
+      images = Array.from(e.dataTransfer.files);
+      showFileNames();
+    });
+
+    function showFileNames() {
+      fileList.innerHTML = images.map(file => `<p>${file.name}</p>`).join('');
+    }
+
+    async function convertToPDF() {
+      if (images.length === 0) {
+        alert("Please select at least one JPG image.");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF();
+      for (let i = 0; i < images.length; i++) {
+        const img = images[i];
+        const reader = new FileReader();
+
+        const dataURL = await new Promise((resolve) => {
+          reader.onload = (e) => resolve(e.target.result);
+          reader.readAsDataURL(img);
+        });
+
+        const imgProps = pdf.getImageProperties(dataURL);
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+        if (i !== 0) pdf.addPage();
+        pdf.addImage(dataURL, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+      }
+
+      const pdfBlob = pdf.output('blob');
+      const blobUrl = URL.createObjectURL(pdfBlob);
+      pdfDownload.href = blobUrl;
+      downloadLink.style.display = 'block';
+    }
+  </script>
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "JPG to PDF Converter",
+    "operatingSystem": "All",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "Free online JPG to PDF converter tool. Convert JPG images to PDF instantly in your browser with no registration required.",
+    "browserRequirements": "Requires JavaScript. Works in modern browsers.",
+    "url": "https://freeaitoolsonline.com/jpg-to-pdf"
+  }
+  </script>
+</body>
+</html>

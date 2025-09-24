@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>API Status Checker</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+    input, button {
+        padding: 10px;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+    #result {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h2>API Status Checker</h2>
+<input type="text" id="apiUrl" placeholder="Enter API URL" size="40">
+<br>
+<button onclick="checkAPI()">Check API</button>
+
+<p id="result"></p>
+
+<script>
+function checkAPI() {
+    const url = document.getElementById("apiUrl").value.trim();
+    const result = document.getElementById("result");
+
+    if (!url) {
+        result.textContent = "❌ Please enter an API URL.";
+        return;
+    }
+
+    result.textContent = "⏳ Checking API...";
+
+    fetch(url, { method: "GET" })
+        .then(response => {
+            if (response.ok) {
+                result.textContent = `✅ API is working! (Status: ${response.status})`;
+                result.style.color = "green";
+            } else {
+                result.textContent = `⚠️ API responded but with an error. (Status: ${response.status})`;
+                result.style.color = "orange";
+            }
+        })
+        .catch(error => {
+            result.textContent = `❌ API request failed: ${error}`;
+            result.style.color = "red";
+        });
+}
+</script>
+
+</body>
+</html>

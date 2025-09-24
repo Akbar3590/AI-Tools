@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Reply Suggestion Tool</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "AI Reply Suggestion Tool",
+      "applicationCategory": "CommunicationApplication",
+      "operatingSystem": "All",
+      "description": "Generate AI-powered email or comment reply suggestions with customizable tone.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+</head>
+<body>
+ <section class="py-5">
+  <div class="w-100 px-3 px-md-5">
+    <h2 class="mb-3 text-center fw-bold text-primary">AI Reply Suggestion Tool</h2>
+    <p class="text-center text-muted mb-4">Enter a message and select a tone to generate smart AI replies for emails or comments.</p>
+
+    <div class="bg-white shadow rounded p-4 mb-4">
+      <div class="mb-3">
+        <label for="contextInput" class="form-label fw-semibold">Enter Email/Comment:</label>
+        <textarea id="contextInput" class="form-control" rows="5" placeholder="Paste message content here..."></textarea>
+      </div>
+
+      <div class="row g-3 align-items-end">
+        <div class="col-md-6">
+          <label for="toneSelect" class="form-label fw-semibold">Select Tone:</label>
+          <select id="toneSelect" class="form-select">
+            <option value="Professional">Professional</option>
+            <option value="Friendly">Friendly</option>
+            <option value="Casual">Casual</option>
+            <option value="Empathetic">Empathetic</option>
+            <option value="Direct">Direct</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <button id="generateBtn" class="btn btn-primary w-100">Generate Reply</button>
+        </div>
+      </div>
+
+      <div id="loaderText" class="text-center text-muted mt-3 d-none">⏳ Generating smart replies...</div>
+    </div>
+
+    <div id="replyContainer" class="d-none">
+      <div class="bg-light p-4 rounded shadow-sm">
+        <h4 class="mb-3 text-primary">💬 Suggested Replies</h4>
+        <div id="repliesList"></div>
+
+        <div class="text-center mt-4">
+          <button id="copyBtn" class="btn btn-outline-secondary me-2">📋 Copy All</button>
+          <button id="downloadBtn" class="btn btn-outline-success">⬇️ Download</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+ <!-- Info Cards: How to Use & Tips -->
+<section class="pt-0 pb-5 bg-light">
+  <div class="w-100 px-3 px-md-5">
+    <div class="row g-4">
+      <!-- How to Use Card -->
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+          <div class="card-body p-4">
+            <h5 class="card-title text-primary fw-bold mb-3">🚀 How to Use</h5>
+            <ul class="list-unstyled fs-6">
+              <li class="mb-2">1️⃣ <strong>Paste</strong> the email or comment you received.</li>
+              <li class="mb-2">2️⃣ <strong>Choose</strong> a reply tone (e.g., professional, friendly).</li>
+              <li class="mb-2">3️⃣ Click <strong>"Generate Reply"</strong>.</li>
+              <li class="mb-2">4️⃣ <strong>Copy</strong> or <strong>download</strong> your smart response.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips & Tricks Card -->
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+          <div class="card-body p-4">
+            <h5 class="card-title text-success fw-bold mb-3">💡 Tips & Tricks</h5>
+            <ul class="list-unstyled fs-6">
+              <li class="mb-2">✅ Keep input <strong>short and specific</strong> for better replies.</li>
+              <li class="mb-2">🗣 Use <em>Professional</em> tone for <strong>work emails</strong>.</li>
+              <li class="mb-2">📢 Use <em>Casual</em> or <em>Friendly</em> tone for <strong>social comments</strong>.</li>
+              <li class="mb-2">📝 <strong>Revise</strong> AI output to match your personal tone.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>  
+
+
+  <script src="script.js"></script>
+</body>
+</html>

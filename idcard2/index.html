@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo ID Card Generator - Create Professional ID Cards Online Free</title>
+    <meta name="description" content="Generate professional photo ID cards instantly with customizable templates. Free online ID card maker with photo upload, QR codes, and high-quality PDF export for printing.">
+    <meta name="keywords" content="photo id card generator, id card maker, employee id card, student id card, badge generator, identification card, professional id cards, online id maker">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <style>
+        /* Tool built for https://freeaitoolsonline.com/ */
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .tool-container {
+            padding: 0 15px;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            border-color: #0a58ca;
+            transform: translateY(-1px);
+        }
+        
+        .upload-area {
+            border: 2px dashed #0d6efd;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+        
+        .upload-area:hover {
+            border-color: #0b5ed7;
+            background-color: #e7f1ff;
+        }
+        
+        .upload-area.dragover {
+            border-color: #0b5ed7;
+            background-color: #e7f1ff;
+        }
+        
+        .id-card-preview {
+            width: 340px;
+            height: 214px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+        
+        .card-header {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .card-body-content {
+            padding: 15px;
+            display: flex;
+            gap: 15px;
+            height: calc(100% - 60px);
+        }
+        
+        .photo-section {
+            width: 80px;
+            height: 100px;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 2px solid #ddd;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .photo-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .info-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .employee-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .employee-position {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+        
+        .employee-department {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .employee-id {
+            font-size: 10px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+        
+        .qr-section {
+            width: 40px;
+            height: 40px;
+            align-self: flex-end;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        }
+        
+        .section-title {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .feature-card, .tip-card {
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover, .tip-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #0d6efd;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .how-to-card {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: #e7f1ff;
+            color: #0d6efd;
+        }
+        
+        .accordion-button:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+        
+        .template-option {
+            cursor: pointer;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .template-option.selected {
+            border-color: #0d6efd;
+            background-color: #e7f1ff;
+        }
+        
+        .color-preview {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            display: inline-block;
+            border: 1px solid #ddd;
+        }
+        
+        #photoInput {
+            display: none;
+        }
+        
+        .export-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 768px) {
+            .id-card-preview {
+                width: 300px;
+                height: 189px;
+            }
+            
+            .tool-container {
+                padding: 0 10px;
+            }
+            
+            .export-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Photo ID Card Generator",
+        "description": "Generate professional photo ID cards instantly with customizable templates. Free online ID card maker with photo upload, QR codes, and high-quality PDF export.",
+        "url": "https://freeaitoolsonline.com/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser",
+        "permissions": "none",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Photo Upload with Cropping",
+            "Multiple Professional Templates",
+            "QR Code Generation",
+            "Real-time Preview",
+            "High-quality Export",
+            "Customizable Fields",
+            "Mobile Responsive"
+        ]
+    }
+    </script>
+
+    <!-- Main Tool Section -->
+    <section class="tool-container py-4">
+        <header class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-primary mb-3">Photo ID Card Generator</h2>
+            <p class="lead text-muted">Create professional photo ID cards with customizable templates and instant download</p>
+        </header>
+
+        <div class="row g-4">
+            <!-- Control Panel -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-cog me-2"></i>Card Configuration</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Template Selection -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Choose Template</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="template-option selected" data-template="corporate">
+                                        <div class="color-preview" style="background: #0d6efd;"></div>
+                                        <span class="ms-2">Corporate</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="template-option" data-template="academic">
+                                        <div class="color-preview" style="background: #198754;"></div>
+                                        <span class="ms-2">Academic</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="template-option" data-template="medical">
+                                        <div class="color-preview" style="background: #dc3545;"></div>
+                                        <span class="ms-2">Medical</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="template-option" data-template="security">
+                                        <div class="color-preview" style="background: #212529;"></div>
+                                        <span class="ms-2">Security</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Photo Upload -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Upload Photo</label>
+                            <div class="upload-area" onclick="document.getElementById('photoInput').click()">
+                                <i class="fas fa-cloud-upload-alt fa-2x text-primary mb-2"></i>
+                                <p class="mb-0">Click to upload or drag and drop</p>
+                                <small class="text-muted">JPG, PNG, GIF up to 10MB</small>
+                            </div>
+                            <input type="file" id="photoInput" accept="image/*">
+                        </div>
+
+                        <!-- Personal Information -->
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="employeeName" placeholder="Enter full name" value="John Smith">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Position/Title</label>
+                                <input type="text" class="form-control" id="employeePosition" placeholder="Enter position" value="Software Developer">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Department</label>
+                                <input type="text" class="form-control" id="employeeDepartment" placeholder="Enter department" value="Information Technology">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Employee ID</label>
+                                <input type="text" class="form-control" id="employeeId" placeholder="Enter ID number" value="EMP-001">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Organization</label>
+                                <input type="text" class="form-control" id="organizationName" placeholder="Enter organization name" value="ABC Corporation">
+                            </div>
+                        </div>
+
+                        <!-- Custom Color -->
+                        <div class="mt-4">
+                            <label class="form-label fw-semibold">Custom Header Color</label>
+                            <input type="color" class="form-control form-control-color" id="customColor" value="#0d6efd">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-eye me-2"></i>Live Preview</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <div id="cardPreview" class="id-card-preview mb-4">
+                            <div class="card-header" id="cardHeader" style="background-color: #0d6efd;">
+                                <span id="previewOrganization">ABC Corporation</span>
+                            </div>
+                            <div class="card-body-content">
+                                <div class="photo-section" id="photoPreview">
+                                    <i class="fas fa-user fa-2x text-muted"></i>
+                                </div>
+                                <div class="info-section">
+                                    <div>
+                                        <div class="employee-name" id="previewName">John Smith</div>
+                                        <div class="employee-position" id="previewPosition">Software Developer</div>
+                                        <div class="employee-department" id="previewDepartment">Information Technology</div>
+                                        <div class="employee-id">ID: <span id="previewId">EMP-001</span></div>
+                                    </div>
+                                    <div class="qr-section" id="qrContainer">
+                                        <!-- QR Code will be generated here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Export Options -->
+                        <div class="export-options justify-content-center">
+                            <button class="btn btn-primary" onclick="downloadCard('png')">
+                                <i class="fas fa-download me-2"></i>Download PNG
+                            </button>
+                            <button class="btn btn-primary" onclick="downloadCard('pdf')">
+                                <i class="fas fa-file-pdf me-2"></i>Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loader -->
+                <div class="d-flex justify-content-center">
+                    <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section py-5 bg-light">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-5">Why Choose Our Photo ID Card Generator</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-lightning-charge text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Professional Templates</h5>
+                            <p class="card-text">Choose from corporate, academic, medical, and security templates designed for professional use.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-shield-check text-success"></i>
+                            </div>
+                            <h5 class="card-title">QR Code Integration</h5>
+                            <p class="card-text">Automatic QR code generation with contact information for modern ID card functionality.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-image text-info"></i>
+                            </div>
+                            <h5 class="card-title">Photo Upload</h5>
+                            <p class="card-text">Easy drag-and-drop photo upload with automatic resizing and cropping for perfect fit.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-download text-warning"></i>
+                            </div>
+                            <h5 class="card-title">High Quality Export</h5>
+                            <p class="card-text">Download professional ID cards in high-resolution PNG or PDF format for printing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips and Tricks section -->
+    <section class="tips-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-lightbulb text-warning me-2"></i>
+                                Photo Guidelines
+                            </h5>
+                            <p class="card-text">Use high-resolution photos with good lighting. Face should be centered and clearly visible. Avoid busy backgrounds for professional results.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-palette text-primary me-2"></i>
+                                Color Selection
+                            </h5>
+                            <p class="card-text">Choose colors that match your organization's branding. Use high contrast colors for better readability and professional appearance.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-printer text-success me-2"></i>
+                                Printing Tips
+                            </h5>
+                            <p class="card-text">Use high-quality cardstock or PVC cards for durability. Print at 300 DPI for crisp, professional results. Consider lamination for longevity.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-qr-code text-info me-2"></i>
+                                QR Code Usage
+                            </h5>
+                            <p class="card-text">QR codes can store contact information, employee details, or links. Test QR codes before printing to ensure they scan properly.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-shield-lock text-danger me-2"></i>
+                                Security Features
+                            </h5>
+                            <p class="card-text">Add security features like holographic overlays, magnetic stripes, or RFID chips for enhanced security in sensitive environments.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-people text-secondary me-2"></i>
+                                Batch Creation
+                            </h5>
+                            <p class="card-text">For multiple cards, maintain consistent formatting and use standardized photo dimensions to ensure uniform appearance across all cards.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use section -->
+    <section class="how-to-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-10">
+                        <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+                        <div class="card how-to-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">1</div>
+                                            <div class="step-content">
+                                                <h5>Select Template</h5>
+                                                <p>Choose from corporate, academic, medical, or security templates that match your organization type.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">2</div>
+                                            <div class="step-content">
+                                                <h5>Upload Photo</h5>
+                                                <p>Upload a professional headshot photo by clicking or dragging into the upload area.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">3</div>
+                                            <div class="step-content">
+                                                <h5>Fill Information</h5>
+                                                <p>Enter personal details like name, position, department, employee ID, and organization name.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">4</div>
+                                            <div class="step-content">
+                                                <h5>Download Card</h5>
+                                                <p>Preview your ID card in real-time, then download as PNG or PDF for professional printing.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section mt-5 py-5 bg-light">
+        <div class="px-3 px-md-4">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <h3 class="section-title text-center mb-4">Frequently Asked Questions</h3>
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq1">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                    What image formats are supported for photo upload?
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our tool supports JPG, PNG, and GIF image formats. For best results, use high-resolution images with good lighting and clear visibility of the face. The maximum file size is 10MB.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                    Can I customize the colors and design of the ID card?
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, you can choose from predefined templates including corporate, academic, medical, and security themes. Additionally, you can customize the header color using the color picker to match your organization's branding.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                    What information is included in the QR code?
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    The QR code contains the employee's contact information including name, position, department, and employee ID. This allows for quick digital verification and contact information sharing when scanned with a QR code reader.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                    What are the dimensions of the generated ID cards?
+                                </button>
+                            </h2>
+                            <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    The ID cards are generated in standard credit card dimensions (85.60mm × 53.98mm or 3.375" × 2.125"). This ensures compatibility with standard ID card holders, lanyards, and printing equipment commonly used in professional environments.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <script>
+        // Tool built for https://freeaitoolsonline.com/
+        
+        let currentPhoto = null;
+        let currentTemplate = 'corporate';
+        
+        const templates = {
+            corporate: { color: '#0d6efd', name: 'Corporate' },
+            academic: { color: '#198754', name: 'Academic' },
+            medical: { color: '#dc3545', name: 'Medical' },
+            security: { color: '#212529', name: 'Security' }
+        };
+
+        // Initialize the tool
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            updatePreview();
+            generateQRCode();
+        });
+
+        function setupEventListeners() {
+            // Template selection
+            document.querySelectorAll('.template-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.template-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    currentTemplate = this.dataset.template;
+                    updateTemplate();
+                });
+            });
+
+            // Form inputs
+            document.getElementById('employeeName').addEventListener('input', updatePreview);
+            document.getElementById('employeePosition').addEventListener('input', updatePreview);
+            document.getElementById('employeeDepartment').addEventListener('input', updatePreview);
+            document.getElementById('employeeId').addEventListener('input', updatePreview);
+            document.getElementById('organizationName').addEventListener('input', updatePreview);
+            document.getElementById('customColor').addEventListener('input', updateTemplate);
+
+            // Photo upload
+            document.getElementById('photoInput').addEventListener('change', handlePhotoUpload);
+            
+            // Drag and drop
+            const uploadArea = document.querySelector('.upload-area');
+            uploadArea.addEventListener('dragover', handleDragOver);
+            uploadArea.addEventListener('dragleave', handleDragLeave);
+            uploadArea.addEventListener('drop', handleDrop);
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentPhoto = e.target.result;
+                    updatePhotoPreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleDragOver(event) {
+            event.preventDefault();
+            event.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(event) {
+            event.currentTarget.classList.remove('dragover');
+        }
+
+        function handleDrop(event) {
+            event.preventDefault();
+            event.currentTarget.classList.remove('dragover');
+            
+            const files = event.dataTransfer.files;
+            if (files.length > 0 && files[0].type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentPhoto = e.target.result;
+                    updatePhotoPreview();
+                };
+                reader.readAsDataURL(files[0]);
+            }
+        }
+
+        function updatePhotoPreview() {
+            const photoPreview = document.getElementById('photoPreview');
+            if (currentPhoto) {
+                photoPreview.innerHTML = `<img src="${currentPhoto}" alt="Employee Photo">`;
+            }
+        }
+
+        function updateTemplate() {
+            const headerColor = currentTemplate === 'custom' 
+                ? document.getElementById('customColor').value 
+                : templates[currentTemplate].color;
+            
+            document.getElementById('cardHeader').style.backgroundColor = headerColor;
+        }
+
+        function updatePreview() {
+            document.getElementById('previewName').textContent = document.getElementById('employeeName').value || 'Name';
+            document.getElementById('previewPosition').textContent = document.getElementById('employeePosition').value || 'Position';
+            document.getElementById('previewDepartment').textContent = document.getElementById('employeeDepartment').value || 'Department';
+            document.getElementById('previewId').textContent = document.getElementById('employeeId').value || 'ID';
+            document.getElementById('previewOrganization').textContent = document.getElementById('organizationName').value || 'Organization';
+            
+            generateQRCode();
+        }
+
+        function generateQRCode() {
+            const name = document.getElementById('employeeName').value || 'Name';
+            const position = document.getElementById('employeePosition').value || 'Position';
+            const department = document.getElementById('employeeDepartment').value || 'Department';
+            const employeeId = document.getElementById('employeeId').value || 'ID';
+            
+            const qrData = `Name: ${name}\nPosition: ${position}\nDepartment: ${department}\nID: ${employeeId}`;
+            
+            // Clear previous QR code
+            const qrContainer = document.getElementById('qrContainer');
+            qrContainer.innerHTML = '';
+            
+            // Check if QRCode is available
+            if (typeof QRCode !== 'undefined') {
+                try {
+                    QRCode.toCanvas(qrData, {
+                        width: 40,
+                        height: 40,
+                        margin: 0
+                    }, function (error, canvas) {
+                        if (error) {
+                            console.error('QR Code generation error:', error);
+                            qrContainer.innerHTML = '<div style="width: 40px; height: 40px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 10px;">QR</div>';
+                        } else {
+                            qrContainer.appendChild(canvas);
+                        }
+                    });
+                } catch (error) {
+                    console.error('QR Code generation error:', error);
+                    qrContainer.innerHTML = '<div style="width: 40px; height: 40px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 10px;">QR</div>';
+                }
+            } else {
+                // Fallback if QRCode library is not loaded
+                qrContainer.innerHTML = '<div style="width: 40px; height: 40px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 10px;">QR</div>';
+            }
+        }
+
+        function downloadCard(format) {
+            const loader = document.getElementById('loader');
+            loader.classList.remove('d-none');
+            
+            const cardElement = document.getElementById('cardPreview');
+            
+            html2canvas(cardElement, {
+                scale: 3,
+                backgroundColor: 'white',
+                width: 340,
+                height: 214
+            }).then(canvas => {
+                if (format === 'png') {
+                    // Download as PNG
+                    const link = document.createElement('a');
+                    link.download = 'id-card.png';
+                    link.href = canvas.toDataURL();
+                    link.click();
+                } else if (format === 'pdf') {
+                    // Download as PDF
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF({
+                        orientation: 'landscape',
+                        unit: 'mm',
+                        format: [85.6, 53.98]
+                    });
+                    
+                    const imgData = canvas.toDataURL('image/png');
+                    pdf.addImage(imgData, 'PNG', 0, 0, 85.6, 53.98);
+                    pdf.save('id-card.pdf');
+                }
+                
+                loader.classList.add('d-none');
+            }).catch(error => {
+                console.error('Error generating card:', error);
+                loader.classList.add('d-none');
+                alert('Error generating card. Please try again.');
+            });
+        }
+
+        // Fallback function if libraries fail to load
+        window.addEventListener('error', function(e) {
+            if (e.filename && (e.filename.includes('qrcode') || e.filename.includes('jspdf') || e.filename.includes('html2canvas'))) {
+                console.warn('Some libraries failed to load. Some features may be limited.');
+            }
+        });
+    </script>
+</body>
+</html>

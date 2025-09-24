@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redact PDF Tool - Secure Document Redaction</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Securely redact sensitive information from PDF documents with our easy-to-use online tool. Local processing ensures complete privacy.">
+    <meta name="keywords" content="PDF redaction, document security, privacy, redact PDF, sensitive information, document editing">
+    <meta name="author" content="Free AI Tools Online">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Redact PDF Tool - Secure Document Redaction">
+    <meta property="og:description" content="Securely redact sensitive information from PDF documents with our easy-to-use online tool.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://freeaitoolsonline.com/redact-pdf">
+    <meta property="og:site_name" content="Free AI Tools Online">
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Redact PDF Tool - Secure Document Redaction">
+    <meta name="twitter:description" content="Securely redact sensitive information from PDF documents with our easy-to-use online tool.">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="text-center mb-4">
+        <h1 class="display-4 fw-bold text-gradient mb-3">Redact PDF Tool</h1>
+        <p class="lead text-muted">Securely redact sensitive information from PDF documents with our<br>easy-to-use online tool</p>
+    </header>
+
+    <!-- Upload Section -->
+    <section class="upload-section mb-5">
+        <div class="upload-card">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i class="bi bi-cloud-upload me-2"></i>Upload Your PDF
+                </h3>
+                <p class="card-subtitle mb-0">Select a PDF file to start redacting sensitive information</p>
+            </div>
+            
+            <!-- Upload Content -->
+            <div id="uploadContent" class="card-body">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                    </div>
+                    <h4>Click or drag to upload your PDF</h4>
+                    <p class="text-muted">PDF files only (max 50MB)</p>
+                    <p class="text-muted small">Your files are processed locally and never uploaded to our servers</p>
+                </div>
+                <input type="file" id="pdfInput" accept=".pdf" style="display: none;">
+            </div>
+            
+            <!-- Upload Preview (Hidden initially) -->
+            <div id="uploadPreview" class="card-body d-none">
+                <div class="file-preview">
+                    <div class="file-icon">
+                        <i class="bi bi-file-earmark-pdf text-danger"></i>
+                    </div>
+                    <div class="file-info">
+                        <h5 id="fileName">document.pdf</h5>
+                        <p class="text-muted mb-0">
+                            <span id="fileSize">0 KB</span> • <span id="pageCount">0 pages</span>
+                        </p>
+                    </div>
+                    <button type="button" class="btn btn-outline-success btn-sm" id="changeFile">
+                        <i class="bi bi-arrow-repeat me-1"></i>Change File
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content (Hidden initially) -->
+    <div id="mainContent" class="container-fluid">
+        <div class="main-content-wrapper">
+            <!-- Left Sidebar - Redaction Tools -->
+            <div class="redaction-tools-sidebar">
+                <div class="redaction-tools">
+                    <div class="tools-header">
+                        <i class="bi bi-palette me-2"></i>Redaction Tools
+                    </div>
+                    <div class="tools-content">
+                        <!-- Color Selection -->
+                        <div class="tool-group">
+                            <label for="redactionColor">Redaction Color</label>
+                            <div class="color-options">
+                                <div class="color-option active" data-color="#000000" style="background-color: #000000;" title="Black - Standard redaction"></div>
+                                <div class="color-option" data-color="#dc3545" style="background-color: #dc3545;" title="Red - Highly sensitive"></div>
+                                <div class="color-option" data-color="#ffffff" style="background-color: #ffffff; border: 2px solid #dee2e6;" title="White - Text removal"></div>
+                                <div class="color-option" data-color="#ffc107" style="background-color: #ffc107;" title="Yellow - Highlight areas"></div>
+                            </div>
+                        </div>
+
+                        <!-- Brush Size -->
+                        <div class="tool-group">
+                            <label for="brushSize">Brush Size</label>
+                            <div class="brush-size-container">
+                                <input type="range" class="form-range brush-size-slider" id="brushSize" min="5" max="50" value="20">
+                                <div class="brush-size-labels">
+                                    <span>Small</span>
+                                    <span>Large</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tool Buttons -->
+                        <div class="tool-buttons">
+                            <button type="button" class="btn btn-outline-primary" id="selectMode">
+                                <i class="bi bi-cursor me-2"></i>Selection Mode
+                            </button>
+                            <button type="button" class="btn btn-outline-warning" id="undoRedaction">
+                                <i class="bi bi-arrow-counterclockwise me-2"></i>Undo Last
+                            </button>
+                            <button type="button" class="btn btn-outline-danger" id="clearAll">
+                                <i class="bi bi-trash me-2"></i>Clear All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Content Area - PDF Viewer -->
+            <div class="pdf-viewer-area">
+                <div class="pdf-viewer-container">
+                    <div class="pdf-viewer" id="pdfViewer">
+                        <div class="viewer-placeholder">
+                            <i class="bi bi-file-earmark-pdf display-1 text-muted mb-3"></i>
+                            <h5 class="text-muted">PDF Preview</h5>
+                            <p class="text-muted">Your PDF will appear here after upload</p>
+                        </div>
+                    </div>
+
+                    <!-- Viewer Controls -->
+                    <div class="viewer-controls-wrapper">
+                        <!-- Page Navigation -->
+                        <div class="page-navigation">
+                            <button type="button" class="btn btn-outline-secondary" id="prevPage" disabled>
+                                <i class="bi bi-chevron-left"></i>
+                            </button>
+                            <span class="page-info">
+                                Page <span id="currentPage">1</span> of <span id="totalPages">1</span>
+                            </span>
+                            <button type="button" class="btn btn-outline-secondary" id="nextPage" disabled>
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Zoom Controls -->
+                        <div class="zoom-controls">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="zoomOut">
+                                <i class="bi bi-zoom-out"></i>
+                            </button>
+                            <span class="zoom-level">
+                                Zoom Level<br>
+                                <span id="zoomLevel">100%</span>
+                            </span>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="zoomIn">
+                                <i class="bi bi-zoom-in"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-info btn-sm" id="fitWidth">
+                                <i class="bi bi-arrows-angle-expand me-1"></i>Fit Width
+                            </button>
+                            <button type="button" class="btn btn-outline-info btn-sm" id="actualSize">
+                                <i class="bi bi-aspect-ratio me-1"></i>Actual Size
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Section -->
+                <div class="download-section">
+                    <h5><i class="bi bi-download me-2"></i>Download Redacted PDF</h5>
+                    <p class="mb-3">The redacted areas will be permanently removed from the downloaded PDF.</p>
+                    <button type="button" class="btn btn-light btn-lg" id="downloadRedacted">
+                        <i class="bi bi-file-earmark-arrow-down me-2"></i>Download Redacted PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tips & Tricks Section -->
+    <section class="tips-section mt-5">
+        <div class="tips-card">
+            <div class="tips-header">
+                <h2 class="tips-title">
+                    <i class="bi bi-lightbulb text-warning me-2"></i>Tips & Tricks
+                </h2>
+                <p class="tips-subtitle">Learn how to effectively redact your PDF documents</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="tip-item">
+                        <div class="tip-number">1</div>
+                        <h6 class="tip-title">Upload Your PDF</h6>
+                        <p class="tip-description">Click the upload area or drag and drop your PDF file. Files are processed locally for maximum security.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="tip-item">
+                        <div class="tip-number">2</div>
+                        <h6 class="tip-title">Select Redaction Areas</h6>
+                        <p class="tip-description">Click and drag over sensitive text or information you want to redact. Use different colors for different types of information.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="tip-item">
+                        <div class="tip-number">3</div>
+                        <h6 class="tip-title">Adjust Brush Size</h6>
+                        <p class="tip-description">Use the brush size slider to make precise redactions. Smaller brushes for text, larger for blocks of content.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="tip-item">
+                        <div class="tip-number">4</div>
+                        <h6 class="tip-title">Navigate Pages</h6>
+                        <p class="tip-description">Use the page navigation controls to move between pages and redact information across your entire document.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="tip-item">
+                        <div class="tip-number">5</div>
+                        <h6 class="tip-title">Review and Download</h6>
+                        <p class="tip-description">Review all redacted areas carefully before downloading. The redacted information will be permanently removed.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="tip-item">
+                        <div class="tip-number">6</div>
+                        <h6 class="tip-title">Privacy & Security</h6>
+                        <p class="tip-description">All processing happens in your browser. Your documents never leave your device, ensuring complete privacy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="row mt-5">
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <h6 class="info-title">
+                            <i class="bi bi-shield-check text-success me-2"></i>What to Redact
+                        </h6>
+                        <ul class="info-list">
+                            <li>Social Security Numbers</li>
+                            <li>Bank Account Numbers</li>
+                            <li>Personal Addresses</li>
+                            <li>Phone Numbers</li>
+                            <li>Email Addresses</li>
+                            <li>Signatures</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <h6 class="info-title">
+                            <i class="bi bi-palette text-primary me-2"></i>Color Coding
+                        </h6>
+                        <ul class="info-list">
+                            <li><span class="color-dot" style="background: #000000;"></span>Black - Standard redaction</li>
+                            <li><span class="color-dot" style="background: #dc3545;"></span>Red - Highly sensitive</li>
+                            <li><span class="color-dot" style="background: #ffffff; border: 1px solid #ccc;"></span>White - Text removal</li>
+                            <li><span class="color-dot" style="background: #ffc107;"></span>Yellow - Highlight areas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="info-card">
+                        <h6 class="info-title">
+                            <i class="bi bi-check-circle text-success me-2"></i>Best Practices
+                        </h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="info-list">
+                                    <li>Review each page carefully</li>
+                                    <li>Use consistent redaction colors</li>
+                                    <li>Check headers and footers</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="info-list">
+                                    <li>Verify metadata is clean</li>
+                                    <li>Test with a sample first</li>
+                                    <li>Keep original backups</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Modal -->
+    <div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center py-4">
+                    <div class="spinner-border text-primary mb-3" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <h5 id="loadingText">Processing PDF...</h5>
+                    <p class="text-muted mb-0">Please wait while we process your document</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="notificationToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                <strong class="me-auto">Success</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Operation completed successfully!
+            </div>
+        </div>
+    </div>
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Redact PDF Tool",
+        "description": "Securely redact sensitive information from PDF documents with our easy-to-use online tool. Local processing ensures complete privacy.",
+        "url": "https://freeaitoolsonline.com/redact-pdf",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Free AI Tools Online"
+        }
+    }
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+

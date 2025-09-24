@@ -1,0 +1,59 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+/* Ensure full width use inside prebuilt container */
+body { margin: 0; }
+
+/* Cards */
+.tip-card, .how-to-card {
+    border-radius: 12px;
+    border: 1px solid #e9e9e9;
+    background-color: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tip-card:hover, .how-to-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(13, 110, 253, 0.08);
+}
+
+/* Step number style */
+.step-number {
+    background-color: #0d6efd;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Output pre */
+#sqlOutput {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Segoe UI", monospace;
+    font-size: 0.95rem;
+    color: #222;
+}
+
+/* Buttons default */
+.btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: #fff;
+    border-radius: 8px;
+}
+.btn-primary:hover {
+    filter: brightness(0.95);
+}
+
+/* Outline primary */
+.btn-outline-primary {
+    border-radius: 8px;
+    border-color: #0d6efd;
+}
+
+/* Small adjustments for mobile */
+@media (max-width: 575.98px) {
+    #nlInput { font-size: 0.95rem; }
+}

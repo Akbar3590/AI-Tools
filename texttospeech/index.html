@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Text to Speech Converter Online</title>
+  <meta name="description" content="Convert text into natural-sounding speech instantly with our free Text to Speech Tool. Choose from multiple voices, languages, and speeds. Download or play audio instantly.">
+  <meta name="keywords" content="text to speech, tts online, free text reader, voice generator, ai speech converter">
+  
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Tool Section -->
+  <section class="py-4 px-3 px-md-4">
+    <h2 class="mb-4 text-center fw-bold text-primary">Text to Speech Converter</h2>
+    
+    <div class="mb-3">
+      <label for="textInput" class="form-label">Enter Text</label>
+      <textarea id="textInput" class="form-control" rows="5" placeholder="Type or paste your text here..."></textarea>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-4 d-none">
+        <label for="languageSelect" class="form-label">Language</label>
+        <select id="languageSelect" class="form-select">
+          <option value="en">English</option>
+          <option value="es">Spanish</option>
+          <option value="hi">Hindi</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label for="voiceSelect" class="form-label">Voice</label>
+        <select id="voiceSelect" class="form-select">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="neutral">Neutral</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label for="speedRange" class="form-label">Speed</label>
+        <input type="range" class="form-range" id="speedRange" min="0.5" max="1.5" step="0.1" value="1">
+        <small class="text-muted">Adjust playback speed</small>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <button id="generateBtn" class="btn btn-primary btn-rounded px-4 me-2">
+        <i class="bi bi-play-circle me-1"></i> Generate Speech
+      </button>
+      <button id="downloadBtn" class="btn btn-outline-secondary btn-rounded px-4 me-2 d-none">
+        <i class="bi bi-download me-1"></i> Download
+      </button>
+      <button id="copyBtn" class="btn btn-outline-secondary btn-rounded px-4 d-none">
+        <i class="bi bi-clipboard me-1"></i> Copy URL
+      </button>
+    </div>
+
+    <!-- Loader -->
+    <div class="d-flex justify-content-center">
+      <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <!-- Audio Player -->
+    <div id="audioContainer" class="mt-4 d-none">
+      <audio id="audioPlayer" controls class="w-100"></audio>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section py-5 bg-light">
+    <div class="px-3 px-md-4">
+      <div class="row">
+        <div class="col-12">
+          <h3 class="section-title text-center mb-5">Why Choose Our Text to Speech Tool</h3>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-soundwave text-primary fs-1 mb-3"></i>
+              <h5 class="card-title">Natural Voices</h5>
+              <p class="card-text">Generate speech that sounds realistic and human-like with multiple voice options.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-globe text-success fs-1 mb-3"></i>
+              <h5 class="card-title">Multi-Language</h5>
+              <p class="card-text">Supports multiple languages including English, Spanish, French, Hindi, and more.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-lightning-charge text-warning fs-1 mb-3"></i>
+              <h5 class="card-title">Instant Conversion</h5>
+              <p class="card-text">Convert text into speech instantly without any downloads or installations.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-phone text-info fs-1 mb-3"></i>
+              <h5 class="card-title">Mobile Friendly</h5>
+              <p class="card-text">Works seamlessly on desktops, tablets, and mobile devices for easy access anywhere.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips and Tricks Section -->
+  <section class="tips-section mt-5">
+    <div class="px-3 px-md-4">
+      <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-lightbulb text-warning me-2"></i> Clear Pronunciation</h5>
+              <p class="card-text">Use short sentences and proper punctuation for clearer and smoother speech output.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-translate text-primary me-2"></i> Multilingual Texts</h5>
+              <p class="card-text">Select the correct language for accurate pronunciation when converting multilingual content.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-speedometer text-danger me-2"></i> Adjust Speed</h5>
+              <p class="card-text">Modify speech speed for learning, presentations, or accessibility purposes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Use Section -->
+  <section class="how-to-section mt-5">
+    <div class="px-3 px-md-4">
+      <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+      <div class="card">
+        <div class="card-body">
+          <ol>
+            <li>Enter or paste your text into the input box.</li>
+            <li>Select your preferred language and voice type.</li>
+            <li>Adjust the speed if needed.</li>
+            <li>Click "Generate Speech" to listen instantly.</li>
+            <li>Download or copy the audio link for later use.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section mt-5 py-5 bg-light">
+    <div class="px-3 px-md-4">
+      <h3 class="section-title text-center mb-4">Frequently Asked Questions</h3>
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq1">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+              Is this Text to Speech tool free?
+            </button>
+          </h2>
+          <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Yes, our Text to Speech tool is 100% free to use with no hidden costs.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+              Can I download the generated speech?
+            </button>
+          </h2>
+          <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Yes, you can download the audio file after generating speech using the download button.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Free Text to Speech Converter",
+    "applicationCategory": "Utility",
+    "operatingSystem": "Web Browser",
+    "description": "Convert text into natural-sounding speech instantly with our free Text to Speech Tool. Supports multiple languages and voices with download options.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

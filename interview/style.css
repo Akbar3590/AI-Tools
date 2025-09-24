@@ -1,0 +1,14 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+.output-section {
+  transition: all 0.3s ease-in-out;
+}

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorem Ipsum Generator - Free Text Placeholder Tool</title>
+    <meta name="description" content="Generate Lorem Ipsum placeholder text instantly. Create paragraphs, words, or sentences for your design and development projects. Free online Lorem Ipsum generator tool.">
+    <meta name="keywords" content="lorem ipsum generator, placeholder text, dummy text, filler text, design text, development tool, text generator">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Schema.org structured data for the tool itself -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Lorem Ipsum Generator",
+        "description": "A free online tool to generate Lorem Ipsum placeholder text for design and development projects. Create paragraphs, words, or sentences instantly.",
+        "url": "https://freeaitoolsonline.com/",
+        "applicationCategory": "Text Generator Tool",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "creator": {
+            "@type": "Organization",
+            "name": "Free AI Tools Online"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Main Tool Section -->
+    <section class="tool-section">
+        <div class="px-3 px-md-4">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <header class="text-center mb-4">
+                        <h2 class="tool-title fw-bold text-primary">Lorem Ipsum Generator</h2>
+                        <p class="tool-description fw-bold">Generate placeholder text instantly for your design and development projects</p>
+                    </header>
+                </div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <div class="card tool-card">
+                        <div class="card-body">
+                            <!-- Generation Options -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <label for="textType" class="form-label">Text Type</label>
+                                    <select class="form-select" id="textType">
+                                        <option value="paragraphs">Paragraphs</option>
+                                        <option value="words">Words</option>
+                                        <option value="sentences">Sentences</option>
+                                        <option value="lists">Lists</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="textAmount" class="form-label">Amount</label>
+                                    <input type="number" class="form-control" id="textAmount" value="3" min="1" max="100">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="startWithLorem" class="form-label">Start with Lorem Ipsum</label>
+                                    <select class="form-select" id="startWithLorem">
+                                        <option value="true">Yes</option>
+                                        <option value="false">No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Advanced Options -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="includeHTML" value="">
+                                        <label class="form-check-label" for="includeHTML">
+                                            Include HTML tags (p, strong, em)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="addLineBreaks" value="">
+                                        <label class="form-check-label" for="addLineBreaks">
+                                            Add line breaks between paragraphs
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Generate Button -->
+                            <div class="text-center mb-4">
+                                <button type="button" class="btn btn-primary btn-generate" id="generateBtn">
+                                    <i class="bi bi-magic me-2"></i>Generate Lorem Ipsum
+                                </button>
+                                <button type="button" class="btn btn-outline-success ms-2" id="clearBtn">
+                                    <i class="bi bi-trash me-2"></i>Clear
+                                </button>
+                            </div>
+                            
+                            <!-- Loader -->
+                            <div class="d-flex justify-content-center">
+                                <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Results Section -->
+                            <div id="resultsSection" class="d-none">
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label for="loremOutput" class="form-label">Generated Lorem Ipsum Text</label>
+                                        <div>
+                                            <span id="wordCount" class="badge bg-info me-2">0 words</span>
+                                            <span id="charCount" class="badge bg-secondary">0 characters</span>
+                                        </div>
+                                    </div>
+                                    <textarea class="form-control" id="loremOutput" rows="12" readonly></textarea>
+                                </div>
+                                <div class="text-center">
+                                    <button type="button" class="btn btn-success btn-copy" id="copyBtn">
+                                        <i class="bi bi-clipboard me-2"></i>Copy to Clipboard
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary ms-2" id="downloadBtn">
+                                        <i class="bi bi-download me-2"></i>Download as TXT
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section py-5 bg-light">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-5">Why Choose Our Lorem Ipsum Generator</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-lightning-charge text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Lightning Fast</h5>
+                            <p class="card-text">Generate placeholder text instantly with our optimized text generation algorithms.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-gear text-success"></i>
+                            </div>
+                            <h5 class="card-title">Customizable Options</h5>
+                            <p class="card-text">Choose paragraphs, words, sentences, or lists with various formatting options.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-code-square text-info"></i>
+                            </div>
+                            <h5 class="card-title">HTML Support</h5>
+                            <p class="card-text">Generate text with HTML tags for web development and design projects.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-phone text-warning"></i>
+                            </div>
+                            <h5 class="card-title">Mobile Friendly</h5>
+                            <p class="card-text">Works perfectly on all devices - desktop, tablet, and mobile phones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips and Tricks section -->
+    <section class="tips-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-lightbulb text-warning me-2"></i>
+                                Design Mockups
+                            </h5>
+                            <p class="card-text">Use Lorem Ipsum in design mockups to focus on layout and visual elements without being distracted by content.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-code text-primary me-2"></i>
+                                Web Development
+                            </h5>
+                            <p class="card-text">Perfect for testing layouts, typography, and responsive design before real content is available.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-printer text-success me-2"></i>
+                                Print Design
+                            </h5>
+                            <p class="card-text">Use for brochures, flyers, and print materials to visualize text flow and spacing.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-file-text text-info me-2"></i>
+                                Content Planning
+                            </h5>
+                            <p class="card-text">Estimate content length and plan page layouts by using different amounts of placeholder text.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-palette text-danger me-2"></i>
+                                Typography Testing
+                            </h5>
+                            <p class="card-text">Test different fonts, sizes, and line heights with consistent placeholder text.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-translate text-secondary me-2"></i>
+                                Language Neutral
+                            </h5>
+                            <p class="card-text">Lorem Ipsum is language-neutral, making it perfect for international projects and multilingual designs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use section -->
+    <section class="how-to-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-10">
+                        <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+                        <div class="card how-to-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">1</div>
+                                            <div class="step-content">
+                                                <h5>Choose Text Type</h5>
+                                                <p>Select whether you want paragraphs, words, sentences, or lists based on your project needs.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">2</div>
+                                            <div class="step-content">
+                                                <h5>Set Amount</h5>
+                                                <p>Specify how many paragraphs, words, or sentences you need for your design or development project.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">3</div>
+                                            <div class="step-content">
+                                                <h5>Configure Options</h5>
+                                                <p>Choose whether to start with Lorem Ipsum, include HTML tags, or add line breaks based on your requirements.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">4</div>
+                                            <div class="step-content">
+                                                <h5>Generate and Copy</h5>
+                                                <p>Click generate to create your placeholder text, then copy it to your clipboard or download as a text file.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section mt-5 py-5 bg-light">
+        <div class="px-3 px-md-4">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <h3 class="section-title text-center mb-4">Frequently Asked Questions</h3>
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq1">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                    What is Lorem Ipsum and why is it used?
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Lorem Ipsum is placeholder text used in the printing and typesetting industry since the 1500s. It allows designers and developers to focus on visual elements without being distracted by readable content.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                    Can I use Lorem Ipsum for commercial projects?
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, Lorem Ipsum is free to use for any purpose, including commercial projects. It has no copyright restrictions and is considered public domain text.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                    What is the maximum amount of text I can generate?
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    You can generate up to 100 paragraphs, 1000 words, or 500 sentences at once. This should be sufficient for most design and development projects.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                    Does the generated text include HTML formatting?
+                                </button>
+                            </h2>
+                            <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    You can choose to include basic HTML tags like paragraph, strong, and emphasis tags by checking the HTML option. This is useful for web development projects.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Override Fetch Script -->
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+

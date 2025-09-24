@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta SEO -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="title" content="Code Translation Tool - Translate Code Between Languages" />
+    <meta name="description" content="Translate code snippets between programming languages. Convert functions classes and snippets quickly for learning or migration." />
+    <meta name="keywords" content="code translation, translate code, convert code, code converter, language translator for code" />
+    <title>Code Translation Tool - Translate Code Between Languages</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Schema.org for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Code Translation Tool",
+      "description": "Translate code snippets between programming languages. Supports many languages and provides idiomatic translations and notes.",
+      "applicationCategory": "DeveloperTool",
+      "operatingSystem": "Any",
+      "url": "https://freeaitoolsonline.com/code-translation-tool",
+      "creator": {
+        "@type": "Organization",
+        "name": "Free AI Tools Online",
+        "url": "https://freeaitoolsonline.com"
+      }
+    }
+    </script>
+
+    <!-- Tool built for https://freeaitoolsonline.com/ -->
+</head>
+<body style="background-color: white; font-family: 'Segoe UI', sans-serif; color: #333;">
+
+    <section class="px-3 px-md-5 w-100 mt-5">
+        <h2 class="fw-bold mb-3 text-center text-primary">Code Translation Tool</h2>
+        <p class="text-center mb-4" style="font-size:1.05rem;">Paste code and translate it between programming languages</p>
+
+        <div class="row g-3 align-items-start">
+            <div class="col-12 col-md-8">
+                <label for="codeInput" class="form-label visually-hidden">Code input</label>
+                <textarea id="codeInput" class="form-control" rows="10" placeholder="Paste your code here. For example a Python function, a JS snippet, or SQL query."></textarea>
+                <div class="form-text mt-2">Optional: add a short context note like target runtime or target framework.</div>
+            </div>
+
+            <div class="col-12 col-md-4 d-grid gap-2">
+                <select id="sourceLang" class="form-select" aria-label="Source language">
+                    <option value="">Detect language automatically</option>
+                    <option value="python">Python</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="java">Java</option>
+                    <option value="php">PHP</option>
+                    <option value="csharp">C Sharp</option>
+                    <option value="go">Go</option>
+                    <option value="ruby">Ruby</option>
+                    <option value="c">C</option>
+                    <option value="cpp">C Plus Plus</option>
+                </select>
+
+                <select id="targetLang" class="form-select" aria-label="Target language">
+                    <option value="javascript">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                    <option value="php">PHP</option>
+                    <option value="csharp">C Sharp</option>
+                    <option value="go">Go</option>
+                    <option value="ruby">Ruby</option>
+                    <option value="c">C</option>
+                    <option value="cpp">C Plus Plus</option>
+                </select>
+
+                <button id="translateBtn" class="btn btn-primary btn-lg" style="border-radius:8px; padding:12px;">
+                    Translate Code
+                </button>
+
+                <button id="examplesBtn" class="btn btn-outline-primary" style="border-radius:8px; padding:10px;">
+                    Show Examples
+                </button>
+            </div>
+        </div>
+
+        <!-- Loader -->
+        <div class="d-flex justify-content-center">
+            <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Output area -->
+        <div id="outputArea" class="mt-4 p-3 border rounded bg-light" style="min-height:160px; position:relative;">
+            <div class="d-flex justify-content-end mb-2" id="outputActions" style="gap:8px; display:none;">
+                <button id="copyBtn" class="btn btn-primary btn-sm" style="border-radius:8px; padding:6px 10px;">Copy Code</button>
+                <button id="downloadBtn" class="btn btn-outline-primary btn-sm" style="border-radius:8px; padding:6px 10px;">Download</button>
+            </div>
+
+            <pre id="translatedCode" class="mb-0" style="white-space:pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;"></pre>
+        </div>
+
+        <!-- Quick controls -->
+        <div class="mt-2 d-flex gap-2">
+            <button id="formatBtn" class="btn btn-outline-secondary" style="border-radius:8px; padding:8px;">Format Output</button>
+            <button id="clearBtn" class="btn btn-outline-secondary" style="border-radius:8px; padding:8px;">Clear</button>
+        </div>
+    </section>
+
+    <!-- Tips and Tricks -->
+    <section class="tips-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Provide Context</h5>
+                            <p class="card-text">Include the runtime or framework target, for example python 3.11 or node 18, to get idiomatic translations.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Keep Snippets Small</h5>
+                            <p class="card-text">Translate smaller functions or classes at a time to get clearer and more testable results.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Review and Test</h5>
+                            <p class="card-text">Generated code may need minor adjustments. Test and adapt before using in production.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use -->
+    <section class="how-to-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+                    <div class="card how-to-card">
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <h5>Paste Code</h5>
+                                            <p>Insert the code snippet you want translated. Provide surrounding context if necessary.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <h5>Choose Languages</h5>
+                                            <p>Select source language or let the tool detect it. Pick the target language for translation.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">3</div>
+                                        <div class="step-content">
+                                            <h5>Translate</h5>
+                                            <p>Click Translate Code and wait for the tool to return an idiomatic translation with notes.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">4</div>
+                                        <div class="step-content">
+                                            <h5>Copy or Download</h5>
+                                            <p>Use Copy to clipboard or Download to save the translated snippet. Test and adapt as needed.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Required scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

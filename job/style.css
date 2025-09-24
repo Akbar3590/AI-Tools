@@ -1,0 +1,27 @@
+/* style.css */
+/* Tool built for https://freeaitoolsonline.com/ */
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  background-color: #fff;
+}
+
+.btn {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: #888;
+}
+
+#analysisOutput {
+  white-space: pre-line;
+}
+    

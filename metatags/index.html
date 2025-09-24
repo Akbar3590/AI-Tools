@@ -1,0 +1,215 @@
+<!-- Meta Tags Generator Tool -->
+<!-- Tool built for https://freeaitoolsonline.com/ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Tags Generator Tool - Free AI Tools Online</title>
+    <meta name="description" content="Generate SEO-optimized meta title, description, and keywords instantly with our Meta Tags Generator Tool. Perfect for websites, blogs, and online content.">
+    <meta name="keywords" content="meta tags generator, seo meta title, meta description tool, seo keywords generator, free ai tools">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Schema.org SoftwareApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Meta Tags Generator Tool",
+      "operatingSystem": "All",
+      "applicationCategory": "SEO Tool",
+      "description": "Generate SEO-friendly meta title, description, and keywords for websites and blogs instantly.",
+      "url": "https://freeaitoolsonline.com/meta-tags-generator"
+    }
+    </script>
+</head>
+<body>
+
+<section class="px-3 px-md-4 mt-4">
+    <h2 class="mb-4 text-center">Meta Tags Generator Tool</h2>
+
+    <!-- Input Section -->
+    <div class="mb-3">
+        <label for="toolName" class="form-label">Enter Tool or Page Name</label>
+        <input type="text" id="toolName" class="form-control" placeholder="e.g. Free AI Image Generator">
+    </div>
+
+    <!-- Generate Button -->
+    <button id="generateBtn" class="btn btn-primary btn-rounded px-4 py-2">Generate Meta Tags</button>
+
+    <!-- Loader -->
+    <div class="d-flex justify-content-center">
+        <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Output Section -->
+<div id="output" class="mt-4 d-none">
+    <!-- Meta Title -->
+    <div class="mb-3">
+        <label class="form-label">
+            Meta Title <small class="text-muted">(SEO: Keep under 60 for best results)</small>
+            (<span id="titleCount">0</span> characters)
+        </label>
+        <div class="input-group">
+            <textarea id="metaTitle" class="form-control" rows="2"></textarea>
+            <button class="btn btn-outline-primary" type="button" onclick="copyToClipboard('metaTitle')">Copy</button>
+        </div>
+    </div>
+
+    <!-- Meta Description -->
+    <div class="mb-3">
+        <label class="form-label">
+            Meta Description <small class="text-muted">(SEO: Keep under 160 for best results)</small>
+            (<span id="descCount">0</span> characters)
+        </label>
+        <div class="input-group">
+            <textarea id="metaDescription" class="form-control" rows="3"></textarea>
+            <button class="btn btn-outline-primary" type="button" onclick="copyToClipboard('metaDescription')">Copy</button>
+        </div>
+    </div>
+
+    <!-- Meta Keywords -->
+    <div class="mb-3">
+        <label class="form-label">
+            Meta Keywords <small class="text-muted">(SEO: comma-separated)</small>
+            (<span id="keywordsCount">0</span> characters)
+        </label>
+        <div class="input-group">
+            <textarea id="metaKeywords" class="form-control" rows="2"></textarea>
+            <button class="btn btn-outline-primary" type="button" onclick="copyToClipboard('metaKeywords')">Copy</button>
+        </div>
+    </div>
+
+    <!-- Full Description -->
+    <div class="mb-3">
+        <label class="form-label">
+            Full Description <small class="text-muted">(300–500 characters recommended)</small>
+            (<span id="fullDescCount">0</span> characters)
+        </label>
+        <div class="input-group">
+            <textarea id="fullDescription" class="form-control" rows="5"></textarea>
+            <button class="btn btn-outline-primary" type="button" onclick="copyToClipboard('fullDescription')">Copy</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyToClipboard(elementId) {
+    const el = document.getElementById(elementId);
+    el.select();
+    el.setSelectionRange(0, 99999); // For mobile compatibility
+    navigator.clipboard.writeText(el.value).then(() => {
+        alert("Copied to clipboard!");
+    }).catch(err => {
+        console.error("Failed to copy: ", err);
+    });
+}
+</script>
+
+
+</section>
+
+<!-- Tips and Tricks -->
+<section class="tips-section mt-5">
+    <div class="px-3 px-md-4">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card tip-card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Optimal Title Length</h5>
+                        <p class="card-text">Keep your meta title between 50-60 characters for the best SEO display in search results.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card tip-card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Keyword Placement</h5>
+                        <p class="card-text">Include your main keyword at the start of your title and description for better ranking.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card tip-card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Unique Descriptions</h5>
+                        <p class="card-text">Write unique meta descriptions for each page to improve click-through rates and avoid duplication issues.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How to Use -->
+<section class="how-to-section mt-5">
+    <div class="px-3 px-md-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+                <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+                <div class="card how-to-card">
+                    <div class="card-body">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="step-item">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h5>Enter Tool or Page Name</h5>
+                                        <p>Type the name of your tool, page, or article to generate relevant meta tags.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="step-item">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h5>Click Generate</h5>
+                                        <p>Our AI will instantly create SEO-optimized meta title, description, and keywords.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="step-item">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h5>Check Character Counts</h5>
+                                        <p>Ensure your meta tags fit within ideal length for search engine display.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="step-item">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h5>Copy and Use</h5>
+                                        <p>Copy the generated tags and paste them into your HTML or CMS settings.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Override Fetch -->
+<script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+<!-- Custom Script -->
+<script src="script.js"></script>
+
+</body>
+</html>

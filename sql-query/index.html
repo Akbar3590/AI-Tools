@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="SQL Query Generator - Natural Language to SQL">
+    <meta name="description" content="SQL Query Generator converts natural language into SQL queries. Use this free tool to create select insert update and delete queries from plain text descriptions.">
+    <meta name="keywords" content="SQL Query Generator, natural language to SQL, SQL generator, query builder, AI SQL">
+    <title>SQL Query Generator - Natural Language to SQL</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Schema.org for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SQL Query Generator",
+        "description": "Convert natural language into SQL queries. Generate select insert update and delete statements suitable for many SQL dialects.",
+        "applicationCategory": "DeveloperTool",
+        "operatingSystem": "Any",
+        "url": "https://freeaitoolsonline.com/sql-query-generator",
+        "creator": {
+            "@type": "Organization",
+            "name": "Free AI Tools Online",
+            "url": "https://freeaitoolsonline.com"
+        }
+    }
+    </script>
+
+    <!-- Tool built for https://freeaitoolsonline.com/ -->
+</head>
+<body style="background-color: white; font-family: 'Segoe UI', sans-serif; color: #333;">
+
+    <section class="px-3 px-md-5 w-100 mt-5">
+        <h2 class="fw-bold mb-4 text-center text-primary">SQL Query Generator</h2>
+        <p class="text-center mb-4" style="font-size: 1.05rem;">Write natural language and get SQL queries</p>
+
+        <!-- Input area and action buttons -->
+        <div class="row g-3 align-items-start">
+            <div class="col-12 col-md-8">
+                <label for="nlInput" class="form-label visually-hidden">Natural language description</label>
+                <textarea id="nlInput" class="form-control" rows="6" placeholder="Describe the query you want, for example: show me total sales per product for 2024 where sales greater than 1000"></textarea>
+                <div class="form-text mt-2">Optional: specify SQL dialect like MySQL, Postgres, SQL Server, or leave blank for generic SQL.</div>
+            </div>
+
+            <div class="col-12 col-md-4 d-grid gap-2">
+                <select id="dialect" class="form-select" aria-label="SQL dialect">
+                    <option value="">Generic SQL</option>
+                    <option value="mysql">MySQL</option>
+                    <option value="postgresql">PostgreSQL</option>
+                    <option value="sqlserver">SQL Server</option>
+                    <option value="sqlite">SQLite</option>
+                </select>
+
+                <button id="generateBtn" class="btn btn-primary btn-lg" style="border-radius:8px; padding:12px;">
+                    Generate SQL
+                </button>
+
+                <button id="examplesBtn" class="btn btn-outline-primary" style="border-radius:8px; padding:10px;">
+                    Show Examples
+                </button>
+            </div>
+        </div>
+
+        <!-- Loader -->
+        <div class="d-flex justify-content-center">
+            <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Output area with copy and download -->
+        <div class="mt-4 p-3 border rounded bg-light" id="outputArea" style="min-height:120px;">
+            <pre id="sqlOutput" class="mb-0" style="white-space:pre-wrap;"></pre>
+        </div>
+
+        <div class="mt-2 d-flex gap-2">
+            <button id="copySqlBtn" class="btn btn-primary" style="border-radius:8px; padding:8px; display:none;">
+                Copy SQL
+            </button>
+            <button id="downloadBtn" class="btn btn-outline-primary" style="border-radius:8px; padding:8px; display:none;">
+                Download SQL
+            </button>
+            <button id="clearBtn" class="btn btn-outline-secondary" style="border-radius:8px; padding:8px;">
+                Clear
+            </button>
+        </div>
+    </section>
+
+    <!-- Tips and Tricks -->
+    <section class="tips-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Be Specific</h5>
+                            <p class="card-text">Include table names and column names when possible to get accurate queries. Mention filters and grouping explicitly.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Specify Dialect</h5>
+                            <p class="card-text">Select the SQL dialect if you need functions or syntax that are dialect specific, for example limit vs top.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Validate Before Use</h5>
+                            <p class="card-text">Review and test generated SQL in a safe environment before running on production databases.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use -->
+    <section class="how-to-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+                    <div class="card how-to-card">
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <h5>Describe Your Query</h5>
+                                            <p>Type a plain language description of the data you want to fetch or modify. Include example column names when possible.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <h5>Select SQL Dialect</h5>
+                                            <p>Pick a dialect if you need specific syntax for MySQL Postgres SQLite or SQL Server.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">3</div>
+                                        <div class="step-content">
+                                            <h5>Generate</h5>
+                                            <p>Click Generate SQL. The tool will produce one or more SQL statements based on your description.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">4</div>
+                                        <div class="step-content">
+                                            <h5>Copy and Test</h5>
+                                            <p>Use Copy to clipboard or Download to save the SQL file. Test the query in your database client.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Required scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tic-Tac-Toe — Clean & Accessible</title>
+  <meta name="description" content="Responsive, accessible Tic-Tac-Toe with Minimax AI (easy/medium/hard), local hotseat, stats saved in localStorage." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="app__header">
+      <h2 class="app__title">Tic-Tac-Toe</h2>
+      <p class="app__subtitle ">Classic 3×3 — Human vs AI (Minimax) or Local Hotseat</p>
+    </header>
+
+    <section class="controls" aria-label="Game controls">
+      <div class="left-controls ">
+        <label class="control">
+          Mode:
+          <select id="modeSelect" aria-label="Select game mode">
+            <option value="single">Single Player (vs AI)</option>
+            <option value="local">Local 2-Player (Hotseat)</option>
+          </select>
+        </label>
+
+        <label class="control">
+          Difficulty:
+          <select id="difficultySelect" aria-label="Select AI difficulty">
+            <option value="easy">Easy (random)</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard (optimal)</option>
+          </select>
+        </label>
+
+        <label class="control">
+          You are:
+          <select id="playerSymbolSelect" aria-label="Choose X or O">
+            <option value="X">X</option>
+            <option value="O">O</option>
+          </select>
+        </label>
+
+        <label class="control toggle">
+          <input type="checkbox" id="playerStarts" />
+          Player starts
+        </label>
+      </div>
+
+      <div class="right-controls">
+        <button id="startBtn" class="btn" aria-label="Start a new game">Start</button>
+        <button id="restartBtn" class="btn" aria-label="Restart game">Restart</button>
+        <button id="undoBtn" class="btn" aria-label="Undo last move">Undo</button>
+        <label class="control toggle">
+          <input type="checkbox" id="soundToggle" checked />
+          Sound
+        </label>
+      </div>
+    </section>
+
+    <section class="status" aria-live="polite" aria-atomic="true">
+      <div class="status__player">Current player: <span id="currentPlayer">—</span></div>
+      <div class="status__text" id="statusText">Press Start to begin</div>
+    </section>
+
+    <section id="boardArea" class="board-area" aria-label="Tic Tac Toe board">
+      <div id="board" class="board" role="grid" aria-label="Tic Tac Toe grid" tabindex="0">
+        <!-- 9 cells inserted by JS. Each cell will be a button for accessibility -->
+      </div>
+    </section>
+
+    <aside class="scoreboard" aria-label="Scoreboard">
+      <h3 class="scoreboard__title">Scoreboard</h3>
+      <ul class="scoreboard__list">
+        <li>Wins: <strong id="wins">0</strong></li>
+        <li>Losses: <strong id="losses">0</strong></li>
+        <li>Draws: <strong id="draws">0</strong></li>
+      </ul>
+
+      <div class="share">
+        <button id="exportStatsBtn" class="btn">Copy stats JSON</button>
+        <small class="help">Share or paste your stats elsewhere</small>
+      </div>
+    </aside>
+
+    <footer class="app__footer">
+      <small>Accessible — Keyboard & screen reader friendly. Arrow keys move; Enter places.</small>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Word Counter Tool - Count Words, Characters, Paragraphs Online</title>
+    <meta name="description" content="Free online word counter tool to count words, characters, paragraphs, sentences, and reading time. Perfect for writers, students, and content creators.">
+    <meta name="keywords" content="word counter, character counter, paragraph counter, sentence counter, reading time calculator, text analysis tool">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <style>
+        /* Custom CSS for Word Counter Tool - Tool built for https://freeaitoolsonline.com/ */
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .tool-container {
+            padding-left: 15px;
+            padding-right: 15px;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            border-color: #0a58ca;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s ease;
+            height: 100%;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0d6efd;
+            margin-bottom: 5px;
+        }
+        
+        .stats-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .text-area {
+            min-height: 300px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            font-size: 16px;
+            line-height: 1.5;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+        
+        .text-area:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #0d6efd;
+            margin-bottom: 15px;
+        }
+        
+        .tips-card {
+            background: #f8f9fa;
+            border-left: 4px solid #0d6efd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .tips-card h5 {
+            color: #0d6efd;
+            margin-bottom: 15px;
+        }
+        
+        .reading-time {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-number {
+                font-size: 2rem;
+            }
+            
+            .text-area {
+                min-height: 250px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Word Counter Tool",
+        "description": "Free online word counter tool to count words, characters, paragraphs, sentences, and calculate reading time for any text content.",
+        "url": "https://freeaitoolsonline.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "permissions": "No special permissions required",
+        "isAccessibleForFree": true,
+        "creator": {
+            "@type": "Organization",
+            "name": "Free AI Tools Online"
+        },
+        "featureList": [
+            "Word counting",
+            "Character counting",
+            "Paragraph counting",
+            "Sentence counting",
+            "Reading time estimation",
+            "Real-time text analysis"
+        ]
+    }
+    </script>
+
+    <div class="tool-container">
+        <!-- Main Tool Section -->
+        <section class="mb-5">
+            <header class="text-center mb-4">
+                <h2 class="display-5 fw-bold text-primary mb-3">Word Counter Tool</h2>
+                <p class="lead text-muted">Count words, characters, paragraphs, and sentences in real-time. Perfect for writers, students, and content creators.</p>
+            </header>
+
+            <!-- Text Input Area -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <label for="textInput" class="form-label fw-semibold">Enter or paste your text below:</label>
+                    <textarea 
+                        id="textInput" 
+                        class="form-control text-area" 
+                        placeholder="Start typing or paste your text here to see live statistics...">
+                    </textarea>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="wordCount">0</div>
+                        <div class="stats-label">Words</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="charCount">0</div>
+                        <div class="stats-label">Characters</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="charNoSpaceCount">0</div>
+                        <div class="stats-label">Chars (no spaces)</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="sentenceCount">0</div>
+                        <div class="stats-label">Sentences</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Stats Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="paragraphCount">0</div>
+                        <div class="stats-label">Paragraphs</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="avgWordsPerSentence">0</div>
+                        <div class="stats-label">Avg Words/Sentence</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="readingTime">0</div>
+                        <div class="stats-label">Reading Time (min)</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="speakingTime">0</div>
+                        <div class="stats-label">Speaking Time (min)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <button id="clearBtn" class="btn btn-primary me-2">
+                        <i class="bi bi-trash"></i> Clear Text
+                    </button>
+                    <button id="copyStatsBtn" class="btn btn-primary">
+                        <i class="bi bi-clipboard"></i> Copy Statistics
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips and Tricks Section -->
+        <section class="mb-5">
+            <h3 class="h4 fw-bold text-primary mb-4 text-center">Tips and Tricks for Using Word Counter</h3>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="tips-card">
+                        <h5><i class="bi bi-lightbulb feature-icon d-block"></i>Writing Tips</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Aim for 150-200 words per paragraph for better readability</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Keep sentences under 20 words for clarity</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Use active voice to reduce word count</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Remove filler words like very, really, quite</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="tips-card">
+                        <h5><i class="bi bi-target feature-icon d-block"></i>Content Guidelines</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Blog posts: 1,500-2,500 words for SEO</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Social media posts: 40-80 characters for engagement</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Email subject lines: 30-50 characters</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Meta descriptions: 150-160 characters</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4 mt-2">
+                <div class="col-md-6">
+                    <div class="tips-card">
+                        <h5><i class="bi bi-clock feature-icon d-block"></i>Reading Speed Facts</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-info-circle text-primary me-2"></i>Average reading speed: 200-250 words per minute</li>
+                            <li><i class="bi bi-info-circle text-primary me-2"></i>Slow readers: 125-200 words per minute</li>
+                            <li><i class="bi bi-info-circle text-primary me-2"></i>Fast readers: 250-350 words per minute</li>
+                            <li><i class="bi bi-info-circle text-primary me-2"></i>Speaking speed: 130-150 words per minute</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="tips-card">
+                        <h5><i class="bi bi-graph-up feature-icon d-block"></i>SEO Best Practices</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-star text-warning me-2"></i>Focus on keyword density: 1-2% of total words</li>
+                            <li><i class="bi bi-star text-warning me-2"></i>Use transition words for better flow</li>
+                            <li><i class="bi bi-star text-warning me-2"></i>Break up long paragraphs for readability</li>
+                            <li><i class="bi bi-star text-warning me-2"></i>Include subheadings every 300 words</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="mb-5">
+            <h3 class="h4 fw-bold text-primary mb-4 text-center">Why Use Our Word Counter Tool</h3>
+            
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <i class="bi bi-lightning-charge feature-icon"></i>
+                    <h5 class="fw-semibold">Real-time Counting</h5>
+                    <p class="text-muted">Get instant statistics as you type without refreshing the page.</p>
+                </div>
+                
+                <div class="col-md-4 text-center">
+                    <i class="bi bi-shield-check feature-icon"></i>
+                    <h5 class="fw-semibold">Privacy Focused</h5>
+                    <p class="text-muted">Your text stays in your browser - nothing is sent to servers.</p>
+                </div>
+                
+                <div class="col-md-4 text-center">
+                    <i class="bi bi-phone feature-icon"></i>
+                    <h5 class="fw-semibold">Mobile Friendly</h5>
+                    <p class="text-muted">Works perfectly on all devices - desktop, tablet, and mobile.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <!-- Override Fetch Script -->
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    
+    <script>
+        // Word Counter Tool JavaScript - Tool built for https://freeaitoolsonline.com/
+        
+        class WordCounter {
+            constructor() {
+                this.textInput = document.getElementById('textInput');
+                this.wordCount = document.getElementById('wordCount');
+                this.charCount = document.getElementById('charCount');
+                this.charNoSpaceCount = document.getElementById('charNoSpaceCount');
+                this.sentenceCount = document.getElementById('sentenceCount');
+                this.paragraphCount = document.getElementById('paragraphCount');
+                this.avgWordsPerSentence = document.getElementById('avgWordsPerSentence');
+                this.readingTime = document.getElementById('readingTime');
+                this.speakingTime = document.getElementById('speakingTime');
+                this.clearBtn = document.getElementById('clearBtn');
+                this.copyStatsBtn = document.getElementById('copyStatsBtn');
+                
+                this.init();
+            }
+            
+            init() {
+                // Add event listeners
+                this.textInput.addEventListener('input', () => this.updateStats());
+                this.textInput.addEventListener('paste', () => {
+                    setTimeout(() => this.updateStats(), 10);
+                });
+                this.clearBtn.addEventListener('click', () => this.clearText());
+                this.copyStatsBtn.addEventListener('click', () => this.copyStats());
+                
+                // Initial count
+                this.updateStats();
+            }
+            
+            updateStats() {
+                const text = this.textInput.value;
+                
+                // Count words
+                const words = this.countWords(text);
+                this.wordCount.textContent = words;
+                
+                // Count characters
+                this.charCount.textContent = text.length;
+                
+                // Count characters without spaces
+                this.charNoSpaceCount.textContent = text.replace(/\s/g, '').length;
+                
+                // Count sentences
+                const sentences = this.countSentences(text);
+                this.sentenceCount.textContent = sentences;
+                
+                // Count paragraphs
+                const paragraphs = this.countParagraphs(text);
+                this.paragraphCount.textContent = paragraphs;
+                
+                // Average words per sentence
+                const avgWords = sentences > 0 ? Math.round(words / sentences) : 0;
+                this.avgWordsPerSentence.textContent = avgWords;
+                
+                // Reading time (assuming 200 words per minute)
+                const readingTimeMin = Math.ceil(words / 200);
+                this.readingTime.textContent = readingTimeMin;
+                
+                // Speaking time (assuming 140 words per minute)
+                const speakingTimeMin = Math.ceil(words / 140);
+                this.speakingTime.textContent = speakingTimeMin;
+            }
+            
+            countWords(text) {
+                if (!text.trim()) return 0;
+                return text.trim().split(/\s+/).length;
+            }
+            
+            countSentences(text) {
+                if (!text.trim()) return 0;
+                // Split by sentence endings and filter empty strings
+                const sentences = text.split(/[.!?]+/).filter(sentence => sentence.trim().length > 0);
+                return sentences.length;
+            }
+            
+            countParagraphs(text) {
+                if (!text.trim()) return 0;
+                // Split by double line breaks and filter empty strings
+                const paragraphs = text.split(/\n\s*\n/).filter(para => para.trim().length > 0);
+                return Math.max(paragraphs.length, 1);
+            }
+            
+            clearText() {
+                this.textInput.value = '';
+                this.textInput.focus();
+                this.updateStats();
+            }
+            
+            copyStats() {
+                const stats = `Text Statistics:
+Words: ${this.wordCount.textContent}
+Characters: ${this.charCount.textContent}
+Characters (no spaces): ${this.charNoSpaceCount.textContent}
+Sentences: ${this.sentenceCount.textContent}
+Paragraphs: ${this.paragraphCount.textContent}
+Average words per sentence: ${this.avgWordsPerSentence.textContent}
+Reading time: ${this.readingTime.textContent} minutes
+Speaking time: ${this.speakingTime.textContent} minutes`;
+                
+                navigator.clipboard.writeText(stats).then(() => {
+                    // Show success feedback
+                    const originalText = this.copyStatsBtn.innerHTML;
+                    this.copyStatsBtn.innerHTML = '<i class="bi bi-check"></i> Copied!';
+                    this.copyStatsBtn.classList.add('btn-success');
+                    this.copyStatsBtn.classList.remove('btn-primary');
+                    
+                    setTimeout(() => {
+                        this.copyStatsBtn.innerHTML = originalText;
+                        this.copyStatsBtn.classList.remove('btn-success');
+                        this.copyStatsBtn.classList.add('btn-primary');
+                    }, 2000);
+                }).catch(() => {
+                    alert('Failed to copy statistics. Please try again.');
+                });
+            }
+        }
+        
+        // Initialize the word counter when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new WordCounter();
+        });
+    </script>
+</body>
+</html>

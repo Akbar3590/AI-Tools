@@ -1,0 +1,37 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  background-color: #fff;
+}
+
+.btn-rounded {
+  border-radius: 8px;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #0d6efd;
+}
+
+.feature-card, .tip-card, .how-to-card {
+  border-radius: 12px;
+  transition: transform 0.2s;
+}
+
+.feature-card:hover, .tip-card:hover, .how-to-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+#result {
+  font-size: 1rem;
+  word-break: break-all;
+}
+
+#result .card {
+  border-left: 4px solid #0d6efd;
+}
+

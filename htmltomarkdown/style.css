@@ -1,0 +1,51 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+:root{
+  --brand:#0d6efd;
+  --text:#333;
+}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  color:var(--text);
+}
+
+/* Buttons */
+.btn-rounded{ border-radius:8px; }
+.btn{ transition:transform .06s ease, box-shadow .12s ease; }
+.btn:hover{ transform:translateY(-1px); box-shadow:0 4px 14px rgba(0,0,0,0.08); }
+
+/* Editors */
+.tool-textarea{
+  width:100%;
+  min-height:320px;
+  resize:vertical;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size:0.95rem;
+  line-height:1.45;
+}
+
+/* Cards */
+.card{ border-radius:16px; }
+.card-header{ border-bottom:1px solid rgba(0,0,0,.06); }
+
+/* Sections */
+.section-title{ font-weight:700; }
+
+/* How to steps */
+.step-item{ display:flex; gap:12px; align-items:flex-start; }
+.step-number{
+  width:36px; height:36px; flex:0 0 36px;
+  border-radius:50%;
+  background:var(--brand);
+  color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700;
+}
+
+/* Feature and tip cards */
+.feature-card .feature-icon{ font-size:1.65rem; }
+.tip-card .card-title{ font-weight:600; }
+
+/* FAQ */
+.accordion-button:focus{ box-shadow:none; }

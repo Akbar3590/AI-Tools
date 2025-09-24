@@ -1,0 +1,17 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff;
+  color: #333;
+}
+
+.btn-rounded {
+  border-radius: 8px;
+}
+
+textarea#output {
+  background-color: #f8f9fa;
+  font-size: 0.95rem;
+  padding: 12px;
+}

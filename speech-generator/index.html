@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Speech Generator Tool</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Speech Generator Tool",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "All",
+      "description": "Free AI-powered tool to generate speeches for events, school, business, and more with adjustable tone and audience.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Tool built for https://freeaitoolsonline.com/ -->
+  <section class="py-5">
+    <div class="w-100 px-3 px-md-5">
+      <h2 class="mb-3 text-center fw-bold text-primary">Speech Generator Tool</h2>
+      <p class="text-center text-muted mb-4">Generate professional, motivational, or creative speeches using AI for any event or audience.</p>
+
+      <div class="bg-white shadow rounded p-4 mb-4">
+        <div class="mb-3">
+          <label for="speechTopic" class="form-label fw-semibold">Speech Topic:</label>
+          <input id="speechTopic" class="form-control" type="text" placeholder="e.g. Importance of education, Annual day speech..." />
+        </div>
+
+        <div class="mb-3">
+          <label for="speechTone" class="form-label fw-semibold">Select Tone:</label>
+          <select id="speechTone" class="form-select">
+            <option value="Motivational">Motivational</option>
+            <option value="Formal">Formal</option>
+            <option value="Inspirational">Inspirational</option>
+            <option value="Creative">Creative</option>
+            <option value="Humorous">Humorous</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="audienceType" class="form-label fw-semibold">Target Audience:</label>
+          <input id="audienceType" class="form-control" type="text" placeholder="e.g. school students, employees, general public" />
+        </div>
+
+        <button id="generateSpeechBtn" class="btn btn-primary w-100">Generate Speech</button>
+        <div id="loaderText" class="text-center text-muted mt-3 d-none">⏳ Generating speech...</div>
+      </div>
+
+      <div id="speechContainer" class="d-none">
+        <div class="bg-light p-4 rounded shadow-sm">
+          <h4 class="mb-3 text-primary">🎤 Generated Speech</h4>
+          <div id="speechOutput" class="mb-3"></div>
+
+          <div class="text-center">
+            <button id="copySpeechBtn" class="btn btn-outline-secondary me-2">📋 Copy</button>
+            <button id="downloadSpeechBtn" class="btn btn-outline-success">⬇️ Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Cards Section -->
+  <section class="pt-0 pb-5 bg-light">
+    <div class="w-100 px-3 px-md-5">
+      <div class="row g-4">
+        <!-- How to Use -->
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+              <h5 class="card-title text-primary fw-bold mb-3">🎯 How to Use</h5>
+              <ul class="list-unstyled fs-6">
+                <li class="mb-2">1️⃣ Enter your speech topic clearly.</li>
+                <li class="mb-2">2️⃣ Choose the tone and define the audience.</li>
+                <li class="mb-2">3️⃣ Click <strong>Generate Speech</strong> to get your result.</li>
+                <li class="mb-2">4️⃣ Copy or download your speech.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tips & Tricks -->
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+              <h5 class="card-title text-success fw-bold mb-3">💡 Tips & Tricks</h5>
+              <ul class="list-unstyled fs-6">
+                <li class="mb-2">📝 Be specific with your topic for better results.</li>
+                <li class="mb-2">🎭 Use “Creative” or “Humorous” tones for entertaining speeches.</li>
+                <li class="mb-2">👨‍🏫 Use “Formal” for corporate or academic events.</li>
+                <li class="mb-2">🎤 Practice your speech aloud before the event.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+  <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+</body>
+</html>

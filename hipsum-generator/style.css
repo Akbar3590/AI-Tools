@@ -1,0 +1,32 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+/* Custom buttons */
+button.btn {
+  transition: all 0.2s ease;
+}
+button.btn:hover {
+  opacity: 0.9;
+}
+
+/* Feature and Tips Cards */
+.feature-card, .tip-card, .how-to-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Step items in How-To section */
+.step-item {
+  display: flex;
+  align-items: flex-start;
+}
+.step-number {
+  background: #0d6efd;
+  color: #fff;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  text-align: center;
+  line-height: 32px;
+  font-weight: bold;
+  margin-right: 12px;
+}

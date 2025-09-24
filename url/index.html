@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online URL Encoder Decoder Tool - Encode Decode URLs Instantly</title>
+    <meta name="description" content="Free online URL encoder decoder tool. Encode and decode URLs, handle special characters, batch processing, and validate URLs instantly. Perfect for developers and SEO professionals.">
+    <meta name="keywords" content="URL encoder, URL decoder, encode URL, decode URL, percent encoding, URL encoding tool, free online tool">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Free AI Tools Online">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Online URL Encoder Decoder Tool",
+        "description": "Free online tool to encode and decode URLs with support for batch processing, validation, and multiple encoding formats",
+        "url": "https://freeaitoolsonline.com/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "permissions": "browser",
+        "isAccessibleForFree": true,
+        "creator": {
+            "@type": "Organization",
+            "name": "Free AI Tools Online"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Tool built for https://freeaitoolsonline.com/ -->
+    
+    <!-- Main Tool Section -->
+    <section class="tool-section py-4">
+        <div class="px-3 px-md-4">
+            <!-- Tool Header -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="text-center">
+                        <h2 class="tool-title mb-3 fw-bold text-primary">
+                            <i class="bi bi-link-45deg text-primary me-2"></i>
+                            Online URL Encoder Decoder Tool
+                        </h2>
+                        <p class="tool-subtitle text-dark fw-bold">
+                            Encode and decode URLs instantly with our free online tool. Perfect for developers, SEO professionals, and web administrators.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool Interface -->
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <div class="card tool-card shadow-sm">
+                        <div class="card-body p-4">
+                            <!-- Operation Mode Selection -->
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <div class="operation-tabs">
+                                        <div class="btn-group w-100" role="group" aria-label="Operation mode">
+                                            <input type="radio" class="btn-check" name="operation" id="encode" value="encode" checked>
+                                            <label class="btn btn-outline-primary" for="encode">
+                                                <i class="bi bi-lock me-2"></i>Encode URL
+                                            </label>
+                                            
+                                            <input type="radio" class="btn-check" name="operation" id="decode" value="decode">
+                                            <label class="btn btn-outline-primary" for="decode">
+                                                <i class="bi bi-unlock me-2"></i>Decode URL
+                                            </label>
+                                            
+                                            <input type="radio" class="btn-check" name="operation" id="batch" value="batch">
+                                            <label class="btn btn-outline-primary" for="batch">
+                                                <i class="bi bi-list-ul me-2"></i>Batch Process
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Single URL Processing -->
+                            <div id="single-mode" class="processing-mode">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="mb-3">
+                                            <label for="inputUrl" class="form-label fw-semibold">
+                                                <span id="input-label" class="fw-bold">Enter URL to Encode:</span>
+                                                <span class="text-dark fw-bold small ms-2">(Paste your URL below)</span>
+                                            </label>
+                                            <div class="input-group ">
+                                                <textarea 
+                                                    class="form-control fw-bold text-primary" 
+                                                    id="inputUrl" 
+                                                    rows="3" 
+                                                    placeholder="https://example.com/path with spaces?param=value&other=data"
+                                                    aria-describedby="urlHelp"
+                                                ></textarea>
+                                                <button class="btn btn-outline-secondary" type="button" id="clearInput" title="Clear input">
+                                                    <i class="bi bi-x-lg"></i>
+                                                </button>
+                                            </div>
+                                            <div id="urlHelp" class="form-text">
+                                                Enter any URL with special characters, spaces, or parameters that need encoding/decoding.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Encoding Options -->
+                                <div class="row mb-3" id="encoding-options">
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Encoding Options:</label>
+                                        <div class="row g-2">
+                                            <div class="col-md-4">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="encodeSpaces">
+                                                    <label class="form-check-label" for="encodeSpaces">
+                                                        Encode Spaces
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="encodeSpecial">
+                                                    <label class="form-check-label" for="encodeSpecial">
+                                                        Encode Special Characters
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="encodeUnicode">
+                                                    <label class="form-check-label" for="encodeUnicode">
+                                                        Encode Unicode
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                            <button type="button" class="btn btn-primary btn-lg" id="processBtn">
+                                                <i class="bi bi-play-circle me-2"></i>
+                                                <span id="process-text">Encode URL</span>
+                                            </button>
+                                            <button type="button" class="btn btn-outline-secondary" id="validateBtn">
+                                                <i class="bi bi-check-circle me-2"></i>
+                                                Validate URL
+                                            </button>
+                                            <button type="button" class="btn btn-outline-info" id="analyzeBtn">
+                                                <i class="bi bi-info-circle me-2"></i>
+                                                Analyze URL
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Batch Processing Mode -->
+                            <div id="batch-mode" class="processing-mode d-none">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="mb-3">
+                                            <label for="batchInput" class="form-label fw-semibold">
+                                                Enter Multiple URLs (one per line):
+                                                <span class="text-muted small ms-2">(Up to 50 URLs)</span>
+                                            </label>
+                                            <textarea 
+                                                class="form-control" 
+                                                id="batchInput" 
+                                                rows="8" 
+                                                placeholder="https://example.com/page 1&#10;https://example.com/page 2&#10;https://example.com/page 3"
+                                            ></textarea>
+                                            <div class="form-text">
+                                                Enter each URL on a separate line. The tool will process all URLs simultaneously.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                            <button type="button" class="btn btn-primary btn-lg" id="batchProcessBtn">
+                                                <i class="bi bi-list-check me-2"></i>
+                                                Process All URLs
+                                            </button>
+                                            <button type="button" class="btn btn-outline-secondary" id="clearBatchBtn">
+                                                <i class="bi bi-trash me-2"></i>
+                                                Clear All
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Loader -->
+                            <div class="d-flex justify-content-center">
+                                <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+
+                            <!-- Results Section -->
+                            <div id="results-section" class="d-none">
+                                <hr class="my-4">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h5 class="mb-0">
+                                                <i class="bi bi-clipboard-check text-success me-2"></i>
+                                                Results
+                                            </h5>
+                                            <button type="button" class="btn btn-outline-primary btn-sm" id="copyAllBtn">
+                                                <i class="bi bi-clipboard me-1"></i>
+                                                Copy All
+                                            </button>
+                                        </div>
+                                        
+                                        <div class="result-container">
+                                            <div class="input-group">
+                                                <textarea 
+                                                    class="form-control" 
+                                                    id="outputUrl" 
+                                                    rows="4" 
+                                                    readonly
+                                                    placeholder="Processed URLs will appear here..."
+                                                ></textarea>
+                                                <button class="btn btn-outline-success" type="button" id="copyBtn" title="Copy to clipboard">
+                                                    <i class="bi bi-clipboard"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- URL Analysis Results -->
+                                <div id="analysis-results" class="mt-4 d-none">
+                                    <h6 class="fw-semibold mb-3">
+                                        <i class="bi bi-graph-up text-info me-2"></i>
+                                        URL Analysis
+                                    </h6>
+                                    <div class="row g-3" id="analysis-content">
+                                        <!-- Analysis content will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section py-5 bg-light">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-5">Why Choose Our URL Encoder Decoder Tool</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-lightning-charge text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Lightning Fast</h5>
+                            <p class="card-text">Process URLs instantly with our optimized encoding and decoding algorithms.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-shield-check text-success"></i>
+                            </div>
+                            <h5 class="card-title">100% Secure</h5>
+                            <p class="card-text">All processing happens in your browser. No data is sent to our servers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-list-check text-info"></i>
+                            </div>
+                            <h5 class="card-title">Batch Processing</h5>
+                            <p class="card-text">Process multiple URLs at once to save time and increase productivity.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-phone text-warning"></i>
+                            </div>
+                            <h5 class="card-title">Mobile Friendly</h5>
+                            <p class="card-text">Works perfectly on all devices - desktop, tablet, and mobile phones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips and Tricks section -->
+    <section class="tips-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-lightbulb text-warning me-2"></i>
+                                When to Encode URLs
+                            </h5>
+                            <p class="card-text">Use URL encoding when your URLs contain spaces, special characters, or non-ASCII characters that might break web requests or cause display issues.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-gear text-primary me-2"></i>
+                                API Integration
+                            </h5>
+                            <p class="card-text">Always encode URL parameters when making API calls to ensure special characters are properly transmitted and processed by the server.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-search text-success me-2"></i>
+                                SEO Best Practices
+                            </h5>
+                            <p class="card-text">Use human-readable URLs when possible, but encode them properly for technical implementation while keeping them SEO-friendly.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-clipboard-data text-info me-2"></i>
+                                Batch Processing Tips
+                            </h5>
+                            <p class="card-text">Use batch processing for large lists of URLs. Perfect for sitemap generation, link analysis, or bulk URL management tasks.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-bug text-danger me-2"></i>
+                                Debugging URLs
+                            </h5>
+                            <p class="card-text">Use the decode function to troubleshoot encoded URLs and understand what the actual URL structure looks like.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-shield-exclamation text-secondary me-2"></i>
+                                Security Considerations
+                            </h5>
+                            <p class="card-text">Always validate and sanitize URLs before using them in production environments to prevent security vulnerabilities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use section -->
+    <section class="how-to-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-10">
+                        <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+                        <div class="card how-to-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">1</div>
+                                            <div class="step-content">
+                                                <h5>Choose Operation Mode</h5>
+                                                <p>Select whether you want to encode URLs, decode URLs, or process multiple URLs in batch mode.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">2</div>
+                                            <div class="step-content">
+                                                <h5>Enter Your URLs</h5>
+                                                <p>Paste your URL(s) into the input field. For batch processing, enter one URL per line.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">3</div>
+                                            <div class="step-content">
+                                                <h5>Configure Options</h5>
+                                                <p>Choose encoding options like handling spaces, special characters, and Unicode based on your needs.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">4</div>
+                                            <div class="step-content">
+                                                <h5>Process and Copy</h5>
+                                                <p>Click the process button to encode/decode your URLs, then copy the results for use in your projects.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section mt-5 py-5 bg-light">
+        <div class="px-3 px-md-4">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <h3 class="section-title text-center mb-4">Frequently Asked Questions</h3>
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq1">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                    What is URL encoding and why is it needed?
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    URL encoding (also called percent encoding) converts special characters in URLs into a format that can be safely transmitted over the internet. It replaces unsafe characters with a percent sign followed by two hexadecimal digits.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                    Is this tool safe to use with sensitive URLs?
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, this tool is completely safe. All encoding and decoding happens locally in your browser using JavaScript. No data is sent to our servers, ensuring your URLs remain private and secure.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                    Can I process multiple URLs at once?
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Absolutely! Use the batch processing mode to encode or decode up to 50 URLs simultaneously. Simply enter one URL per line in the batch input field.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                    What characters need to be encoded in URLs?
+                                </button>
+                            </h2>
+                            <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Common characters that need encoding include spaces, ampersands, question marks, hash symbols, percent signs, and non-ASCII characters. Our tool automatically handles all these characters according to web standards.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Override Fetch Script -->
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+

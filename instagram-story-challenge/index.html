@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Story Challenge Creator - Free AI Tool</title>
+    <meta name="description" content="Create engaging Instagram story challenges with AI. Generate creative challenge ideas, prompts, and content for your social media stories instantly.">
+    <meta name="keywords" content="instagram story challenge, social media content, AI story generator, instagram challenges, story ideas, social media tools">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Instagram Story Challenge Creator",
+        "description": "AI-powered tool to create engaging Instagram story challenges and content ideas",
+        "url": "https://freeaitoolsonline.com/",
+        "applicationCategory": "WebApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "creator": {
+            "@type": "Organization",
+            "name": "Free AI Tools Online"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Tool built for https://freeaitoolsonline.com/ -->
+    <!-- Main tool section -->
+    <section class="tool-section w-100">
+        <div class="tool-content px-3 px-md-4">
+            <!-- Tool header -->
+            <header class="text-center mb-4">
+                <br>
+                <h2 class="tool-title text-primary fw-bold">Instagram Story Challenge Creator</h2>
+                <p class="tool-description fw-bold">Generate creative and engaging Instagram story challenges with AI to boost your social media engagement</p>
+                <br>
+            </header>
+
+            <!-- Tool interface -->
+            <article class="tool-interface">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-8">
+                        <!-- Input form -->
+                        <div class="input-section mb-4">
+                            <div class="mb-3">
+                                <label for="challengeTheme" class="form-label">Challenge Theme or Topic</label>
+                                <input type="text" class="form-control" id="challengeTheme" placeholder="Enter your challenge theme (e.g., fitness, cooking, art, lifestyle)">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="targetAudience" class="form-label">Target Audience</label>
+                                <select class="form-select" id="targetAudience">
+                                    <option value="">Select target audience</option>
+                                    <option value="teens">Teens (13-17)</option>
+                                    <option value="young-adults">Young Adults (18-25)</option>
+                                    <option value="adults">Adults (26-35)</option>
+                                    <option value="professionals">Professionals (35+)</option>
+                                    <option value="general">General Audience</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="challengeType" class="form-label">Challenge Type</label>
+                                <select class="form-select" id="challengeType">
+                                    <option value="">Select challenge type</option>
+                                    <option value="daily">Daily Challenge</option>
+                                    <option value="weekly">Weekly Challenge</option>
+                                    <option value="this-or-that">This or That</option>
+                                    <option value="question-sticker">Question Sticker</option>
+                                    <option value="poll">Poll Challenge</option>
+                                    <option value="creative">Creative Challenge</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="additionalDetails" class="form-label">Additional Details (Optional)</label>
+                                <textarea class="form-control" id="additionalDetails" rows="3" placeholder="Add any specific requirements or details for your challenge"></textarea>
+                            </div>
+                            
+                            <!-- Generate button -->
+                            <div class="text-center">
+                                <button type="button" class="btn btn-primary btn-generate" id="generateBtn">
+                                    Generate Challenge Ideas
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Loader -->
+                        <div class="d-flex justify-content-center">
+                            <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+
+                        <!-- Results section -->
+                        <div id="resultsSection" class="results-section mt-4 d-none">
+                            <h3 class="results-title">Your Instagram Story Challenge Ideas</h3>
+                            <div id="challengeResults" class="challenge-results">
+                                <!-- Generated content will appear here -->
+                            </div>
+                            
+                            <div class="text-center mt-3">
+                                <button type="button" class="btn text-white bg-primary btn-outline-primary btn-copy" id="copyBtn">
+                                    Copy All Challenges
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Tips and Tricks section -->
+    <section class="tips-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Engagement Timing</h5>
+                            <p class="card-text">Post your story challenges when your audience is most active. Use Instagram Insights to find your peak engagement hours.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Visual Appeal</h5>
+                            <p class="card-text">Use bright colors, clear fonts, and eye-catching graphics to make your challenge stand out in the story feed.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Call to Action</h5>
+                            <p class="card-text">Always include clear instructions and encourage users to tag friends or use specific hashtags to increase reach.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use section -->
+    <section class="how-to-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-10">
+                        <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+                        <div class="card how-to-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">1</div>
+                                            <div class="step-content">
+                                                <h5>Choose Your Theme</h5>
+                                                <p>Enter a specific theme or topic for your Instagram story challenge. Be creative and think about what would interest your audience.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">2</div>
+                                            <div class="step-content">
+                                                <h5>Select Audience</h5>
+                                                <p>Choose your target audience to get challenges tailored to their interests and engagement patterns.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">3</div>
+                                            <div class="step-content">
+                                                <h5>Pick Challenge Type</h5>
+                                                <p>Select the type of challenge that fits your content strategy and audience preferences.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">4</div>
+                                            <div class="step-content">
+                                                <h5>Generate and Use</h5>
+                                                <p>Click generate to get multiple challenge ideas, then copy and customize them for your Instagram stories.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Override fetch script -->
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+/* General font and colors */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+    background-color: #fff;
+}
+
+/* Rounded button styling */
+.btn-rounded {
+    border-radius: 8px;
+}
+
+/* Tips & How-to Section Styling */
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.tip-card, .how-to-card {
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+}
+
+.step-item {
+    display: flex;
+    align-items: flex-start;
+}
+
+.step-number {
+    background: #0d6efd;
+    color: white;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    text-align: center;
+    line-height: 32px;
+    margin-right: 10px;
+}

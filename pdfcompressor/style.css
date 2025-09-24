@@ -1,0 +1,714 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+/* Custom CSS for Free PDF Compressor Tool */
+
+/* Font and Basic Styles */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Tool Layout */
+.pdf-compressor-section {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tool-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.tool-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+/* Upload Area */
+.upload-area {
+    border: 3px dashed #0d6efd;
+    border-radius: 8px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-area:hover,
+.upload-area.drag-over {
+    border-color: #0b5ed7;
+    background-color: #0d6efd;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(13, 110, 253, 0.15);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    color: #0d6efd;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.upload-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.upload-hint {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* PDF Preview */
+.pdf-preview {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 2px solid #dee2e6;
+    text-align: center;
+}
+
+.pdf-info {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+.pdf-icon-wrapper {
+    margin-right: 1rem;
+}
+
+.pdf-icon {
+    font-size: 3rem;
+    color: #dc3545;
+}
+
+.pdf-details h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.pdf-details p {
+    margin-bottom: 0.25rem;
+    color: #666;
+}
+
+.pdf-name {
+    color: #333;
+    word-break: break-word;
+}
+
+/* Settings Section */
+.settings-section {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+}
+
+/* Compression Levels */
+.compression-levels {
+    display: grid;
+    gap: 1rem;
+}
+
+.compression-option {
+    width: 100%;
+}
+
+.compression-btn {
+    width: 100%;
+    padding: 1.5rem;
+    border-radius: 8px !important;
+    border: 2px solid #dee2e6 !important;
+    background: #ffffff;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.compression-btn:hover {
+    border-color: #0d6efd !important;
+    background-color: #f8f9fa !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.15);
+}
+
+.compression-btn.active,
+.btn-check:checked + .compression-btn {
+    border-color: #0d6efd !important;
+    background-color: #0d6efd !important;
+    color: #0d6efd;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+}
+
+.compression-info h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.compression-info p {
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+}
+
+.compression-info small {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Advanced Options */
+.compression-options {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid #dee2e6;
+}
+
+/* Custom Compression Settings */
+.custom-compression-settings {
+    background: #fff3cd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 2px solid #ffc107;
+}
+
+.compression-slider-container {
+    margin-bottom: 1rem;
+}
+
+.compression-slider {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right, #28a745 0%, #ffc107 50%, #dc3545 100%);
+}
+
+.compression-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #0d6efd;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.4);
+    transition: all 0.3s ease;
+}
+
+.compression-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.6);
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+.quality-indicator {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+}
+
+.quality-stat {
+    text-align: center;
+}
+
+.quality-stat i {
+    font-size: 1.2rem;
+    color: #0d6efd;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.quality-stat p {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0.25rem;
+}
+
+.quality-stat span {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.options-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.form-check-label {
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-check-input {
+    margin-top: 0;
+}
+
+.form-check-input:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+/* Buttons */
+.btn-rounded {
+    border-radius: 8px !important;
+    font-weight: 600;
+    padding: 12px 24px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(25, 135, 84, 0.4);
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000;
+}
+
+.btn-warning:hover {
+    background-color: #ffb300;
+    border-color: #ff9800;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover {
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Progress Section */
+.progress-section {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+}
+
+.progress-container {
+    text-align: center;
+}
+
+.progress {
+    height: 12px;
+    border-radius: 6px;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    background-color: #0d6efd;
+    border-radius: 6px;
+}
+
+.progress-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.processing-info {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid #dee2e6;
+}
+
+.processing-stat {
+    padding: 1rem;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin: 0.5rem;
+}
+
+.processing-stat i {
+    font-size: 1.5rem;
+    color: #0d6efd;
+    margin-bottom: 0.5rem;
+}
+
+.processing-stat p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.25rem;
+}
+
+.processing-stat span {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Results Section */
+.results-section {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+}
+
+.results-container {
+    text-align: center;
+}
+
+.compression-results {
+    margin-bottom: 2rem;
+}
+
+.result-card {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 2rem 1rem;
+    margin: 0.5rem;
+    border: 1px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.result-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.result-icon {
+    font-size: 2.5rem;
+    color: #0d6efd;
+    margin-bottom: 1rem;
+}
+
+.result-icon.compressed {
+    color: #198754;
+}
+
+.result-card.savings .result-icon {
+    color: #fd7e14;
+}
+
+.result-card h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.result-size {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0d6efd;
+    margin: 0;
+}
+
+.result-card.savings .result-size {
+    color: #fd7e14;
+}
+
+.download-section {
+    margin: 2rem 0;
+}
+
+.compression-details {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid #dee2e6;
+    text-align: left;
+}
+
+.compression-details h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background: #ffffff;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+}
+
+.detail-item strong {
+    color: #333;
+}
+
+.detail-item span {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+/* Tips Section */
+.tips-section {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 2rem;
+    border: 1px solid #dee2e6;
+}
+
+.tip-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid #dee2e6;
+    text-align: center;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.tip-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tip-icon {
+    font-size: 2rem;
+    color: #0d6efd;
+    margin-bottom: 1rem;
+}
+
+.tip-card h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: #333;
+}
+
+.tip-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading Animation */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #0d6efd;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .tool-title {
+        font-size: 2rem;
+    }
+    
+    .upload-area {
+        padding: 2rem 1rem;
+        min-height: 150px;
+    }
+    
+    .settings-section {
+        padding: 1.5rem;
+    }
+    
+    .compression-btn {
+        padding: 1rem;
+    }
+    
+    .compression-info h5 {
+        font-size: 1rem;
+    }
+    
+    .btn-rounded {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .result-card {
+        padding: 1.5rem 0.75rem;
+    }
+    
+    .result-icon {
+        font-size: 2rem;
+    }
+    
+    .result-size {
+        font-size: 1.3rem;
+    }
+    
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .processing-stat {
+        margin: 0.25rem;
+        padding: 0.75rem;
+    }
+    
+    .pdf-info {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .pdf-icon-wrapper {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .px-3 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    
+    .compression-option {
+        margin-bottom: 0.5rem;
+    }
+    
+    .result-card {
+        margin: 0.25rem;
+    }
+    
+    .tip-card {
+        margin-bottom: 1rem;
+    }
+    
+    .download-section .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .download-section .btn:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* Accessibility Improvements */
+.btn:focus,
+.form-control:focus,
+.form-check-input:focus {
+    outline: 3px solid rgba(13, 110, 253, 0.25);
+    outline-offset: 2px;
+}
+
+.upload-area:focus {
+    outline: 3px solid rgba(13, 110, 253, 0.25);
+    outline-offset: 2px;
+}
+
+/* Dark mode support (if needed) */
+@media (prefers-color-scheme: dark) {
+    /* Keep light theme for this tool */
+}
+
+/* Print styles */
+@media print {
+    .btn,
+    .upload-area,
+    .progress-section {
+        display: none !important;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #0d6efd;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0b5ed7;
+}

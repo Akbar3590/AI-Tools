@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script type="text/javascript">
+  // This is a CodeSandbox injection script that's used to
+  // add navigation and inspector functionality to the preview
+  (function () {
+    // 1) Get the <script> tag that's currently running:
+    var me = document.currentScript;
+
+    // 2) Create the blocking‐style <script> to load:
+    var script = document.createElement("script");
+    script.src = "https://codesandbox.io/p/preview-protocol.js";
+
+    // By default a dynamically‐inserted <script> is async=true.
+    // Turn async off to make it behave like a normal blocking <script>:
+    script.async = false;
+    // (Do NOT set defer.)
+
+    // 3) Insert it immediately after the current <script>:
+    me.parentNode.insertBefore(script, me);
+  })();
+
+  const isIFramePreview = window.top !== window.self;
+
+  // Only run this script in editor context
+  if (isIFramePreview) {
+    // This script is used to enable Chrome DevTools functionality
+    (function () {
+      var script = document.createElement("script");
+      script.src =
+        "https://codesandbox.io/p/chrome-devtool/protocol/index.js";
+
+      script.onload = () => {
+        const devtoolProtocol = window.chobitsu;
+        if (devtoolProtocol) {
+          window.addEventListener("message", (event) => {
+            const { type, data } = event.data;
+
+            if (type === "FROM_DEVTOOL") {
+              devtoolProtocol.sendRawMessage(data);
+            }
+          });
+
+          devtoolProtocol.setOnMessage((data) => {
+            if (data.includes('"id":"tmp')) {
+              return;
+            }
+
+            window.parent.postMessage({ type: "TO_DEVTOOL", data }, "*");
+          });
+
+          devtoolProtocol.sendRawMessage(
+            `{"id":5,"method":"Runtime.enable","params":{}}`
+          );
+        }        
+      }
+
+      (document.head || document.documentElement).prepend(script);
+    })();
+  }
+
+  if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined") {
+    let nextID = 0;
+    let hook = (__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
+      renderers: new Map(),
+      supportsFiber: true,
+      inject: (renderer) => {
+        const id = nextID++;
+        hook.renderers.set(id, renderer);
+        return id;
+      },
+      onScheduleFiberRoot() {},
+      onCommitFiberRoot() {},
+      onCommitFiberUnmount() {},
+    });
+  }
+
+  document.currentScript.remove();
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free PDF Compressor Tool - Reduce PDF File Size Online | FreeAIToolsOnline.com</title>
+    <meta name="description" content="Free online PDF compressor tool to reduce PDF file size without losing quality. Compress large PDF documents quickly and securely. No signup required.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Tool built for https://freeaitoolsonline.com/ -->
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Free PDF Compressor Tool",
+        "description": "Free online tool to compress PDF files and reduce file size without losing quality",
+        "url": "https://freeaitoolsonline.com/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "permissions": "No registration required",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Compress PDF files online",
+            "Reduce PDF file size",
+            "Multiple compression levels",
+            "Maintain document quality",
+            "Secure file processing",
+            "No file size limits",
+            "Free to use with no signup required"
+        ],
+        "publisher": {
+            "@type": "Organization",
+            "name": "FreeAIToolsOnline.com"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Tool built for https://freeaitoolsonline.com/ -->
+    <main class="w-100 px-3 px-md-4">
+        <section class="pdf-compressor-section">
+            <header class="text-center mb-5">
+                <h2 class="tool-title">Free PDF Compressor Tool</h2>
+                <p class="tool-subtitle">Reduce PDF file size online while maintaining quality</p>
+            </header>
+
+            <article class="row g-4">
+                <!-- PDF Upload Section -->
+                <div class="col-12 col-lg-6">
+                    <div class="upload-section">
+                        <h3 class="section-title">1. Upload Your PDF File</h3>
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-content">
+                                <i class="fas fa-file-pdf upload-icon"></i>
+                                <p class="upload-text">Drag and drop your PDF file here or click to browse</p>
+                                <small class="upload-hint">Supports PDF files up to 100MB</small>
+                            </div>
+                            <input type="file" id="pdfInput" accept=".pdf" style="display: none;">
+                        </div>
+                        
+                        <!-- PDF Preview -->
+                        <div class="pdf-preview" id="pdfPreview" style="display: none;">
+                            <div class="pdf-info">
+                                <div class="pdf-icon-wrapper">
+                                    <i class="fas fa-file-pdf pdf-icon"></i>
+                                </div>
+                                <div class="pdf-details">
+                                    <h4 class="pdf-name" id="pdfName">document.pdf</h4>
+                                    <p class="pdf-size">Size: <span id="originalSize">0 MB</span></p>
+                                    <p class="pdf-pages">Pages: <span id="pageCount">0</span></p>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm mt-2" id="changePdfBtn">
+                                <i class="fas fa-sync-alt"></i> Change PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compression Settings Section -->
+                <div class="col-12 col-lg-6">
+                    <div class="settings-section">
+                        <h3 class="section-title">2. Choose Compression Level</h3>
+                        
+                        <!-- Compression Level Options -->
+                        <div class="compression-levels mb-4">
+                            <div class="compression-option">
+                                <input type="radio" class="btn-check" name="compressionLevel" id="lowCompression" value="low" checked>
+                                <label class="btn btn-outline-primary compression-btn" for="lowCompression">
+                                    <div class="compression-info">
+                                        <h5><i class="fas fa-feather"></i> Low Compression (10-20%)</h5>
+                                        <p>Best quality, minimal reduction</p>
+                                        <small>Recommended for professional documents</small>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="compression-option">
+                                <input type="radio" class="btn-check" name="compressionLevel" id="mediumCompression" value="medium">
+                                <label class="btn btn-outline-primary compression-btn" for="mediumCompression">
+                                    <div class="compression-info">
+                                        <h5><i class="fas fa-balance-scale"></i> Medium Compression (30-50%)</h5>
+                                        <p>Balanced quality and file size</p>
+                                        <small>Best for general use and sharing</small>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="compression-option">
+                                <input type="radio" class="btn-check" name="compressionLevel" id="highCompression" value="high">
+                                <label class="btn btn-outline-primary compression-btn" for="highCompression">
+                                    <div class="compression-info">
+                                        <h5><i class="fas fa-compress-alt"></i> High Compression (60-80%)</h5>
+                                        <p>Maximum reduction, good quality</p>
+                                        <small>Perfect for web uploads and email</small>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="compression-option">
+                                <input type="radio" class="btn-check" name="compressionLevel" id="customCompression" value="custom">
+                                <label class="btn btn-outline-primary compression-btn" for="customCompression">
+                                    <div class="compression-info">
+                                        <h5><i class="fas fa-sliders-h"></i> Custom Compression</h5>
+                                        <p>Set your own compression level</p>
+                                        <small>Fine-tune the compression percentage</small>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Custom Compression Slider -->
+                        <div class="custom-compression-settings mb-4" id="customCompressionSettings" style="display: none;">
+                            <h4 class="options-title">Custom Compression Settings</h4>
+                            <div class="compression-slider-container">
+                                <label for="compressionPercentage" class="form-label">Target File Size Reduction: <span id="compressionPercentageValue">50</span>%</label>
+                                <input type="range" class="form-range compression-slider" id="compressionPercentage" min="5" max="90" value="50">
+                                <div class="slider-labels">
+                                    <span>5% (Minimal)</span>
+                                    <span>50% (Balanced)</span>
+                                    <span>90% (Maximum)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="quality-indicator mt-3">
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <div class="quality-stat">
+                                            <i class="fas fa-star"></i>
+                                            <p>Expected Quality</p>
+                                            <span id="expectedQuality">85%</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="quality-stat">
+                                            <i class="fas fa-file-archive"></i>
+                                            <p>Estimated Size</p>
+                                            <span id="estimatedSize">0 MB</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="quality-stat">
+                                            <i class="fas fa-clock"></i>
+                                            <p>Processing Time</p>
+                                            <span id="estimatedTime">~5s</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Compression Options -->
+                        <div class="compression-options mb-4">
+                            <h4 class="options-title">Advanced Options</h4>
+                            
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="optimizeImages" checked>
+                                <label class="form-check-label" for="optimizeImages">
+                                    <i class="fas fa-image"></i> Optimize images in PDF
+                                </label>
+                            </div>
+                            
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="removeDuplicates" checked>
+                                <label class="form-check-label" for="removeDuplicates">
+                                    <i class="fas fa-copy"></i> Remove duplicate resources
+                                </label>
+                            </div>
+                            
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="compressFonts">
+                                <label class="form-check-label" for="compressFonts">
+                                    <i class="fas fa-font"></i> Optimize fonts
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Compress Button -->
+                        <button type="button" class="btn btn-primary btn-rounded w-100 mb-3" id="compressBtn" disabled>
+                            <i class="fas fa-compress-arrows-alt"></i> Compress PDF
+                        </button>
+
+                        <!-- Quick Compress Button -->
+                        <button type="button" class="btn btn-success btn-rounded w-100 mb-2" id="quickCompressBtn" disabled>
+                            <i class="fas fa-magic"></i> Quick Compress (Auto Settings)
+                        </button>
+                        
+                        <!-- Extreme Compression Button -->
+                        <button type="button" class="btn btn-warning btn-rounded w-100" id="extremeCompressBtn" disabled>
+                            <i class="fas fa-bolt"></i> Extreme Compression (85%+ reduction)
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Progress Section -->
+            <section class="progress-section mt-5" id="progressSection" style="display: none;">
+                <h3 class="section-title">3. Processing Your PDF</h3>
+                <div class="progress-container">
+                    <div class="progress mb-3">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             id="progressBar" role="progressbar" style="width: 0%"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Preparing compression...</p>
+                    <div class="processing-info">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="processing-stat">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <p>Original Size</p>
+                                    <span id="progressOriginalSize">0 MB</span>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="processing-stat">
+                                    <i class="fas fa-compress-arrows-alt"></i>
+                                    <p>Compression</p>
+                                    <span id="progressCompression">0%</span>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="processing-stat">
+                                    <i class="fas fa-clock"></i>
+                                    <p>Time Elapsed</p>
+                                    <span id="progressTime">0s</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section mt-5" id="resultsSection" style="display: none;">
+                <h3 class="section-title">4. Compression Complete</h3>
+                <div class="results-container">
+                    <div class="compression-results">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="result-card">
+                                    <div class="result-icon">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </div>
+                                    <h4>Original Size</h4>
+                                    <p class="result-size" id="resultOriginalSize">0 MB</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="result-card">
+                                    <div class="result-icon compressed">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </div>
+                                    <h4>Compressed Size</h4>
+                                    <p class="result-size" id="resultCompressedSize">0 MB</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="result-card savings">
+                                    <div class="result-icon">
+                                        <i class="fas fa-percentage"></i>
+                                    </div>
+                                    <h4>Size Reduction</h4>
+                                    <p class="result-size" id="resultSavings">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="download-section text-center mt-4">
+                        <button type="button" class="btn btn-success btn-rounded btn-lg me-3" id="downloadBtn">
+                            <i class="fas fa-download"></i> Download Compressed PDF
+                        </button>
+                        <button type="button" class="btn btn-outline-primary btn-rounded" id="newPdfBtn">
+                            <i class="fas fa-plus"></i> Compress Another PDF
+                        </button>
+                    </div>
+                    
+                    <div class="compression-details mt-4">
+                        <h4>Compression Details</h4>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <strong>Compression Level:</strong>
+                                <span id="usedCompressionLevel">Medium</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Processing Time:</strong>
+                                <span id="processingTime">0 seconds</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Quality Retained:</strong>
+                                <span id="qualityRetained">95%</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Pages Processed:</strong>
+                                <span id="pagesProcessed">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tips Section -->
+            <section class="tips-section mt-5">
+                <h3 class="section-title">PDF Compression Tips</h3>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="tip-card">
+                            <div class="tip-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h4>Choose the Right Level</h4>
+                            <p>Use low compression for important documents, medium for general use, and high for web sharing.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="tip-card">
+                            <div class="tip-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4>Your Files Are Safe</h4>
+                            <p>All files are processed securely and automatically deleted after compression.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="tip-card">
+                            <div class="tip-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h4>Fast Processing</h4>
+                            <p>Our advanced algorithms ensure quick compression without compromising quality.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Override script -->
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

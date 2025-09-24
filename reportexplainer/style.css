@@ -1,0 +1,74 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+/* Global styles */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  background-color: #f8f9fa;
+  margin: 0;
+  padding: 0;
+}
+
+/* Full-width wrapper without Bootstrap container class */
+.tool-wrapper {
+  max-width: 100%;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* Headings */
+h2 {
+  font-size: 2rem;
+  color: #0d6efd;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+/* Buttons */
+button.btn {
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+/* Inputs */
+input[type="file"] {
+  padding: 10px;
+  font-size: 1rem;
+}
+
+/* Info Cards */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: 0.2s ease;
+  background-color: #ffffff;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* Loader text */
+#loaderText {
+  font-style: italic;
+}
+
+/* Output area */
+#outputText {
+  white-space: pre-line;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Responsive padding for tool wrapper */
+@media (max-width: 767px) {
+  .tool-wrapper {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

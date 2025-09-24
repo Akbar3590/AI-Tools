@@ -1,0 +1,62 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  background-color: #fff;
+}
+
+/* Main Tool Container */
+.tool-box {
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+/* Buttons */
+.btn-primary {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  border-radius: 8px;
+  padding: 10px 16px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 8px;
+}
+
+/* Result Box */
+#result {
+  white-space: pre-wrap;
+  font-size: 1rem;
+  line-height: 1.6;
+   width: 100%;
+}
+
+/* Card Titles */
+.card-title {
+  font-size: 1.1rem;
+}
+/* Make tips section fully responsive */
+.info-section .row {
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+}
+
+/* Remove any container-style constraints */
+section {
+  width: 100% !important;
+}
+
+#actionButtons .btn {
+  border-radius: 8px;
+  padding: 8px 14px;
+}

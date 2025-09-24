@@ -1,0 +1,36 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff;
+  color: #333;
+}
+
+.upload-box {
+  background-color: #f9f9f9;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+}
+
+.btn-success {
+  border-radius: 8px;
+  padding: 10px 20px;
+}
+
+.features .card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.08);
+}
+
+.tips ul {
+  list-style: none;
+  padding: 0;
+}
+.tips ul li::before {
+  content: "💡 ";
+}

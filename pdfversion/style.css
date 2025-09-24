@@ -1,0 +1,37 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+/* Rounded buttons */
+.btn-rounded {
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+.btn-rounded:hover {
+  background-color: #0b5ed7;
+}
+
+/* Feature & Tip Cards */
+.feature-card, .tip-card, .how-to-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Steps */
+.step-item {
+  display: flex;
+  align-items: flex-start;
+}
+.step-number {
+  background: #0d6efd;
+  color: #fff;
+  font-weight: bold;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 36px;
+  margin-right: 12px;
+}

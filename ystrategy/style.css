@@ -1,0 +1,19 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+h2 {
+  color: #0d6efd;
+}
+
+#output {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  transition: 0.3s ease;
+}

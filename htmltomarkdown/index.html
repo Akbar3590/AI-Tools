@@ -1,0 +1,349 @@
+<!-- Tool built for https://freeaitoolsonline.com/ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>HTML to Markdown Converter Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Convert HTML to clean Markdown in your browser. Paste HTML, convert, copy, or download the Markdown. Works on mobile and desktop." />
+  <meta name="keywords" content="html to markdown, convert html to markdown, markdown converter, html markdown online, markdown generator" />
+
+  <!-- Bootstrap 5 and Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- SoftwareApplication schema -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"SoftwareApplication",
+    "name":"HTML to Markdown Converter",
+    "applicationCategory":"DeveloperApplication",
+    "operatingSystem":"Any",
+    "softwareVersion":"1.0",
+    "description":"A free web tool that converts HTML to Markdown directly in your browser.",
+    "url":"https://freeaitoolsonline.com/html-to-markdown-converter",
+    "author":{"@type":"Organization","name":"Free AI Tools Online"}
+  }
+  </script>
+</head>
+<body class="bg-white">
+
+  <!-- Main Tool Section -->
+  <section class="py-4 px-3 px-md-4">
+    <h2 class="mb-3 text-center fw-bold text-primary">HTML to Markdown Converter</h2>
+    <p class="text-center mb-4">Paste your HTML on the left and get clean Markdown on the right. No server required.</p>
+
+    <div class="row g-3">
+      <!-- Controls -->
+      <div class="col-12 d-flex flex-wrap gap-2 align-items-center mb-2">
+        <button id="convertBtn" class="btn btn-primary btn-md px-4 py-2 btn-rounded">
+          <i class="bi bi-arrow-right-square me-1"></i> Convert
+        </button>
+        <button id="copyBtn" class="btn btn-outline-primary btn-md px-4 py-2 btn-rounded">
+          <i class="bi bi-clipboard me-1"></i> Copy Markdown
+        </button>
+        <button id="downloadBtn" class="btn btn-outline-primary btn-md px-4 py-2 btn-rounded">
+          <i class="bi bi-download me-1"></i> Download .md
+        </button>
+        <button id="clearBtn" class="btn btn-outline-secondary btn-md px-4 py-2 btn-rounded">
+          <i class="bi bi-x-circle me-1"></i> Clear
+        </button>
+
+        <div class="ms-auto d-flex align-items-center gap-3 flex-wrap">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="gfmToggle" checked />
+            <label class="form-check-label" for="gfmToggle">GitHub flavored tables</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="headingStyleAtx" checked />
+            <label class="form-check-label" for="headingStyleAtx">ATX headings</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loader -->
+      <div class="d-flex justify-content-center">
+        <div id="loader" class="spinner-border text-primary mt-2 d-none" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <!-- Editors -->
+      <div class="col-12 col-lg-6">
+        <article class="card h-100 shadow-sm">
+          <header class="card-header bg-white">
+            <h5 class="mb-0">HTML Input</h5>
+          </header>
+          <div class="card-body">
+            <textarea id="htmlInput" class="form-control tool-textarea" placeholder="Paste HTML here"></textarea>
+            <div class="form-text mt-2">Supports headings, links, lists, images, code blocks, inline code and tables.</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <article class="card h-100 shadow-sm">
+          <header class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Markdown Output</h5>
+            <small class="text-muted">Read only</small>
+          </header>
+          <div class="card-body">
+            <textarea id="mdOutput" class="form-control tool-textarea" placeholder="Markdown will appear here" readonly></textarea>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section py-5 bg-light">
+    <div class="px-3 px-md-4">
+      <div class="row">
+        <div class="col-12">
+          <h3 class="section-title text-center mb-5">Why Choose Our HTML to Markdown Converter</h3>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <div class="feature-icon mb-3">
+                <i class="bi bi-lightning-charge text-primary"></i>
+              </div>
+              <h5 class="card-title">Lightning Fast</h5>
+              <p class="card-text">Converts HTML to Markdown instantly in your browser.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <div class="feature-icon mb-3">
+                <i class="bi bi-shield-check text-success"></i>
+              </div>
+              <h5 class="card-title">Privacy First</h5>
+              <p class="card-text">No uploads. All processing happens locally in your device.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <div class="feature-icon mb-3">
+                <i class="bi bi-list-check text-info"></i>
+              </div>
+              <h5 class="card-title">Rich Support</h5>
+              <p class="card-text">Handles headings, links, lists, images, code and tables.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <div class="feature-icon mb-3">
+                <i class="bi bi-phone text-warning"></i>
+              </div>
+              <h5 class="card-title">Mobile Friendly</h5>
+              <p class="card-text">Responsive layout that works on all screen sizes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips and Tricks Section -->
+  <section class="tips-section mt-5">
+    <div class="px-3 px-md-4">
+      <div class="row">
+        <div class="col-12">
+          <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-lightbulb text-warning me-2"></i>Clean HTML First</h5>
+              <p class="card-text">Remove inline styles and scripts from your HTML for cleaner Markdown output.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-gear text-primary me-2"></i>Use ATX Headings</h5>
+              <p class="card-text">ATX style uses hash signs for headings which is widely supported.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-search text-success me-2"></i>Check Links</h5>
+              <p class="card-text">Verify that converted links and image paths are correct after export.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-clipboard-data text-info me-2"></i>Tables Option</h5>
+              <p class="card-text">Enable GitHub flavored tables for better table conversion support.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-bug text-danger me-2"></i>Escape Code</h5>
+              <p class="card-text">Use backticks for inline code and triple backticks for code blocks.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-shield-exclamation text-secondary me-2"></i>Validate Output</h5>
+              <p class="card-text">Preview Markdown in your target platform to ensure formatting is correct.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Use Section -->
+  <section class="how-to-section mt-5">
+    <div class="px-3 px-md-4">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+          <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+          <div class="card how-to-card">
+            <div class="card-body">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                      <h5>Paste HTML</h5>
+                      <p>Paste your HTML code in the left editor. You can also type directly.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                      <h5>Choose Options</h5>
+                      <p>Enable or disable GitHub tables and choose ATX heading style as needed.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                      <h5>Convert</h5>
+                      <p>Click Convert to generate Markdown. Use the loader as progress feedback.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                      <h5>Copy or Download</h5>
+                      <p>Copy the Markdown to clipboard or download it as a .md file for use anywhere.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section mt-5 py-5 bg-light">
+    <div class="px-3 px-md-4">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <h3 class="section-title text-center mb-4">Frequently Asked Questions</h3>
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                  What does this converter support
+                </button>
+              </h2>
+              <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Headings, bold, italic, links, lists, images, blockquotes, inline code, code blocks and tables with the GitHub option enabled.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                  Does it work offline
+                </button>
+              </h2>
+              <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Yes after the page is loaded, conversion runs in your browser with no network calls.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                  Is my data sent to a server
+                </button>
+              </h2>
+              <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  No. All processing happens locally in your browser.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                  Can I convert tables
+                </button>
+              </h2>
+              <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Yes. Enable GitHub flavored tables to convert HTML tables into Markdown table syntax.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- Bootstrap Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Optional site fetch override -->
+  <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+
+  <!-- Turndown library for high quality HTML to Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/turndown@7.1.3/dist/turndown.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/turndown-plugin-gfm@1.1.2/dist/turndown-plugin-gfm.min.js"></script>
+
+  <!-- Tool JS -->
+  <script src="script.js"></script>
+</body>
+</html>

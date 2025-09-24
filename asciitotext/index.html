@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASCII to Text Converter Free Online Tool</title>
+  <meta name="description" content="Free online ASCII to Text converter tool. Convert ASCII codes into readable text instantly. Fast, secure, and works on all devices.">
+  <meta name="keywords" content="ASCII to text, ASCII converter, text decoder, online ASCII tool, free ASCII converter">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Tool built for https://freeaitoolsonline.com/ -->
+  <header class="py-4">
+    <h2 class="text-center fw-bold text-primary">ASCII to Text Converter</h2>
+    <p class="text-center text-muted mt-2 fw-bold">Easily convert ASCII codes into human readable text instantly</p>
+  </header>
+
+  <!-- Tool Section -->
+  <section class="tool-section px-3 px-md-4">
+    <div class="row g-4">
+      <div class="col-12 col-lg-6">
+        <label for="asciiInput" class="form-label fw-semibold">Enter ASCII Codes</label>
+        <textarea id="asciiInput" class="form-control" rows="6" placeholder="Example: 72 101 108 108 111"></textarea>
+      </div>
+      <div class="col-12 col-lg-6">
+        <label for="textOutput" class="form-label fw-semibold">Converted Text</label>
+        <textarea id="textOutput" class="form-control" rows="6" readonly></textarea>
+      </div>
+    </div>
+
+    <div class="d-flex gap-3 mt-4 justify-content-center mb-4">
+      <button id="convertBtn" class="btn btn-primary btn-rounded px-4">Convert to Text</button>
+      <button id="clearBtn" class="btn btn-secondary btn-rounded px-4">Clear</button>
+      <!-- Copy Button -->
+      <button id="copyBtn" class="btn btn-primary btn-rounded px-4">Copy Text</button>
+    </div>
+
+    <!-- Loader -->
+    <div class="d-flex justify-content-center">
+      <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features, Tips, How to Use, FAQ -->
+  <!-- (Using your given sections) -->
+  <!-- Features Section -->
+  <section class="features-section py-5 bg-light">
+    <div class="px-3 px-md-4">
+      <div class="row">
+        <div class="col-12">
+          <h3 class="section-title text-center mb-5">Why Choose Our ASCII to Text Tool</h3>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-lightning-charge text-primary fs-2 mb-3"></i>
+              <h5 class="card-title">Instant Conversion</h5>
+              <p class="card-text">Convert ASCII codes to text instantly with our fast and optimized tool.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-shield-check text-success fs-2 mb-3"></i>
+              <h5 class="card-title">Secure</h5>
+              <p class="card-text">All conversions happen locally in your browser. No data is sent to servers.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-list-check text-info fs-2 mb-3"></i>
+              <h5 class="card-title">Batch Processing</h5>
+              <p class="card-text">Paste long ASCII sequences and convert them in one click.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-phone text-warning fs-2 mb-3"></i>
+              <h5 class="card-title">Mobile Friendly</h5>
+              <p class="card-text">Works seamlessly on desktop, tablet, and mobile devices.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips and Tricks Section -->
+  <section class="tips-section mt-5">
+    <div class="px-3 px-md-4">
+      <div class="row">
+        <div class="col-12">
+          <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-lightbulb text-warning me-2"></i> ASCII Basics</h5>
+              <p class="card-text">ASCII codes represent characters as numbers. For example, 65 = A, 97 = a.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-gear text-primary me-2"></i> Bulk Conversion</h5>
+              <p class="card-text">Paste multiple ASCII numbers separated by spaces or commas for batch decoding.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-search text-success me-2"></i> Debug Text</h5>
+              <p class="card-text">Use the tool to debug encoded ASCII messages or email headers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Use Section -->
+  <section class="how-to-section mt-5">
+    <div class="px-3 px-md-4">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+          <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+          <div class="card how-to-card">
+            <div class="card-body">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                      <h5>Enter ASCII Codes</h5>
+                      <p>Paste ASCII codes separated by spaces or commas into the input box.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                      <h5>Click Convert</h5>
+                      <p>Press the Convert button to instantly decode the ASCII sequence into text.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                      <h5>Copy Output</h5>
+                      <p>Copy the converted text from the output box for use in your projects.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                      <h5>Clear Easily</h5>
+                      <p>Use the clear button to reset both input and output areas instantly.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section mt-5 py-5 bg-light">
+    <div class="px-3 px-md-4">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <h3 class="section-title text-center mb-4">Frequently Asked Questions</h3>
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                  What is ASCII and why is it used?
+                </button>
+              </h2>
+              <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  ASCII stands for American Standard Code for Information Interchange. It encodes characters as numeric values, making it a standard for data exchange between computers.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                  Can I convert large ASCII sequences?
+                </button>
+              </h2>
+              <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Yes, the tool supports batch processing. You can paste multiple ASCII codes separated by spaces or commas and convert them in one click.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                  Is my data secure with this tool?
+                </button>
+              </h2>
+              <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Absolutely. All conversions happen locally in your browser using JavaScript. No data is transmitted to servers.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ASCII to Text Converter",
+    "applicationCategory": "Utility",
+    "operatingSystem": "Web",
+    "description": "Free online ASCII to Text converter tool to convert ASCII codes into readable text instantly.",
+    "url": "https://freeaitoolsonline.com/ascii-to-text",
+    "author": {
+      "@type": "Organization",
+      "name": "Free AI Tools Online"
+    }
+  }
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

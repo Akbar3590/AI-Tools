@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online HTML to AMP Converter - Convert HTML to AMP HTML</title>
+    <meta name="description" content="Convert your HTML code to AMP HTML quickly and easily with our free online tool. Ensure your web pages are fast, mobile-friendly, and perform well on search engines.">
+    <meta name="keywords" content="html to amp converter, amp html, convert html to amp, online amp converter, free amp tool, mobile-friendly, fast loading pages, SEO">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "HTML to AMP Converter",
+      "operatingSystem": "Any",
+      "applicationCategory": "DeveloperApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+</head>
+<body>
+    <div class="container-fluid-custom">
+        <div class="tool-section py-5">
+            <h2 class="text-center mb-4 fw-bold text-primary">HTML to AMP Converter</h2>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="htmlInput" class="form-label">Enter HTML Code:</label>
+                        <textarea class="form-control" id="htmlInput" rows="15" placeholder="<!-- Your HTML code here -->"></textarea>
+                    </div>
+                    <button id="convertButton" class="btn btn-primary w-100">Convert to AMP</button>
+                    <div class="d-flex justify-content-center">
+                        <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 d-none" id="ampOutputContainer">
+                        <label for="ampOutput" class="form-label">Generated AMP HTML:</label>
+                        <textarea class="form-control" id="ampOutput" rows="15" readonly></textarea>
+                        <button id="copyAmp" class="btn btn-outline-primary fw-bold w-100 mt-3">Copy to Clipboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tips and Tricks section -->
+    <section class="tips-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Use Valid HTML5</h5>
+                            <p class="card-text">Ensure your input HTML is valid HTML5 to get the best conversion results. Invalid HTML may lead to unexpected AMP output.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Avoid Custom JavaScript</h5>
+                            <p class="card-text">AMP pages have strict rules about JavaScript. Avoid custom JS and rely on AMP components for interactivity.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Optimize Images</h5>
+                            <p class="card-text">Use `&lt;amp-img&gt;` for images and specify width and height attributes for proper rendering and validation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use section -->
+    <section class="how-to-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-10">
+                        <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+                        <div class="card how-to-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">1</div>
+                                            <div class="step-content">
+                                                <h5>Paste HTML Code</h5>
+                                                <p>Copy and paste your existing HTML code into the input text area provided.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">2</div>
+                                            <div class="step-content">
+                                                <h5>Click Convert</h5>
+                                                <p>Press the 'Convert to AMP' button to initiate the conversion process.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">3</div>
+                                            <div class="step-content">
+                                                <h5>Review AMP HTML</h5>
+                                                <p>The converted AMP-compatible HTML will appear in the output area. Review it for any necessary adjustments.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">4</div>
+                                            <div class="step-content">
+                                                <h5>Copy and Implement</h5>
+                                                <p>Copy the generated AMP HTML and implement it on your website as a valid AMP page.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta SEO -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="title" content="SQL Query Explainer - Understand SQL Queries Easily" />
+    <meta name="description" content="SQL Query Explainer converts SQL into plain English. Paste SQL and get step by step explanation and suggested improvements." />
+    <meta name="keywords" content="sql explainer, explain sql, sql to english, sql explanation, ai sql explainer" />
+    <title>SQL Query Explainer - Understand SQL Queries Easily</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Schema.org for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "SQL Query Explainer",
+      "description": "Convert SQL statements into plain language explanations with tips on optimization and possible issues.",
+      "applicationCategory": "DeveloperTool",
+      "operatingSystem": "Any",
+      "url": "https://freeaitoolsonline.com/sql-query-explainer",
+      "creator": {
+        "@type": "Organization",
+        "name": "Free AI Tools Online",
+        "url": "https://freeaitoolsonline.com"
+      }
+    }
+    </script>
+
+    <!-- Tool built for https://freeaitoolsonline.com/ -->
+</head>
+<body style="background-color: white; font-family: 'Segoe UI', sans-serif; color: #333;">
+
+    <section class="px-3 px-md-5 w-100 mt-5">
+        <h2 class="fw-bold mb-3 text-center text-primary">SQL Query Explainer</h2>
+        <p class="text-center mb-4" style="font-size:1.05rem;">Paste SQL and get a clear step by step explanation with optimization tips</p>
+
+        <!-- Input and controls -->
+        <div class="row g-3 align-items-start">
+            <div class="col-12 col-md-8">
+                <label for="sqlInput" class="form-label visually-hidden">SQL input</label>
+                <textarea id="sqlInput" class="form-control" rows="6" placeholder="Paste your SQL here for explanation. For example: select id, name, sum(amount) as total from orders where created_at between '2024-01-01' and '2024-12-31' group by id, name order by total desc;"></textarea>
+                <div class="form-text mt-2">Optional: mention the database dialect in your prompt if relevant.</div>
+                <div class="mt-2">
+                    <input id="includeExplainPlan" type="checkbox" class="form-check-input" />
+                    <label for="includeExplainPlan" class="form-check-label ms-2">Also suggest an explain plan summary and optimization tips</label>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4 d-grid gap-2">
+                <select id="dialect" class="form-select" aria-label="SQL dialect">
+                    <option value="">Generic SQL</option>
+                    <option value="mysql">MySQL</option>
+                    <option value="postgresql">PostgreSQL</option>
+                    <option value="sqlserver">SQL Server</option>
+                    <option value="sqlite">SQLite</option>
+                </select>
+
+                <button id="explainBtn" class="btn btn-primary btn-lg" style="border-radius:8px; padding:12px;">
+                    Explain SQL
+                </button>
+
+                <button id="examplesBtn" class="btn btn-outline-primary" style="border-radius:8px; padding:10px;">
+                    Show Examples
+                </button>
+            </div>
+        </div>
+
+        <!-- Loader -->
+        <div class="d-flex justify-content-center">
+            <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Output area -->
+        <div id="outputWrapper" class="mt-4 p-3 border rounded bg-light" style="min-height:140px; position:relative;">
+            <!-- action buttons inside output -->
+            <div class="d-flex justify-content-end mb-2" id="outputActions" style="gap:8px; display:none;">
+                <button id="copyExplBtn" class="btn btn-primary btn-sm" style="border-radius:8px; padding:6px 10px;">Copy Explanation</button>
+                <button id="downloadExplBtn" class="btn btn-outline-primary btn-sm" style="border-radius:8px; padding:6px 10px;">Download</button>
+            </div>
+
+            <div id="explanation" style="white-space:pre-wrap; color:#222; font-size:0.98rem;"></div>
+        </div>
+    </section>
+
+    <!-- Tips and Tricks -->
+    <section class="tips-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Include Schema</h5>
+                            <p class="card-text">If possible add table and column names or a short schema so explanations are more accurate.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Be Clear About Dialect</h5>
+                            <p class="card-text">Choose the SQL dialect when using functions or syntax that differ across databases.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Use Explain Plan Option</h5>
+                            <p class="card-text">Enable the explain plan summary to get optimization hints and potential index suggestions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use -->
+    <section class="how-to-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+                    <div class="card how-to-card">
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <h5>Paste SQL</h5>
+                                            <p>Insert the SQL statement you want explained. Include surrounding context if it matters.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <h5>Select Dialect</h5>
+                                            <p>Choose the database dialect if you need dialect specific explanation.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">3</div>
+                                        <div class="step-content">
+                                            <h5>Request Explain Plan</h5>
+                                            <p>Optionally request an explain plan summary to get optimization tips and performance risks.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="step-item">
+                                        <div class="step-number">4</div>
+                                        <div class="step-content">
+                                            <h5>Copy or Download</h5>
+                                            <p>Use Copy or Download to save the explanation. Review suggestions before applying to production.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

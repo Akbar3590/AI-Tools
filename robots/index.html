@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Robots.txt Generator - Create & Validate Robots.txt</title>
+    <meta name="description" content="Generate and validate your robots.txt file quickly and easily. Control search engine crawling behavior and improve your website's SEO with our free online tool.">
+    <meta name="keywords" content="robots.txt generator, robots.txt, create robots.txt, online robots.txt tool, free robots.txt, SEO tool, website crawling, search engine optimization">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Robots.txt Generator",
+      "operatingSystem": "Any",
+      "applicationCategory": "DeveloperApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+</head>
+<body>
+    <div class="container-fluid-custom">
+        <div class="tool-section py-5">
+            <h2 class="text-center mb-4 text-primary fw-bold">Robots.txt Generator</h2>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-md-6">
+                            <label for="defaultRobots" class="form-label">Default - All Robots are</label>
+                            <select class="form-select" id="defaultRobots">
+                                <option value="allow">Allowed</option>
+                                <option value="disallow">Disallowed</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="crawlDelay" class="form-label">Crawl-Delay</label>
+                            <select class="form-select" id="crawlDelay">
+                                <option value="0">Default - No Delay</option>
+                                <option value="1">1 Second</option>
+                                <option value="2">2 Seconds</option>
+                                <option value="5">5 Seconds</option>
+                                <option value="10">10 Seconds</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="sitemapUrl" class="form-label">Sitemap: (leave blank if you don't have)</label>
+                        <input type="url" class="form-control" id="sitemapUrl" placeholder="https://www.example.com/sitemap.xml">
+                    </div>
+
+                    <h4 class="mt-5 mb-3 text-center">Search Robots</h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label for="googleBot" class="form-label">Google</label>
+                            <select class="form-select" id="googleBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="googleImageBot" class="form-label">Google Image</label>
+                            <select class="form-select" id="googleImageBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="googleMobileBot" class="form-label">Google Mobile</label>
+                            <select class="form-select" id="googleMobileBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="msnBot" class="form-label">MSN Search</label>
+                            <select class="form-select" id="msnBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="yahooBot" class="form-label">Yahoo</label>
+                            <select class="form-select" id="yahooBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="yahooMmBot" class="form-label">Yahoo MM</label>
+                            <select class="form-select" id="yahooMmBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="yahooBlogsBot" class="form-label">Yahoo Blogs</label>
+                            <select class="form-select" id="yahooBlogsBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="askTeomaBot" class="form-label">Ask/Teoma</label>
+                            <select class="form-select" id="askTeomaBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="gigaBlastBot" class="form-label">GigaBlast</label>
+                            <select class="form-select" id="gigaBlastBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="dmozCheckerBot" class="form-label">DMOZ Checker</label>
+                            <select class="form-select" id="dmozCheckerBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="nutchBot" class="form-label">Nutch</label>
+                            <select class="form-select" id="nutchBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="alexaWaybackBot" class="form-label">Alexa/Wayback</label>
+                            <select class="form-select" id="alexaWaybackBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="baiduBot" class="form-label">Baidu</label>
+                            <select class="form-select" id="baiduBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="naverBot" class="form-label">Naver</label>
+                            <select class="form-select" id="naverBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="msnPicSearchBot" class="form-label">MSN PicSearch</label>
+                            <select class="form-select" id="msnPicSearchBot">
+                                <option value="default">Same as Default</option>
+                                <option value="allow">Allow</option>
+                                <option value="disallow">Disallow</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h4 class="mt-5 mb-3">Restricted Directories</h4>
+                    <p class="text-muted">The path is relative to root and must contain a trailing slash "/"</p>
+                    <div id="restrictedPathsContainer">
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control restricted-path-input" placeholder="/cgi-bin/">
+                            <button class="btn btn-outline-secondary add-restricted-path" type="button">+</button>
+                        </div>
+                    </div>
+
+                    <button id="generateRobots" class="btn btn-primary w-100 mt-4">Generate Robots.txt</button>
+                    <div class="d-flex justify-content-center">
+                        <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 d-none" id="robotsOutputContainer">
+                        <label for="robotsOutput" class="form-label">Generated Robots.txt:</label>
+                        <textarea class="form-control" id="robotsOutput" rows="15" readonly></textarea>
+                        <button id="copyRobots" class="btn btn-outline-primary fw-bold w-100 mt-3">Copy to Clipboard</button>
+                        <button></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tips and Tricks section -->
+    <section class="tips-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Be Specific with Disallow</h5>
+                            <p class="card-text">Use specific paths for disallow directives to avoid unintentionally blocking important content. Test thoroughly.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Use Allow for Exceptions</h5>
+                            <p class="card-text">If you disallow a broad directory, use an Allow directive for specific sub-paths within it that you want crawled.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Include Sitemap URL</h5>
+                            <p class="card-text">Always include the full URL to your XML sitemap in your robots.txt file to help search engines find all your pages.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use section -->
+    <section class="how-to-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-10">
+                        <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+                        <div class="card how-to-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">1</div>
+                                            <div class="step-content">
+                                                <h5>Set User-agent</h5>
+                                                <p>Specify the user-agent (e.g., *, Googlebot) for which the rules apply. Use * for all crawlers.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">2</div>
+                                            <div class="step-content">
+                                                <h5>Define Disallow Paths</h5>
+                                                <p>Enter paths you want to block search engines from accessing, one path per line.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">3</div>
+                                            <div class="step-content">
+                                                <h5>Specify Allow Paths</h5>
+                                                <p>Optionally, add paths you want to explicitly allow within a disallowed directory.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">4</div>
+                                            <div class="step-content">
+                                                <h5>Add Sitemap URL</h5>
+                                                <p>Provide the full URL to your XML sitemap if you have one. This helps crawlers find it.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">5</div>
+                                            <div class="step-content">
+                                                <h5>Generate and Copy</h5>
+                                                <p>Click 'Generate Robots.txt', then copy the generated content and upload it to your website's root directory.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="Free Add Page Numbers to PDF Online - Insert Page Numbers in PDF Files">
+    <meta name="description" content="Add page numbers to PDF files online for free. Customize position, format, and style of page numbers. Easy-to-use PDF page numbering tool.">
+    <meta name="keywords" content="add page numbers to PDF, PDF page numbering, insert page numbers PDF, PDF page numbers online, free PDF tools">
+    
+    <title>Free Add Page Numbers to PDF Online - Insert Page Numbers in PDF Files</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Add Page Numbers to PDF",
+        "description": "Free online tool to add page numbers to PDF files. Customize position, format, and style of page numbers in your PDF documents.",
+        "url": "https://freeaitoolsonline.com/add-page-numbers-pdf",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Add page numbers to PDF",
+            "Customize page number position",
+            "Multiple numbering formats",
+            "Free online processing",
+            "No registration required",
+            "Secure file processing"
+        ],
+        "provider": {
+            "@type": "Organization",
+            "name": "Free AI Tools Online"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Tool built for https://freeaitoolsonline.com/ -->
+    <main class="w-100 px-3 px-md-4">
+        <!-- Header Section -->
+        <header class="text-center mb-4">
+            <h2 class="tool-title mb-3">Add Page Numbers to PDF</h2>
+            <p class="lead text-muted">Add customizable page numbers to your PDF documents quickly and easily</p>
+        </header>
+
+        <!-- Main Tool Section -->
+        <section class="tool-container">
+            <article class="converter-card">
+                <!-- File Upload Area -->
+                <div class="upload-section mb-4">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="upload-icon mb-3">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14,2 14,8 20,8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10,9 9,9 8,9"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="upload-title">Drop your PDF file here</h3>
+                            <p class="upload-subtitle">or click to browse files</p>
+                            <input type="file" id="fileInput" accept=".pdf" class="d-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- File Info Display -->
+                <div class="file-info d-none" id="fileInfo">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="file-details">
+                                <h4 class="file-name mb-1" id="fileName"></h4>
+                                <p class="file-size text-muted mb-0" id="fileSize"></p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <button type="button" class="btn btn-outline-danger btn-sm" id="removeFile">
+                                Remove File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page Number Options -->
+                <div class="page-number-options d-none" id="pageNumberOptions">
+                    <h4 class="options-title mb-4">Page Number Settings</h4>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <label for="numberPosition" class="form-label">Position</label>
+                            <select class="form-select" id="numberPosition">
+                                <option value="bottom-center">Bottom Center</option>
+                                <option value="bottom-left">Bottom Left</option>
+                                <option value="bottom-right">Bottom Right</option>
+                                <option value="top-center">Top Center</option>
+                                <option value="top-left">Top Left</option>
+                                <option value="top-right">Top Right</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="numberFormat" class="form-label">Format</label>
+                            <select class="form-select" id="numberFormat">
+                                <option value="1">1, 2, 3...</option>
+                                <option value="i">i, ii, iii...</option>
+                                <option value="I">I, II, III...</option>
+                                <option value="a">a, b, c...</option>
+                                <option value="A">A, B, C...</option>
+                                <option value="page-1">Page 1, Page 2...</option>
+                                <option value="1-of-n">1 of N, 2 of N...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-4 mb-3">
+                            <label for="fontSize" class="form-label">Font Size</label>
+                            <select class="form-select" id="fontSize">
+                                <option value="8">8pt</option>
+                                <option value="10">10pt</option>
+                                <option value="12" selected>12pt</option>
+                                <option value="14">14pt</option>
+                                <option value="16">16pt</option>
+                                <option value="18">18pt</option>
+                                <option value="20">20pt</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="fontColor" class="form-label">Font Color</label>
+                            <select class="form-select" id="fontColor">
+                                <option value="#000000">Black</option>
+                                <option value="#333333">Dark Gray</option>
+                                <option value="#666666">Gray</option>
+                                <option value="#999999">Light Gray</option>
+                                <option value="#0d6efd">Blue</option>
+                                <option value="#dc3545">Red</option>
+                                <option value="#198754">Green</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="startPage" class="form-label">Start From Page</label>
+                            <input type="number" class="form-control" id="startPage" value="1" min="1">
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <label for="marginX" class="form-label">Horizontal Margin (px)</label>
+                            <input type="number" class="form-control" id="marginX" value="20" min="0" max="100">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="marginY" class="form-label">Vertical Margin (px)</label>
+                            <input type="number" class="form-control" id="marginY" value="20" min="0" max="100">
+                        </div>
+                    </div>
+
+                    <!-- Preview Section -->
+                    <div class="preview-section mb-4">
+                        <h5 class="preview-title">Preview</h5>
+                        <div class="preview-box" id="previewBox">
+                            <div class="preview-page">
+                                <div class="preview-content">Sample PDF Page Content</div>
+                                <div class="preview-page-number" id="previewPageNumber">1</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Page Numbers Button -->
+                <div class="convert-section text-center d-none" id="convertSection">
+                    <button type="button" class="btn btn-primary btn-lg convert-btn" id="convertBtn">
+                        <span class="btn-text">Add Page Numbers</span>
+                        <span class="btn-spinner d-none">
+                            <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                            Processing...
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-section d-none" id="progressSection">
+                    <div class="progress mb-3">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             role="progressbar" 
+                             style="width: 0%" 
+                             id="progressBar">
+                        </div>
+                    </div>
+                    <p class="progress-text text-center" id="progressText">Preparing to add page numbers...</p>
+                </div>
+
+                <!-- Download Section -->
+                <div class="download-section d-none" id="downloadSection">
+                    <div class="success-message text-center mb-4">
+                        <div class="success-icon mb-3">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="success-title">Page Numbers Added Successfully!</h3>
+                        <p class="success-subtitle">Your PDF with page numbers is ready for download</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="button" class="btn btn-success btn-lg download-btn" id="downloadBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7,10 12,15 17,10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download PDF
+                        </button>
+                        <button type="button" class="btn btn-outline-primary btn-lg ms-3" id="processAnotherBtn">
+                            Process Another File
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section mt-5">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mb-3">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="feature-title">Customizable Positioning</h4>
+                        <p class="feature-description">Choose from multiple positions including top, bottom, left, right, and center alignments</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mb-3">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 7V4a2 2 0 0 1 2-2h8.5L20 7.5V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"></path>
+                                <polyline points="14,2 14,8 20,8"></polyline>
+                                <path d="M10.42 12.61a2.1 2.1 0 1 1 2.97 2.97L7.95 21 4 22l1-3.95 5.42-5.44z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="feature-title">Multiple Formats</h4>
+                        <p class="feature-description">Support for various numbering formats including numeric, roman numerals, and alphabetic</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mb-3">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="feature-title">Secure Processing</h4>
+                        <p class="feature-description">Your files are processed securely in your browser and never uploaded to our servers</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works-section mt-5">
+            <h3 class="section-title text-center mb-4">How It Works</h3>
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="step-card text-center">
+                        <div class="step-number">1</div>
+                        <h5 class="step-title">Upload PDF</h5>
+                        <p class="step-description">Select or drag and drop your PDF file</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="step-card text-center">
+                        <div class="step-number">2</div>
+                        <h5 class="step-title">Customize Settings</h5>
+                        <p class="step-description">Choose position, format, and style options</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="step-card text-center">
+                        <div class="step-number">3</div>
+                        <h5 class="step-title">Add Numbers</h5>
+                        <p class="step-description">Click to add page numbers to your PDF</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="step-card text-center">
+                        <div class="step-number">4</div>
+                        <h5 class="step-title">Download</h5>
+                        <p class="step-description">Download your PDF with page numbers</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+

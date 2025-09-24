@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UTM Builder for Campaigns - Free Tool</title>
+  <meta name="description" content="Free UTM Builder tool to generate campaign URLs for tracking with Google Analytics. Build clean UTM links for marketing campaigns.">
+  <meta name="keywords" content="UTM Builder, UTM Generator, Campaign URL Builder, Google Analytics Tracking, Free UTM Tool">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "UTM Builder for Campaigns",
+    "applicationCategory": "Marketing Tool",
+    "operatingSystem": "All",
+    "description": "Free UTM Builder tool to generate campaign URLs for tracking with Google Analytics.",
+    "url": "https://freeaitoolsonline.com/utm-builder-for-campaigns",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Tool built for https://freeaitoolsonline.com/ -->
+
+  <section class="py-5">
+    <div class="px-3 px-md-4">
+      <h2 class="mb-4 text-center text-primary fw-bold">UTM Builder for Campaigns</h2>
+      <p class="text-center text-muted mb-4 fw-bold">Create trackable links to measure your marketing success with
+         ease 🚀</p>
+
+
+      <!-- Input Form -->
+<div class="card shadow-sm p-4 mb-4">
+  <div class="mb-3">
+    <label for="websiteUrl" class="form-label">Website URL</label>
+    <input type="url" id="websiteUrl" class="form-control" placeholder="https://example.com">
+  </div>
+
+  <!-- Campaign Source -->
+  <div class="mb-3">
+    <label for="utmSource" class="form-label">Campaign Source</label>
+    <select id="utmSource" class="form-select">
+      <option value="">-- Select Source --</option>
+      <option value="google">Google</option>
+      <option value="facebook">Facebook</option>
+      <option value="instagram">Instagram</option>
+      <option value="twitter">Twitter</option>
+      <option value="linkedin">LinkedIn</option>
+      <option value="newsletter">Newsletter</option>
+      <option value="custom">Other (Custom)</option>
+    </select>
+    <input type="text" id="utmSourceCustom" class="form-control mt-2 d-none" placeholder="Enter custom source">
+  </div>
+
+  <!-- Campaign Medium -->
+  <div class="mb-3">
+    <label for="utmMedium" class="form-label">Campaign Medium</label>
+    <select id="utmMedium" class="form-select">
+      <option value="">-- Select Medium --</option>
+      <option value="cpc">CPC</option>
+      <option value="email">Email</option>
+      <option value="social">Social</option>
+      <option value="referral">Referral</option>
+      <option value="banner">Banner</option>
+      <option value="custom">Other (Custom)</option>
+    </select>
+    <input type="text" id="utmMediumCustom" class="form-control mt-2 d-none" placeholder="Enter custom medium">
+  </div>
+
+  <!-- Campaign Name -->
+  <div class="mb-3">
+    <label for="utmName" class="form-label">Campaign Name</label>
+    <select id="utmName" class="form-select">
+      <option value="">-- Select Campaign --</option>
+      <option value="summer_sale">Summer Sale</option>
+      <option value="black_friday">Black Friday</option>
+      <option value="new_year">New Year</option>
+      <option value="product_launch">Product Launch</option>
+      <option value="webinar">Webinar</option>
+      <option value="custom">Other (Custom)</option>
+    </select>
+    <input type="text" id="utmNameCustom" class="form-control mt-2 d-none" placeholder="Enter custom campaign name">
+  </div>
+
+  <!-- Campaign Term -->
+  <div class="mb-3">
+    <label for="utmTerm" class="form-label">Campaign Term (optional)</label>
+    <input type="text" id="utmTerm" class="form-control" placeholder="e.g. shoes">
+  </div>
+
+  <!-- Campaign Content -->
+  <div class="mb-3">
+    <label for="utmContent" class="form-label">Campaign Content (optional)</label>
+    <input type="text" id="utmContent" class="form-control" placeholder="e.g. banner_ad">
+  </div>
+
+  <button id="generateBtn" class="btn btn-primary btn-rounded px-4 py-2">Generate UTM URL</button>
+
+  <!-- Loader -->
+  <div class="d-flex justify-content-center">
+    <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+</div>
+
+
+
+        <!-- Loader -->
+        <div class="d-flex justify-content-center">
+          <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div id="result" class="mt-4"></div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section py-5 bg-light">
+    <div class="px-3 px-md-4">
+      <div class="row">
+        <div class="col-12">
+          <h3 class="section-title text-center mb-5">Why Choose Our UTM Builder Tool</h3>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-lightning-charge text-primary mb-3"></i>
+              <h5 class="card-title">Fast Generation</h5>
+              <p class="card-text">Quickly create campaign URLs with accurate UTM parameters in seconds.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-shield-lock text-success mb-3"></i>
+              <h5 class="card-title">Secure & Private</h5>
+              <p class="card-text">All processing happens in your browser, keeping your data safe.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-check-circle text-info mb-3"></i>
+              <h5 class="card-title">Error Free</h5>
+              <p class="card-text">Ensure your links are correctly formatted for Google Analytics tracking.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-phone text-warning mb-3"></i>
+              <h5 class="card-title">Mobile Friendly</h5>
+              <p class="card-text">Generate and copy UTM links from any device with ease.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips and Tricks Section -->
+  <section class="tips-section mt-5">
+    <div class="px-3 px-md-4">
+      <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-lightbulb text-warning me-2"></i> Be Consistent</h5>
+              <p class="card-text">Always use consistent naming conventions for sources and mediums to keep reports clean.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-gear text-primary me-2"></i> Lowercase Parameters</h5>
+              <p class="card-text">Use lowercase for all UTM parameters to avoid duplicate entries in reports.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tip-card h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-clipboard-data text-info me-2"></i> Track Performance</h5>
+              <p class="card-text">UTM tracking helps you measure which campaigns and channels drive the most traffic.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Use Section -->
+  <section class="how-to-section mt-5">
+    <div class="px-3 px-md-4">
+      <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+      <div class="card how-to-card">
+        <div class="card-body">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <h5>1. Enter Your Website</h5>
+              <p>Type or paste the URL of your website where the campaign traffic should land.</p>
+            </div>
+            <div class="col-md-6">
+              <h5>2. Fill Campaign Details</h5>
+              <p>Provide campaign source, medium, and name. Optionally add term and content for extra tracking.</p>
+            </div>
+            <div class="col-md-6">
+              <h5>3. Generate Link</h5>
+              <p>Click the button to generate your UTM tagged URL instantly.</p>
+            </div>
+            <div class="col-md-6">
+              <h5>4. Copy and Use</h5>
+              <p>Copy the generated UTM link and use it in ads, emails, or campaigns to track performance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section mt-5 py-5 bg-light">
+    <div class="px-3 px-md-4">
+      <h3 class="section-title text-center mb-4">Frequently Asked Questions</h3>
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq1">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+              What is a UTM link
+            </button>
+          </h2>
+          <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              A UTM link is a URL with special tags (UTM parameters) that help track campaign performance in tools like Google Analytics.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+              Are UTM links safe
+            </button>
+          </h2>
+          <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Yes, UTMs only add tracking parameters. They do not affect the safety or security of your website.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+              Do UTM parameters affect SEO
+            </button>
+          </h2>
+          <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              No, UTM parameters do not impact SEO rankings. They are only used for analytics tracking.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

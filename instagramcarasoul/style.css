@@ -1,0 +1,16 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #fff;
+  color: #333;
+}
+
+h2 {
+  font-weight: 600;
+}
+
+textarea {
+  resize: vertical;
+  font-size: 1rem;
+}

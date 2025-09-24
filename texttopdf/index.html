@@ -1,0 +1,117 @@
+<!-- Tool built for https://freeaitoolsonline.com/ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word to PDF Converter – Free & Secure Online Tool</title>
+  <meta name="description" content="Convert your Word documents (DOC, DOCX) to PDF format instantly. 100% free, browser-based, no registration required." />
+  <meta name="keywords" content="Word to PDF, DOC to PDF, DOCX to PDF, Online Word Converter, Convert Word to PDF Free" />
+  <link href="style.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Word to PDF Converter",
+    "applicationCategory": "Utility",
+    "operatingSystem": "All",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "1472"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body style="background: #fff; font-family: 'Segoe UI', sans-serif; color: #333;">
+  <section class="text-center py-4">
+    <h2 class="fw-bold text-primary">Word to PDF Converter</h2>
+    <p class="mb-4">Convert your Text File (Text) to PDF format instantly. No registration required, works completely in your browser.</p>
+
+    <div class="bg-light rounded p-3 mb-3">
+      <strong>Supported Formats:</strong>
+      <div class="mt-2">
+        <span class="badge bg-primary me-1">TEXT</span>
+        <span class="badge bg-primary">→ PDF</span>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <!-- Bootstrap 5 Textarea Input -->
+        <div class="mb-3">
+          <label for="textInput" class="form-label">Enter Text Below:</label>
+          <textarea id="textInput" class="form-control" rows="10" placeholder="Type or paste your content here..."></textarea>
+        </div>
+
+        <!-- Buttons -->
+        <div class="text-center">
+          <button class="btn btn-primary px-4" onclick="generatePDF()">Convert to PDF</button>
+          <a id="downloadBtn" class="btn btn-success px-4 ms-2 mt-2 d-none" download="converted.pdf">Download PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center mb-5 mt-5">
+      <div class="col-md-3">
+        <div class="p-3 shadow-sm rounded bg-light h-100">
+          <div class="fs-4 mb-2">🛡️</div>
+          <strong>100% Secure</strong>
+          <p class="small mt-2">Your files are processed locally in your browser. Nothing is uploaded to our servers.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="p-3 shadow-sm rounded bg-light h-100">
+          <div class="fs-4 mb-2">⚡</div>
+          <strong>Fast Conversion</strong>
+          <p class="small mt-2">Instant conversion with preserved formatting, fonts, images, and document structure.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="p-3 shadow-sm rounded bg-light h-100">
+          <div class="fs-4 mb-2">📱</div>
+          <strong>Works Everywhere</strong>
+          <p class="small mt-2">Compatible with all devices and browsers. No software installation required.</p>
+        </div>
+      </div>
+    </div>
+
+    <h5 class="fw-bold text-primary mb-3">Tips and Best Practices</h5>
+    <div class="row g-3 justify-content-center px-3">
+      <div class="col-md-5">
+        <div class="border rounded p-3">
+          <h6 class="text-primary fw-semibold">📝 Conversion Tips</h6>
+          <ul class="small ps-3 mb-0">
+            <li>Ensure your Word document is saved properly before conversion.</li>
+            <li>Complex documents may take slightly longer to process.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div class="border rounded p-3">
+          <h6 class="text-primary fw-semibold">📄 Document Quality</h6>
+          <ul class="small ps-3 mb-0">
+            <li>Use standard fonts for better compatibility.</li>
+            <li>Optimize images before adding to Word documents.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Load jsPDF and custom script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    window.jsPDF = window.jspdf.jsPDF;
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

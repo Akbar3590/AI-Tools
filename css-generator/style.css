@@ -1,0 +1,36 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+/* Rounded buttons */
+.btn-rounded {
+  border-radius: 8px;
+}
+
+/* Step numbers in How-to section */
+.step-number {
+  background: #0d6efd;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+  margin-right: 10px;
+}
+.step-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Cards hover effect */
+.feature-card,
+.tip-card,
+.how-to-card {
+  transition: transform 0.2s;
+}
+.feature-card:hover,
+.tip-card:hover,
+.how-to-card:hover {
+  transform: translateY(-5px);
+}

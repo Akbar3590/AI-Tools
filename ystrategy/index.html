@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Strategy Generator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- SEO Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Social Media Strategy Generator",
+    "description": "Generate a personalized, AI-powered social media strategy for your brand or business.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "url": "https://freeaitoolsonline.com/"
+  }
+  </script>
+</head>
+<body>
+
+  <section class="py-5 px-3 px-md-5">
+    <h2 class="text-center mb-4 fw-bold text-primary">Social Media Strategy Generator</h2>
+
+    <p class="text-center mb-2 fs-5 text-muted">
+    Instantly generate a personalized, AI-powered strategy to grow your brand online.
+    </p>
+    <p class="text-center mb-4 fs-6 text-secondary">
+    Just describe your business or product — we’ll do the rest in seconds.
+    </p>
+
+
+    <div class="mb-4">
+      <input type="text" id="brandInput" class="form-control form-control-lg" placeholder="Enter your brand, product or business..." />
+    </div>
+
+    <div class="d-flex justify-content-center flex-wrap gap-3 mb-4">
+      <button id="generateBtn" class="btn btn-primary px-4 py-2 rounded-3">Generate Strategy</button>
+      
+    </div>
+
+    <!-- Loader -->
+    <div class="d-flex justify-content-center">
+        <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+        <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <div id="outputContainer" class="d-none w-100">
+      <div id="output" class="alert alert-light border p-4" style="font-size: 1.25rem; white-space: pre-wrap;"></div>
+      <div class="d-flex justify-content-center gap-3 w-100">
+      <button id="copyBtn" class="btn btn-outline-secondary px-4 py-2 rounded-3">Copy</button>
+      <button id="downloadBtn" class="btn btn-outline-success px-4 py-2 rounded-3">Download</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section class="px-3 px-md-5 w-100 mt-5">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 16px;">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center mb-3">
+              <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                <i class="bi bi-lightbulb-fill fs-5"></i>
+              </div>
+              <h5 class="card-title fw-bold mb-0">How to Use</h5>
+            </div>
+            <ol class="text-start ps-3 mb-0" style="line-height: 1.7;">
+              <li>Describe your brand or target audience.</li>
+              <li>Click "Generate Strategy" to get insights.</li>
+              <li>Copy or download your custom plan.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #e9f5ff, #d0ebff); border-radius: 16px;">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center mb-3">
+              <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                <i class="bi bi-stars fs-5"></i>
+              </div>
+              <h5 class="card-title fw-bold mb-0">Tips & Tricks</h5>
+            </div>
+            <ul class="text-start ps-3 mb-0" style="line-height: 1.7;">
+              <li>Mention target audience (e.g., teens, professionals).</li>
+              <li>Include platform preferences: Instagram, LinkedIn, etc.</li>
+              <li>Clarify goals: brand awareness, leads, engagement.</li>
+              <li>Be specific for tailored strategies!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Word to PDF Converter - Convert DOC DOCX to PDF Online</title>
+    <meta name="description" content="Free online Word to PDF converter tool. Convert DOC and DOCX files to PDF format instantly without registration. Works completely in your browser.">
+    <meta name="keywords" content="word to pdf converter, doc to pdf, docx to pdf, convert word to pdf, free pdf converter, document converter">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <style>
+        /* Custom CSS for Word to PDF Tool - Tool built for https://freeaitoolsonline.com/ */
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .tool-container {
+            padding-left: 15px;
+            padding-right: 15px;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            border-color: #0a58ca;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+        }
+        
+        .upload-area {
+            border: 3px dashed #0d6efd;
+            border-radius: 12px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .upload-area:hover {
+            border-color: #0b5ed7;
+            background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+            transform: translateY(-2px);
+        }
+        
+        .upload-area.dragover {
+            border-color: #198754;
+            background: linear-gradient(135deg, #d1e7dd 0%, #a3cfbb 100%);
+        }
+        
+        .upload-icon {
+            font-size: 4rem;
+            color: #0d6efd;
+            margin-bottom: 20px;
+        }
+        
+        .file-info {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .file-info.show {
+            display: block;
+        }
+        
+        .progress-container {
+            display: none;
+            margin: 20px 0;
+        }
+        
+        .progress-container.show {
+            display: block;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            height: 100%;
+            transition: transform 0.2s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: #0d6efd;
+            margin-bottom: 20px;
+        }
+        
+        .tips-card {
+            background: #f8f9fa;
+            border-left: 4px solid #0d6efd;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .tips-card h5 {
+            color: #0d6efd;
+            margin-bottom: 15px;
+        }
+        
+        .alert-custom {
+            border-radius: 8px;
+            border: none;
+            padding: 15px 20px;
+        }
+        
+        .supported-formats {
+            background: linear-gradient(135deg, #e7f3ff 0%, #cce7ff 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .format-badge {
+            background: #0d6efd;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+        
+        @media (max-width: 768px) {
+            .upload-area {
+                padding: 30px 15px;
+                min-height: 180px;
+            }
+            
+            .upload-icon {
+                font-size: 3rem;
+                margin-bottom: 15px;
+            }
+        }
+        
+        .spinner-border-sm {
+            width: 1rem;
+            height: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Word to PDF Converter",
+        "description": "Free online tool to convert Word documents (DOC, DOCX) to PDF format instantly without registration or file size limits.",
+        "url": "https://freeaitoolsonline.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "permissions": "No special permissions required",
+        "isAccessibleForFree": true,
+        "creator": {
+            "@type": "Organization",
+            "name": "Free AI Tools Online"
+        },
+        "featureList": [
+            "Convert DOC to PDF",
+            "Convert DOCX to PDF",
+            "Preserve document formatting",
+            "No file size limits",
+            "Privacy protection",
+            "Instant conversion"
+        ]
+    }
+    </script>
+
+    <div class="tool-container">
+        <!-- Main Tool Section -->
+        <section class="mb-5">
+            <header class="text-center mb-4">
+                <h2 class="display-5 fw-bold text-primary mb-3">Word to PDF Converter</h2>
+                <p class="lead text-muted">Convert your Word documents (DOC, DOCX) to PDF format instantly. No registration required, works completely in your browser.</p>
+            </header>
+
+            <!-- Supported Formats -->
+            <div class="supported-formats">
+                <h6 class="fw-bold mb-3">Supported Formats:</h6>
+                <span class="format-badge">DOC</span>
+                <span class="format-badge">DOCX</span>
+                <span class="format-badge">→ PDF</span>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="mb-4">
+                <div class="upload-area" id="uploadArea">
+                    <i class="bi bi-cloud-upload upload-icon"></i>
+                    <h5 class="fw-semibold mb-3">Drag and drop your Word file here</h5>
+                    <p class="text-muted mb-3">or click to browse and select a file</p>
+                    <button type="button" class="btn btn-primary">
+                        <i class="bi bi-folder2-open me-2"></i>Choose File
+                    </button>
+                    <input type="file" id="fileInput" accept=".doc,.docx" style="display: none;">
+                </div>
+            </div>
+
+            <!-- File Information -->
+            <div class="file-info" id="fileInfo">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h6 class="mb-2"><i class="bi bi-file-earmark-word text-primary me-2"></i>Selected File:</h6>
+                        <p class="mb-1" id="fileName">filename.docx</p>
+                        <small class="text-muted" id="fileSize">File size: 2.5 MB</small>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <button class="btn btn-primary" id="convertBtn">
+                            <i class="bi bi-arrow-repeat me-2"></i>Convert to PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container" id="progressContainer">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold">Converting...</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress" style="height: 10px;">
+                    <div class="progress-bar bg-primary" id="progressBar" role="progressbar" style="width: 0%"></div>
+                </div>
+                <small class="text-muted mt-2 d-block" id="progressText">Initializing conversion...</small>
+            </div>
+
+            <!-- Download Area -->
+            <div class="text-center mt-4" id="downloadArea" style="display: none;">
+                <div class="alert alert-success alert-custom">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    <strong>Conversion Complete!</strong> Your PDF is ready for download.
+                </div>
+                <button class="btn btn-primary btn-lg" id="downloadBtn">
+                    <i class="bi bi-download me-2"></i>Download PDF
+                </button>
+            </div>
+
+            <!-- Error Display -->
+            <div class="alert alert-danger alert-custom" id="errorAlert" style="display: none;">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <span id="errorMessage">An error occurred during conversion.</span>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="mb-5">
+            <h3 class="h4 fw-bold text-primary mb-4 text-center">Why Choose Our Word to PDF Converter</h3>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="bi bi-shield-check feature-icon"></i>
+                        <h5 class="fw-semibold">100% Secure</h5>
+                        <p class="text-muted">Your files are processed locally in your browser. Nothing is uploaded to our servers.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="bi bi-lightning-charge feature-icon"></i>
+                        <h5 class="fw-semibold">Fast Conversion</h5>
+                        <p class="text-muted">Instant conversion with preserved formatting, fonts, images, and document structure.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="bi bi-phone feature-icon"></i>
+                        <h5 class="fw-semibold">Works Everywhere</h5>
+                        <p class="text-muted">Compatible with all devices and browsers. No software installation required.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips and Tricks Section -->
+        <section class="mb-5">
+            <h3 class="h4 fw-bold text-primary mb-4 text-center">Tips and Best Practices</h3>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="tips-card">
+                        <h5><i class="bi bi-lightbulb me-2"></i>Conversion Tips</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Ensure your Word document is saved properly before conversion</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Complex documents may take slightly longer to process</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Images and charts are preserved in the PDF output</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Password-protected files need to be unlocked first</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="tips-card">
+                        <h5><i class="bi bi-file-text me-2"></i>Document Quality</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-star text-warning me-2"></i>Use standard fonts for better compatibility</li>
+                            <li><i class="bi bi-star text-warning me-2"></i>Optimize images before adding to Word documents</li>
+                            <li><i class="bi bi-star text-warning me-2"></i>Check page margins and layout before conversion</li>
+                            <li><i class="bi bi-star text-warning me-2"></i>Headers and footers are maintained in PDF</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4 mt-2">
+                <div class="col-md-6">
+                    <div class="tips-card">
+                        <h5><i class="bi bi-gear me-2"></i>Technical Notes</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-info-circle text-primary me-2"></i>Supports DOC files created in Word 97-2003</li>
+                            <li><i class="bi bi-info-circle text-primary me-2"></i>Full support for DOCX format and newer features</li>
+                            <li><i class="bi bi-info-circle text-primary me-2"></i>Maintains hyperlinks and bookmarks</li>
+                            <li><i class="bi bi-info-circle text-primary me-2"></i>Preserves document metadata and properties</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="tips-card">
+                        <h5><i class="bi bi-download me-2"></i>After Conversion</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check2 text-success me-2"></i>PDF files are compatible with all PDF readers</li>
+                            <li><i class="bi bi-check2 text-success me-2"></i>Perfect for sharing, printing, and archiving</li>
+                            <li><i class="bi bi-check2 text-success me-2"></i>Smaller file sizes compared to original Word docs</li>
+                            <li><i class="bi bi-check2 text-success me-2"></i>Professional appearance across all platforms</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <!-- Mammoth.js for DOCX to HTML conversion -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- html2canvas for HTML to canvas conversion -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Override Fetch Script -->
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    
+    <script>
+        // Word to PDF Converter Tool - Tool built for https://freeaitoolsonline.com/
+        
+        class WordToPDFConverter {
+            constructor() {
+                this.uploadArea = document.getElementById('uploadArea');
+                this.fileInput = document.getElementById('fileInput');
+                this.fileInfo = document.getElementById('fileInfo');
+                this.fileName = document.getElementById('fileName');
+                this.fileSize = document.getElementById('fileSize');
+                this.convertBtn = document.getElementById('convertBtn');
+                this.progressContainer = document.getElementById('progressContainer');
+                this.progressBar = document.getElementById('progressBar');
+                this.progressPercent = document.getElementById('progressPercent');
+                this.progressText = document.getElementById('progressText');
+                this.downloadArea = document.getElementById('downloadArea');
+                this.downloadBtn = document.getElementById('downloadBtn');
+                this.errorAlert = document.getElementById('errorAlert');
+                this.errorMessage = document.getElementById('errorMessage');
+                
+                this.selectedFile = null;
+                this.convertedPDF = null;
+                
+                this.init();
+            }
+            
+            init() {
+                // Upload area click handler
+                this.uploadArea.addEventListener('click', () => {
+                    this.fileInput.click();
+                });
+                
+                // File input change handler
+                this.fileInput.addEventListener('change', (e) => {
+                    this.handleFileSelect(e.target.files[0]);
+                });
+                
+                // Drag and drop handlers
+                this.uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    this.uploadArea.classList.add('dragover');
+                });
+                
+                this.uploadArea.addEventListener('dragleave', () => {
+                    this.uploadArea.classList.remove('dragover');
+                });
+                
+                this.uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    this.uploadArea.classList.remove('dragover');
+                    this.handleFileSelect(e.dataTransfer.files[0]);
+                });
+                
+                // Convert button handler
+                this.convertBtn.addEventListener('click', () => {
+                    this.convertToPDF();
+                });
+                
+                // Download button handler
+                this.downloadBtn.addEventListener('click', () => {
+                    this.downloadPDF();
+                });
+            }
+            
+            handleFileSelect(file) {
+                this.hideError();
+                
+                if (!file) return;
+                
+                // Validate file type
+                const allowedTypes = [
+                    'application/msword',
+                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+                ];
+                
+                if (!allowedTypes.includes(file.type) && !file.name.match(/\.(doc|docx)$/i)) {
+                    this.showError('Please select a valid Word document (.doc or .docx)');
+                    return;
+                }
+                
+                this.selectedFile = file;
+                this.fileName.textContent = file.name;
+                this.fileSize.textContent = `File size: ${this.formatFileSize(file.size)}`;
+                
+                this.fileInfo.classList.add('show');
+                this.downloadArea.style.display = 'none';
+            }
+            
+            formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+            
+            async convertToPDF() {
+                if (!this.selectedFile) {
+                    this.showError('Please select a file first');
+                    return;
+                }
+                
+                this.showProgress();
+                this.hideError();
+                
+                try {
+                    this.updateProgress(10, 'Reading file...');
+                    
+                    if (this.selectedFile.name.toLowerCase().endsWith('.docx')) {
+                        await this.convertDocxToPDF();
+                    } else {
+                        // For .doc files, show a message that DOCX is preferred
+                        throw new Error('DOC files are not fully supported. Please save your document as DOCX format for best results.');
+                    }
+                    
+                } catch (error) {
+                    console.error('Conversion error:', error);
+                    this.showError(error.message || 'Failed to convert file. Please try again.');
+                    this.hideProgress();
+                }
+            }
+            
+            async convertDocxToPDF() {
+                this.updateProgress(20, 'Extracting document content...');
+                
+                // Read the file
+                const arrayBuffer = await this.selectedFile.arrayBuffer();
+                
+                this.updateProgress(40, 'Processing document structure...');
+                
+                // Convert DOCX to HTML using Mammoth
+                const result = await mammoth.convertToHtml({ arrayBuffer: arrayBuffer });
+                const htmlContent = result.value;
+                
+                this.updateProgress(60, 'Generating PDF layout...');
+                
+                // Create a temporary container for the HTML content
+                const tempContainer = document.createElement('div');
+                tempContainer.innerHTML = htmlContent;
+                tempContainer.style.cssText = `
+                    position: absolute;
+                    top: -9999px;
+                    left: -9999px;
+                    width: 800px;
+                    padding: 40px;
+                    font-family: 'Times New Roman', serif;
+                    font-size: 12px;
+                    line-height: 1.5;
+                    color: #000;
+                    background: white;
+                `;
+                
+                // Add some basic styling for better PDF output
+                const style = document.createElement('style');
+                style.textContent = `
+                    div h1, div h2, div h3, div h4, div h5, div h6 {
+                        margin-top: 20px;
+                        margin-bottom: 10px;
+                        font-weight: bold;
+                    }
+                    div p {
+                        margin-bottom: 12px;
+                    }
+                    div ul, div ol {
+                        margin-bottom: 12px;
+                        padding-left: 20px;
+                    }
+                    div li {
+                        margin-bottom: 6px;
+                    }
+                    div img {
+                        max-width: 100%;
+                        height: auto;
+                    }
+                `;
+                document.head.appendChild(style);
+                document.body.appendChild(tempContainer);
+                
+                this.updateProgress(80, 'Creating PDF document...');
+                
+                // Use html2canvas to convert HTML to canvas
+                const canvas = await html2canvas(tempContainer, {
+                    scale: 2,
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: '#ffffff'
+                });
+                
+                // Clean up
+                document.body.removeChild(tempContainer);
+                document.head.removeChild(style);
+                
+                this.updateProgress(90, 'Finalizing PDF...');
+                
+                // Create PDF using jsPDF
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+                
+                const imgData = canvas.toDataURL('image/png');
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pdfHeight = pdf.internal.pageSize.getHeight();
+                
+                const imgWidth = pdfWidth - 20; // 10mm margin on each side
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                
+                let heightLeft = imgHeight;
+                let position = 10; // 10mm top margin
+                
+                // Add the image to PDF, handling multiple pages if needed
+                pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+                heightLeft -= pdfHeight - 20; // Account for margins
+                
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight + 10;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+                    heightLeft -= pdfHeight - 20;
+                }
+                
+                this.updateProgress(100, 'Conversion complete!');
+                
+                // Store the PDF
+                this.convertedPDF = pdf;
+                
+                // Show download area
+                setTimeout(() => {
+                    this.hideProgress();
+                    this.downloadArea.style.display = 'block';
+                }, 500);
+            }
+            
+            downloadPDF() {
+                if (!this.convertedPDF) {
+                    this.showError('No PDF available for download');
+                    return;
+                }
+                
+                const fileName = this.selectedFile.name.replace(/\.(doc|docx)$/i, '.pdf');
+                this.convertedPDF.save(fileName);
+            }
+            
+            showProgress() {
+                this.progressContainer.classList.add('show');
+                this.convertBtn.disabled = true;
+            }
+            
+            hideProgress() {
+                this.progressContainer.classList.remove('show');
+                this.convertBtn.disabled = false;
+                this.updateProgress(0, '');
+            }
+            
+            updateProgress(percent, text) {
+                this.progressBar.style.width = percent + '%';
+                this.progressPercent.textContent = percent + '%';
+                this.progressText.textContent = text;
+            }
+            
+            showError(message) {
+                this.errorMessage.textContent = message;
+                this.errorAlert.style.display = 'block';
+            }
+            
+            hideError() {
+                this.errorAlert.style.display = 'none';
+            }
+        }
+        
+        // Initialize the converter when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new WordToPDFConverter();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Instagram Carousel Text Generator</title>
+  <meta name="description" content="Generate engaging Instagram carousel text slides based on your topic. Perfect for marketers, coaches, creators.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="py-5">
+    <section class="px-3" style="max-width: 100%;">
+      <div class="text-center mb-4">
+        <h2 class="text-primary fw-bold">Instagram Carousel Text Generator</h2>
+        <p class="text-muted">Enter your topic and generate engaging slide-by-slide carousel content for Instagram.</p>
+      </div>
+
+ <!-- Input Area -->
+<div class="row justify-content-center px-3 ">
+  <div class="col-12 col-lg-10 w-100">
+    <div class="mb-3">
+      <label for="carouselInput" class="form-label fw-semibold" style="font-size: 1.5rem;">Enter your topic</label>
+      <textarea id="carouselInput" rows="3" class="form-control w-100" placeholder="e.g., 5 Tips to Boost Productivity for Freelancers"></textarea>
+    </div>
+
+    <!-- Centered Generate Button -->
+    <div class="d-flex justify-content-center">
+      <button id="generateBtn" class="btn btn-primary px-5 py-2 fw-bold">Generate</button>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="text-center my-4 d-none">
+      <div class="spinner-border text-primary" role="status"></div>
+      <div class="mt-2">Generating carousel text...</div>
+    </div>
+  </div>
+</div>
+
+
+      <!-- ✅ Output section full-width, aligned with padding -->
+      <div class="row mt-4">
+        <div class="col-lg-10 mx-auto">
+          <div id="outputContainer" class="d-none w-100">
+            <h5 class="mb-3">Generated Slides:</h5>
+            <div class="alert alert-secondary text-start px-4 py-3"
+                id="output"
+                style="font-size: 1.1rem; border-radius: 12px; width: 100%; max-width: 100%; box-sizing: border-box;">
+            </div>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-3 w-100">
+              <button id="copyBtn" class="btn btn-outline-secondary px-4 py-2 rounded-3">Copy</button>
+              <button id="downloadBtn" class="btn btn-outline-success px-4 py-2 rounded-3">Download</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Use & Tips Section -->
+    <section class="px-3 px-md-5 w-100 mt-5">
+      <div class="row g-4">
+
+        <!-- How to Use Card -->
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 16px;">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center mb-3">
+                <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                  <i class="bi bi-lightbulb-fill fs-5"></i>
+                </div>
+                <h5 class="card-title fw-bold mb-0">How to Use</h5>
+              </div>
+              <ol class="text-start ps-3 mb-0" style="line-height: 1.7;">
+                <li>Enter your carousel topic or concept in the input box.</li>
+                <li>Click the <strong>"Generate"</strong> button.</li>
+                <li>Copy or download the AI-generated carousel content.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tips & Tricks Card -->
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #e9f5ff, #d0ebff); border-radius: 16px;">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center mb-3">
+                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                  <i class="bi bi-stars fs-5"></i>
+                </div>
+                <h5 class="card-title fw-bold mb-0">Tips & Tricks</h5>
+              </div>
+              <ul class="text-start ps-3 mb-0" style="line-height: 1.7;">
+                <li>Be specific about your topic (e.g., “5 tips for mental wellness”).</li>
+                <li>Mention the format if needed: “Instagram carousel with 6 slides”.</li>
+                <li>Indicate tone: casual, bold, witty, or professional.</li>
+                <li>Use emojis or hashtags if you want them included.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+
+  <!-- SEO Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Instagram Carousel Text Generator",
+    "applicationCategory": "ContentGenerator",
+    "operatingSystem": "Web",
+    "description": "Generate slide-by-slide Instagram carousel content from your topic using AI.",
+    "url": "https://freeaitoolsonline.com/"
+  }
+  </script>
+</body>
+</html>

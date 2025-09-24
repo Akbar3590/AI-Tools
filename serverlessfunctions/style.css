@@ -1,0 +1,19 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+}
+.btn-rounded {
+    border-radius: 8px;
+}
+.feature-card, .tip-card {
+    border-radius: 10px;
+    transition: transform 0.2s ease;
+}
+.feature-card:hover, .tip-card:hover {
+    transform: translateY(-5px);
+}
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}

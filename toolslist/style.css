@@ -1,0 +1,77 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+
+/* Base UI standard */
+:root {
+  --primary: #0d6efd;
+  --text: #333;
+  --radius: 8px;
+}
+
+html, body {
+  background: #fff;
+  color: var(--text);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.tool-wrapper {
+  max-width: 1100px; /* centered, fluid but readable */
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+.btn, .form-control, .form-select {
+  border-radius: var(--radius) !important;
+}
+
+/* Primary button hover */
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+/* Outline hover */
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover {
+  transform: translateY(-1px);
+}
+
+/* Cards */
+.card {
+  border-radius: 16px;
+}
+
+.info-card {
+  background: #f8f9fc;
+  border: 1px solid #eef1f6;
+  border-radius: 16px;
+}
+
+/* Table tweaks */
+table thead th {
+  white-space: nowrap;
+}
+table tbody td {
+  vertical-align: middle;
+}
+.badge {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Empty state */
+#emptyState {
+  display: none; /* shown only when no rows */
+  border-top: 1px dashed #e9ecef;
+}
+
+/* Status text */
+#status {
+  min-height: 1.5rem;
+}

@@ -1,0 +1,21 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  background-color: #fff;
+}
+
+#upload-area {
+  max-width: 500px;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+}
+
+#upload-area:hover {
+  background-color: #f0f8ff;
+}
+
+.card-title {
+  font-weight: bold;
+  font-size: 1.5rem;
+}

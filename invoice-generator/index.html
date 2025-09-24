@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Multi-Language Professional Invoice Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --info-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        .glass-card-dark {
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+            font-weight: 500;
+        }
+        
+        .form-input:focus {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #667eea;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .btn-gradient {
+            background: var(--primary-gradient);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.6s;
+        }
+        
+        .btn-gradient:hover::before {
+            left: 100%;
+        }
+        
+        .btn-gradient:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-success {
+            background: var(--success-gradient);
+        }
+        
+        .btn-success:hover {
+            box-shadow: 0 20px 40px rgba(79, 172, 254, 0.4);
+        }
+        
+        .btn-danger {
+            background: var(--danger-gradient);
+        }
+        
+        .btn-danger:hover {
+            box-shadow: 0 20px 40px rgba(250, 112, 154, 0.4);
+        }
+        
+        .btn-warning {
+            background: var(--warning-gradient);
+        }
+        
+        .btn-warning:hover {
+            box-shadow: 0 20px 40px rgba(67, 233, 123, 0.4);
+        }
+        
+        .btn-dark {
+            background: var(--dark-gradient);
+        }
+        
+        .btn-dark:hover {
+            box-shadow: 0 20px 40px rgba(44, 62, 80, 0.4);
+        }
+        
+        .invoice-preview {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .title-glow {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes titlePulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+            50% { text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(102, 126, 234, 0.3); }
+        }
+        
+        .item-row {
+            animation: slideInUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .item-row:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .logo-preview {
+            max-width: 120px;
+            max-height: 80px;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .invoice-table {
+            border-collapse: collapse;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invoice-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .invoice-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .invoice-table tr:hover td {
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        .section-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+        
+        .section-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .icon-glow {
+            filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5));
+            transition: all 0.3s ease;
+        }
+        
+        .icon-glow:hover {
+            filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.8));
+            transform: scale(1.1);
+        }
+        
+        .select-beautiful {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+        
+        .devanagari {
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+        }
+        
+        .pulse-border {
+            animation: pulseBorder 2s infinite;
+        }
+        
+        @keyframes pulseBorder {
+            0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(102, 126, 234, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }
+        }
+        
+        .header-decoration {
+            position: relative;
+        }
+        
+        .header-decoration::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+            animation: expandContract 2s ease-in-out infinite;
+        }
+        
+        @keyframes expandContract {
+            0%, 100% { width: 100px; }
+            50% { width: 200px; }
+        }
+        
+        .total-highlight {
+            background: var(--primary-gradient);
+            color: white;
+            animation: totalGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes totalGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(102, 126, 234, 0.8); }
+        }
+        
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .glass-card, .section-card { background: white !important; backdrop-filter: none !important; }
+        }
+        
+        .sparkle {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sparkle::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+            background-size: 400%;
+            opacity: 0;
+            z-index: -1;
+            filter: blur(5px);
+            animation: sparkleRotate 60s linear infinite;
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        .sparkle:hover::before {
+            opacity: 0.7;
+        }
+        
+        @keyframes sparkleRotate {
+            0% { background-position: 0 0; }
+            50% { background-position: 400% 0; }
+            100% { background-position: 0 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- Stunning Header -->
+        <div class="text-center mb-12 no-print">
+            <div class="header-decoration mb-8">
+                <h1 class="text-6xl font-bold text-white mb-4 title-glow floating" id="main-title">
+                    <i class="fas fa-file-invoice mr-4 icon-glow"></i>
+                    Professional Invoice Generator
+                </h1>
+                <p class="text-xl text-white opacity-90 font-medium" id="main-subtitle">
+                    Create stunning invoices with multi-language support
+                </p>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Enhanced Input Form -->
+            <div class="glass-card rounded-3xl p-8 h-fit no-print sparkle">
+                <!-- Beautiful Language Selector -->
+                <div class="mb-8 p-6 section-card rounded-2xl pulse-border">
+                    <label for="languageSelect" class="block text-lg font-semibold text-white mb-4" id="lang-label">
+                        <i class="fas fa-globe mr-3 icon-glow"></i>Select Language / भाषा चुनें / भाषा निवडा
+                    </label>
+                    <select id="languageSelect" class="w-full p-4 rounded-xl select-beautiful form-input text-lg font-medium">
+                        <option value="en">🇺🇸 English</option>
+                        <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+                        <option value="mr">🇮🇳 मराठी (Marathi)</option>
+                        <option value="gu">🇮🇳 ગુજરાતી (Gujarati)</option>
+                        <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+                        <option value="te">🇮🇳 తెలుగు (Telugu)</option>
+                        <option value="kn">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+                        <option value="bn">🇮🇳 বাংলা (Bengali)</option>
+                    </select>
+                </div>
+
+                <!-- Business Information -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold text-white mb-6" id="business-info-title">
+                        <i class="fas fa-building mr-3 icon-glow text-blue-300"></i>Business Information
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="businessName" class="block text-sm font-semibold text-white mb-2" id="business-name-label">Business Name</label>
+                            <input type="text" id="businessName" placeholder="Enter business name" class="w-full p-4 rounded-xl form-input">
+                        </div>
+                        
+                        <div>
+                            <label for="businessContact" class="block text-sm font-semibold text-white mb-2" id="business-contact-label">Contact Number</label>
+                            <input type="tel" id="businessContact" placeholder="Enter contact number" class="w-full p-4 rounded-xl form-input">
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <label for="businessEmail" class="block text-sm font-semibold text-white mb-2" id="business-email-label">Email Address</label>
+                            <input type="email" id="businessEmail" placeholder="Enter email address" class="w-full p-4 rounded-xl form-input">
+                        </div>
+                        
+                        <div>
+                            <label for="businessLogo" class="block text-sm font-semibold text-white mb-2" id="business-logo-label">Business Logo</label>
+                            <input type="file" id="businessLogo" accept="image/*" class="w-full p-4 rounded-xl form-input">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <label for="businessAddress" class="block text-sm font-semibold text-white mb-2" id="business-address-label">Business Address</label>
+                        <textarea id="businessAddress" rows="3" placeholder="Enter business address" class="w-full p-4 rounded-xl form-input"></textarea>
+                    </div>
+                </div>
+
+                <!-- Customer Information -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold text-white mb-6" id="customer-info-title">
+                        <i class="fas fa-user mr-3 icon-glow text-green-300"></i>Customer Information
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="customerName" class="block text-sm font-semibold text-white mb-2" id="customer-name-label">Customer Name</label>
+                            <input type="text" id="customerName" placeholder="Enter customer name" class="w-full p-4 rounded-xl form-input">
+                        </div>
+                        
+                        <div>
+                            <label for="customerContact" class="block text-sm font-semibold text-white mb-2" id="customer-contact-label">Customer Contact</label>
+                            <input type="tel" id="customerContact" placeholder="Enter customer contact" class="w-full p-4 rounded-xl form-input">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <label for="customerAddress" class="block text-sm font-semibold text-white mb-2" id="customer-address-label">Customer Address</label>
+                        <textarea id="customerAddress" rows="3" placeholder="Enter customer address" class="w-full p-4 rounded-xl form-input"></textarea>
+                    </div>
+                </div>
+
+                <!-- Invoice Information -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold text-white mb-6" id="invoice-info-title">
+                        <i class="fas fa-file-alt mr-3 icon-glow text-purple-300"></i>Invoice Information
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="invoiceNumber" class="block text-sm font-semibold text-white mb-2" id="invoice-number-label">Invoice Number</label>
+                            <input type="text" id="invoiceNumber" placeholder="Auto-generated" class="w-full p-4 rounded-xl form-input">
+                        </div>
+                        
+                        <div>
+                            <label for="invoiceDate" class="block text-sm font-semibold text-white mb-2" id="invoice-date-label">Invoice Date</label>
+                            <input type="date" id="invoiceDate" class="w-full p-4 rounded-xl form-input">
+                        </div>
+                        
+                        <div>
+                            <label for="dueDate" class="block text-sm font-semibold text-white mb-2" id="due-date-label">Due Date</label>
+                            <input type="date" id="dueDate" class="w-full p-4 rounded-xl form-input">
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <label for="currency" class="block text-sm font-semibold text-white mb-2" id="currency-label">Currency</label>
+                            <select id="currency" class="w-full p-4 rounded-xl select-beautiful form-input">
+                                <option value="₹">₹ (INR)</option>
+                                <option value="$">$ (USD)</option>
+                                <option value="€">€ (EUR)</option>
+                                <option value="£">£ (GBP)</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="taxPercentage" class="block text-sm font-semibold text-white mb-2" id="tax-label">Tax Percentage (%)</label>
+                            <input type="number" id="taxPercentage" placeholder="0" min="0" max="100" step="0.01" class="w-full p-4 rounded-xl form-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Items Section -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-white" id="items-title">
+                            <i class="fas fa-list mr-3 icon-glow text-orange-300"></i>Items
+                        </h3>
+                        <button id="addItemBtn" class="btn-gradient btn-success text-white px-6 py-3 rounded-xl font-semibold transition-all">
+                            <i class="fas fa-plus mr-2"></i><span id="add-item-text">Add Item</span>
+                        </button>
+                    </div>
+                    
+                    <div id="itemsContainer">
+                        <!-- Items will be added here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="mb-8">
+                    <label for="invoiceNotes" class="block text-sm font-semibold text-white mb-2" id="notes-label">Notes</label>
+                    <textarea id="invoiceNotes" rows="4" placeholder="Enter any additional notes or terms" class="w-full p-4 rounded-xl form-input"></textarea>
+                </div>
+
+                <!-- Beautiful Action Buttons -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <button id="generateInvoiceBtn" class="btn-gradient text-white px-6 py-4 rounded-xl font-semibold">
+                        <i class="fas fa-magic mr-2"></i><span id="generate-btn-text">Generate</span>
+                    </button>
+                    
+                    <button id="downloadPdfBtn" class="btn-gradient btn-danger text-white px-6 py-4 rounded-xl font-semibold">
+                        <i class="fas fa-download mr-2"></i><span id="download-btn-text">Download</span>
+                    </button>
+                    
+                    <button id="printBtn" class="btn-gradient btn-dark text-white px-6 py-4 rounded-xl font-semibold">
+                        <i class="fas fa-print mr-2"></i><span id="print-btn-text">Print</span>
+                    </button>
+                    
+                    <button id="resetBtn" class="btn-gradient btn-warning text-white px-6 py-4 rounded-xl font-semibold">
+                        <i class="fas fa-refresh mr-2"></i><span id="reset-btn-text">Reset</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Beautiful Invoice Preview -->
+            <div class="invoice-preview rounded-3xl p-10" id="invoicePreview">
+                <div class="text-center mb-10">
+                    <div id="logoContainer" class="mb-6"></div>
+                    <h1 class="text-5xl font-bold text-gray-800 mb-4 title-glow" id="preview-title">INVOICE</h1>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-10 mb-10">
+                    <div>
+                        <h3 class="font-bold text-xl text-gray-800 mb-4" id="preview-from">From:</h3>
+                        <div id="businessDetails" class="text-gray-600 leading-relaxed">
+                            <div id="previewBusinessName" class="font-semibold text-lg"></div>
+                            <div id="previewBusinessAddress" class="mt-1"></div>
+                            <div id="previewBusinessContact" class="mt-1"></div>
+                            <div id="previewBusinessEmail" class="mt-1"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-bold text-xl text-gray-800 mb-4" id="preview-to">To:</h3>
+                        <div id="customerDetails" class="text-gray-600 leading-relaxed">
+                            <div id="previewCustomerName" class="font-semibold text-lg"></div>
+                            <div id="previewCustomerAddress" class="mt-1"></div>
+                            <div id="previewCustomerContact" class="mt-1"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-10">
+                    <div class="text-center p-4 bg-gray-50 rounded-xl">
+                        <span class="text-sm text-gray-600 font-medium" id="preview-invoice-no">Invoice No:</span>
+                        <div id="previewInvoiceNumber" class="font-bold text-lg"></div>
+                    </div>
+                    <div class="text-center p-4 bg-gray-50 rounded-xl">
+                        <span class="text-sm text-gray-600 font-medium" id="preview-date">Date:</span>
+                        <div id="previewInvoiceDate" class="font-bold text-lg"></div>
+                    </div>
+                    <div class="text-center p-4 bg-gray-50 rounded-xl">
+                        <span class="text-sm text-gray-600 font-medium" id="preview-due">Due Date:</span>
+                        <div id="previewDueDate" class="font-bold text-lg"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-10">
+                    <table class="invoice-table">
+                        <thead>
+                            <tr>
+                                <th class="text-left text-lg" id="preview-item">Item</th>
+                                <th class="text-center text-lg" id="preview-qty">Qty</th>
+                                <th class="text-right text-lg" id="preview-rate">Rate</th>
+                                <th class="text-right text-lg" id="preview-amount">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="previewItemsTable">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="flex justify-end mb-10">
+                    <div class="w-80">
+                        <div class="flex justify-between py-3 border-b-2 text-lg">
+                            <span class="font-semibold" id="preview-subtotal">Subtotal:</span>
+                            <span id="previewSubtotal" class="font-bold">₹0.00</span>
+                        </div>
+                        <div class="flex justify-between py-3 border-b-2 text-lg" id="taxRow" style="display: none;">
+                            <span class="font-semibold" id="preview-tax">Tax:</span>
+                            <span id="previewTax" class="font-bold">₹0.00</span>
+                        </div>
+                        <div class="flex justify-between py-4 font-bold text-2xl total-highlight rounded-xl px-4 mt-2">
+                            <span id="preview-total">Total:</span>
+                            <span id="previewTotal">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t-2 pt-8">
+                    <div id="previewNotes" class="text-gray-600 text-lg mb-6"></div>
+                    <div class="text-center text-gray-500 text-xl font-semibold" id="preview-thanks">
+                        Thank you for your business! 🙏
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Multi-language translations
+        const translations = {
+            en: {
+                'main-title': 'Professional Invoice Generator',
+                'main-subtitle': 'Create stunning invoices with multi-language support',
+                'lang-label': 'Select Language',
+                'business-info-title': 'Business Information',
+                'business-name-label': 'Business Name',
+                'business-contact-label': 'Contact Number',
+                'business-email-label': 'Email Address',
+                'business-logo-label': 'Business Logo',
+                'business-address-label': 'Business Address',
+                'customer-info-title': 'Customer Information',
+                'customer-name-label': 'Customer Name',
+                'customer-contact-label': 'Customer Contact',
+                'customer-address-label': 'Customer Address',
+                'invoice-info-title': 'Invoice Information',
+                'invoice-number-label': 'Invoice Number',
+                'invoice-date-label': 'Invoice Date',
+                'due-date-label': 'Due Date',
+                'currency-label': 'Currency',
+                'tax-label': 'Tax Percentage (%)',
+                'items-title': 'Items',
+                'add-item-text': 'Add Item',
+                'item-name-label': 'Item Name',
+                'quantity-label': 'Quantity',
+                'rate-label': 'Rate',
+                'notes-label': 'Notes',
+                'generate-btn-text': 'Generate',
+                'download-btn-text': 'Download',
+                'print-btn-text': 'Print',
+                'reset-btn-text': 'Reset',
+                'preview-title': 'INVOICE',
+                'preview-from': 'From:',
+                'preview-to': 'To:',
+                'preview-invoice-no': 'Invoice No:',
+                'preview-date': 'Date:',
+                'preview-due': 'Due Date:',
+                'preview-item': 'Item',
+                'preview-qty': 'Qty',
+                'preview-rate': 'Rate',
+                'preview-amount': 'Amount',
+                'preview-subtotal': 'Subtotal:',
+                'preview-tax': 'Tax:',
+                'preview-total': 'Total:',
+                'preview-thanks': 'Thank you for your business! 🙏'
+            },
+            hi: {
+                'main-title': 'पेशेवर बिल जेनेरेटर',
+                'main-subtitle': 'बहु-भाषा समर्थन के साथ शानदार बिल बनाएं',
+                'lang-label': 'भाषा चुनें',
+                'business-info-title': 'व्यापारिक जानकारी',
+                'business-name-label': 'व्यापार का नाम',
+                'business-contact-label': 'संपर्क नंबर',
+                'business-email-label': 'ईमेल पता',
+                'business-logo-label': 'व्यापारिक लोगो',
+                'business-address-label': 'व्यापारिक पता',
+                'customer-info-title': 'ग्राहक की जानकारी',
+                'customer-name-label': 'ग्राहक का नाम',
+                'customer-contact-label': 'ग्राहक संपर्क',
+                'customer-address-label': 'ग्राहक का पता',
+                'invoice-info-title': 'बिल की जानकारी',
+                'invoice-number-label': 'बिल संख्या',
+                'invoice-date-label': 'बिल दिनांक',
+                'due-date-label': 'देय दिनांक',
+                'currency-label': 'मुद्रा',
+                'tax-label': 'कर प्रतिशत (%)',
+                'items-title': 'वस्तुएं',
+                'add-item-text': 'वस्तु जोड़ें',
+                'item-name-label': 'वस्तु का नाम',
+                'quantity-label': 'मात्रा',
+                'rate-label': 'दर',
+                'notes-label': 'टिप्पणियां',
+                'generate-btn-text': 'बनाएं',
+                'download-btn-text': 'डाउनलोड',
+                'print-btn-text': 'प्रिंट',
+                'reset-btn-text': 'रीसेट',
+                'preview-title': 'चालान',
+                'preview-from': 'से:',
+                'preview-to': 'को:',
+                'preview-invoice-no': 'चालान संख्या:',
+                'preview-date': 'दिनांक:',
+                'preview-due': 'देय दिनांक:',
+                'preview-item': 'वस्तु',
+                'preview-qty': 'मात्रा',
+                'preview-rate': 'दर',
+                'preview-amount': 'राशि',
+                'preview-subtotal': 'उप-योग:',
+                'preview-tax': 'कर:',
+                'preview-total': 'कुल:',
+                'preview-thanks': 'आपके व्यापार के लिए धन्यवाद! 🙏'
+            },
+            mr: {
+                'main-title': 'व्यावसायिक बिल निर्माता',
+                'main-subtitle': 'बहु-भाषा समर्थनासह सुंदर बिल तयार करा',
+                'lang-label': 'भाषा निवडा',
+                'business-info-title': 'व्यापारी माहिती',
+                'business-name-label': 'व्यापाराचे नाव',
+                'business-contact-label': 'संपर्क क्रमांक',
+                'business-email-label': 'ईमेल पत्ता',
+                'business-logo-label': 'व्यापारी लोगो',
+                'business-address-label': 'व्यापारी पत्ता',
+                'customer-info-title': 'ग्राहक माहिती',
+                'customer-name-label': 'ग्राहकाचे नाव',
+                'customer-contact-label': 'ग्राहक संपर्क',
+                'customer-address-label': 'ग्राहकाचा पत्ता',
+                'invoice-info-title': 'बिल माहिती',
+                'invoice-number-label': 'बिल क्रमांक',
+                'invoice-date-label': 'बिल दिनांक',
+                'due-date-label': 'देय दिनांक',
+                'currency-label': 'चलन',
+                'tax-label': 'कर टक्केवारी (%)',
+                'items-title': 'वस्तू',
+                'add-item-text': 'वस्तू जोडा',
+                'item-name-label': 'वस्तूचे नाव',
+                'quantity-label': 'प्रमाण',
+                'rate-label': 'दर',
+                'notes-label': 'टीप',
+                'generate-btn-text': 'तयार करा',
+                'download-btn-text': 'डाउनलोड',
+                'print-btn-text': 'प्रिंट',
+                'reset-btn-text': 'रीसेट',
+                'preview-title': 'बिल',
+                'preview-from': 'पासून:',
+                'preview-to': 'ला:',
+                'preview-invoice-no': 'बिल क्रमांक:',
+                'preview-date': 'दिनांक:',
+                'preview-due': 'देय दिनांक:',
+                'preview-item': 'वस्तू',
+                'preview-qty': 'प्रमाण',
+                'preview-rate': 'दर',
+                'preview-amount': 'रक्कम',
+                'preview-subtotal': 'उप-एकूण:',
+                'preview-tax': 'कर:',
+                'preview-total': 'एकूण:',
+                'preview-thanks': 'तुमच्या व्यापारासाठी धन्यवाद! 🙏'
+            }
+        };
+
+        // Global variables
+        let itemCounter = 0;
+        let currentLanguage = 'en';
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            generateInvoiceNumber();
+            setCurrentDate();
+            addItemRow();
+            attachEventListeners();
+            updatePreview();
+        }
+
+        function generateInvoiceNumber() {
+            const invoiceNumber = 'INV-' + Date.now().toString().slice(-6);
+            const invoiceNumberInput = document.getElementById('invoiceNumber');
+            if (invoiceNumberInput) {
+                invoiceNumberInput.value = invoiceNumber;
+            }
+        }
+
+        function setCurrentDate() {
+            const today = new Date().toISOString().split('T')[0];
+            const invoiceDateInput = document.getElementById('invoiceDate');
+            const dueDateInput = document.getElementById('dueDate');
+            
+            if (invoiceDateInput) {
+                invoiceDateInput.value = today;
+            }
+            
+            if (dueDateInput) {
+                const dueDate = new Date();
+                dueDate.setDate(dueDate.getDate() + 30);
+                dueDateInput.value = dueDate.toISOString().split('T')[0];
+            }
+        }
+
+        function attachEventListeners() {
+            // Language selector
+            const languageSelect = document.getElementById('languageSelect');
+            if (languageSelect) {
+                languageSelect.addEventListener('change', changeLanguage);
+            }
+
+            // Form inputs
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                if (input.id !== 'languageSelect') {
+                    input.addEventListener('input', updatePreview);
+                }
+            });
+
+            // Logo upload
+            const logoInput = document.getElementById('businessLogo');
+            if (logoInput) {
+                logoInput.addEventListener('change', handleLogoUpload);
+            }
+
+            // Buttons
+            const addItemBtn = document.getElementById('addItemBtn');
+            const generateBtn = document.getElementById('generateInvoiceBtn');
+            const downloadBtn = document.getElementById('downloadPdfBtn');
+            const printBtn = document.getElementById('printBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            if (addItemBtn) addItemBtn.addEventListener('click', addItemRow);
+            if (generateBtn) generateBtn.addEventListener('click', generateInvoice);
+            if (downloadBtn) downloadBtn.addEventListener('click', downloadPDF);
+            if (printBtn) printBtn.addEventListener('click', printInvoice);
+            if (resetBtn) resetBtn.addEventListener('click', resetForm);
+        }
+
+        function changeLanguage(event) {
+            currentLanguage = event.target.value;
+            updateLanguageContent();
+            
+            // Update document language attribute
+            document.documentElement.lang = currentLanguage;
+            
+            // Add appropriate class for fonts
+            if (['hi', 'mr', 'gu', 'bn'].includes(currentLanguage)) {
+                document.body.classList.add('devanagari');
+            } else {
+                document.body.classList.remove('devanagari');
+            }
+            
+            updatePreview();
+        }
+
+        function updateLanguageContent() {
+            const languageData = translations[currentLanguage] || translations.en;
+            
+            Object.keys(languageData).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    if (element.tagName === 'INPUT' && element.type === 'text') {
+                        element.placeholder = languageData[key];
+                    } else {
+                        element.textContent = languageData[key];
+                    }
+                }
+            });
+
+            // Update placeholders
+            updatePlaceholders();
+        }
+
+        function updatePlaceholders() {
+            const placeholders = {
+                en: {
+                    businessName: 'Enter business name',
+                    businessContact: 'Enter contact number',
+                    businessEmail: 'Enter email address',
+                    businessAddress: 'Enter business address',
+                    customerName: 'Enter customer name',
+                    customerContact: 'Enter customer contact',
+                    customerAddress: 'Enter customer address',
+                    invoiceNotes: 'Enter any additional notes or terms'
+                },
+                hi: {
+                    businessName: 'व्यापार का नाम दर्ज करें',
+                    businessContact: 'संपर्क नंबर दर्ज करें',
+                    businessEmail: 'ईमेल पता दर्ज करें',
+                    businessAddress: 'व्यापारिक पता दर्ज करें',
+                    customerName: 'ग्राहक का नाम दर्ज करें',
+                    customerContact: 'ग्राहक संपर्क दर्ज करें',
+                    customerAddress: 'ग्राहक का पता दर्ज करें',
+                    invoiceNotes: 'कोई अतिरिक्त नोट्स या शर्तें दर्ज करें'
+                },
+                mr: {
+                    businessName: 'व्यापाराचे नाव टाका',
+                    businessContact: 'संपर्क क्रमांक टाका',
+                    businessEmail: 'ईमेल पत्ता टाका',
+                    businessAddress: 'व्यापारी पत्ता टाका',
+                    customerName: 'ग्राहकाचे नाव टाका',
+                    customerContact: 'ग्राहक संपर्क टाका',
+                    customerAddress: 'ग्राहकाचा पत्ता टाका',
+                    invoiceNotes: 'अतिरिक्त टिप्पण्या किंवा अटी टाका'
+                }
+            };
+
+            const langPlaceholders = placeholders[currentLanguage] || placeholders.en;
+            
+            Object.keys(langPlaceholders).forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.placeholder = langPlaceholders[id];
+                }
+            });
+        }
+
+        function addItemRow() {
+            itemCounter++;
+            const container = document.getElementById('itemsContainer');
+            if (!container) return;
+
+            const itemRow = document.createElement('div');
+            itemRow.className = 'item-row grid md:grid-cols-12 gap-4 mb-4 p-6 rounded-2xl';
+            itemRow.id = `itemRow-${itemCounter}`;
+
+            itemRow.innerHTML = `
+                <div class="md:col-span-5">
+                    <input type="text" id="itemName-${itemCounter}" placeholder="Item name" 
+                           class="w-full p-3 border-2 border-white/30 rounded-xl bg-white/90 backdrop-blur-10 focus:bg-white/95 focus:border-blue-500 transition-all">
+                </div>
+                <div class="md:col-span-2">
+                    <input type="number" id="itemQty-${itemCounter}" placeholder="Qty" min="1" value="1"
+                           class="w-full p-3 border-2 border-white/30 rounded-xl bg-white/90 backdrop-blur-10 focus:bg-white/95 focus:border-blue-500 transition-all">
+                </div>
+                <div class="md:col-span-2">
+                    <input type="number" id="itemRate-${itemCounter}" placeholder="Rate" min="0" step="0.01"
+                           class="w-full p-3 border-2 border-white/30 rounded-xl bg-white/90 backdrop-blur-10 focus:bg-white/95 focus:border-blue-500 transition-all">
+                </div>
+                <div class="md:col-span-2">
+                    <input type="text" id="itemAmount-${itemCounter}" placeholder="Amount" readonly
+                           class="w-full p-3 bg-gray-100/80 border-2 border-gray-300 rounded-xl font-semibold">
+                </div>
+                <div class="md:col-span-1 flex justify-center">
+                    <button type="button" onclick="removeItemRow(${itemCounter})" 
+                            class="bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white p-3 rounded-xl transition-all transform hover:scale-110">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+
+            container.appendChild(itemRow);
+
+            // Add event listeners for the new item
+            const nameInput = document.getElementById(`itemName-${itemCounter}`);
+            const qtyInput = document.getElementById(`itemQty-${itemCounter}`);
+            const rateInput = document.getElementById(`itemRate-${itemCounter}`);
+
+            if (nameInput) nameInput.addEventListener('input', updatePreview);
+            if (qtyInput) {
+                qtyInput.addEventListener('input', () => {
+                    updateItemAmount(itemCounter);
+                    updatePreview();
+                });
+            }
+            if (rateInput) {
+                rateInput.addEventListener('input', () => {
+                    updateItemAmount(itemCounter);
+                    updatePreview();
+                });
+            }
+
+            updatePreview();
+        }
+
+        function removeItemRow(id) {
+            const row = document.getElementById(`itemRow-${id}`);
+            if (row) {
+                row.remove();
+                updatePreview();
+            }
+        }
+
+        function updateItemAmount(id) {
+            const qtyInput = document.getElementById(`itemQty-${id}`);
+            const rateInput = document.getElementById(`itemRate-${id}`);
+            const amountInput = document.getElementById(`itemAmount-${id}`);
+
+            if (qtyInput && rateInput && amountInput) {
+                const qty = parseFloat(qtyInput.value) || 0;
+                const rate = parseFloat(rateInput.value) || 0;
+                const amount = qty * rate;
+                const currency = document.getElementById('currency')?.value || '₹';
+                amountInput.value = currency + amount.toFixed(2);
+            }
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const logoContainer = document.getElementById('logoContainer');
+                    if (logoContainer) {
+                        logoContainer.innerHTML = `<img src="${e.target.result}" alt="Business Logo" class="logo-preview mx-auto">`;
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updatePreview() {
+            updateBusinessDetails();
+            updateCustomerDetails();
+            updateInvoiceDetails();
+            updateItemsTable();
+            updateNotes();
+        }
+
+        function updateBusinessDetails() {
+            const businessName = document.getElementById('businessName')?.value || '';
+            const businessAddress = document.getElementById('businessAddress')?.value || '';
+            const businessContact = document.getElementById('businessContact')?.value || '';
+            const businessEmail = document.getElementById('businessEmail')?.value || '';
+
+            const previewBusinessName = document.getElementById('previewBusinessName');
+            const previewBusinessAddress = document.getElementById('previewBusinessAddress');
+            const previewBusinessContact = document.getElementById('previewBusinessContact');
+            const previewBusinessEmail = document.getElementById('previewBusinessEmail');
+
+            if (previewBusinessName) previewBusinessName.textContent = businessName;
+            if (previewBusinessAddress) previewBusinessAddress.textContent = businessAddress;
+            if (previewBusinessContact) previewBusinessContact.textContent = businessContact;
+            if (previewBusinessEmail) previewBusinessEmail.textContent = businessEmail;
+        }
+
+        function updateCustomerDetails() {
+            const customerName = document.getElementById('customerName')?.value || '';
+            const customerAddress = document.getElementById('customerAddress')?.value || '';
+            const customerContact = document.getElementById('customerContact')?.value || '';
+
+            const previewCustomerName = document.getElementById('previewCustomerName');
+            const previewCustomerAddress = document.getElementById('previewCustomerAddress');
+            const previewCustomerContact = document.getElementById('previewCustomerContact');
+
+            if (previewCustomerName) previewCustomerName.textContent = customerName;
+            if (previewCustomerAddress) previewCustomerAddress.textContent = customerAddress;
+            if (previewCustomerContact) previewCustomerContact.textContent = customerContact;
+        }
+
+        function updateInvoiceDetails() {
+            const invoiceNumber = document.getElementById('invoiceNumber')?.value || '';
+            const invoiceDate = document.getElementById('invoiceDate')?.value || '';
+            const dueDate = document.getElementById('dueDate')?.value || '';
+
+            const previewInvoiceNumber = document.getElementById('previewInvoiceNumber');
+            const previewInvoiceDate = document.getElementById('previewInvoiceDate');
+            const previewDueDate = document.getElementById('previewDueDate');
+
+            if (previewInvoiceNumber) previewInvoiceNumber.textContent = invoiceNumber;
+            if (previewInvoiceDate) previewInvoiceDate.textContent = invoiceDate;
+            if (previewDueDate) previewDueDate.textContent = dueDate;
+        }
+
+        function updateItemsTable() {
+            const tbody = document.getElementById('previewItemsTable');
+            if (!tbody) return;
+
+            tbody.innerHTML = '';
+            let subtotal = 0;
+            const currency = document.getElementById('currency')?.value || '₹';
+
+            // Get all item rows
+            const itemRows = document.querySelectorAll('[id^="itemRow-"]');
+            
+            itemRows.forEach(row => {
+                const id = row.id.split('-')[1];
+                const nameInput = document.getElementById(`itemName-${id}`);
+                const qtyInput = document.getElementById(`itemQty-${id}`);
+                const rateInput = document.getElementById(`itemRate-${id}`);
+
+                // Check if all inputs exist before accessing their values
+                if (!nameInput || !qtyInput || !rateInput) return;
+
+                const name = nameInput.value || '';
+                const qty = parseFloat(qtyInput.value) || 0;
+                const rate = parseFloat(rateInput.value) || 0;
+                const amount = qty * rate;
+
+                if (name || qty || rate) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="font-medium">${name}</td>
+                        <td class="text-center font-semibold">${qty}</td>
+                        <td class="text-right font-semibold">${currency}${rate.toFixed(2)}</td>
+                        <td class="text-right font-bold">${currency}${amount.toFixed(2)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                    subtotal += amount;
+
+                    // Update the amount field
+                    updateItemAmount(id);
+                }
+            });
+
+            // Update totals
+            const taxPercentage = parseFloat(document.getElementById('taxPercentage')?.value) || 0;
+            const taxAmount = subtotal * (taxPercentage / 100);
+            const total = subtotal + taxAmount;
+
+            const previewSubtotal = document.getElementById('previewSubtotal');
+            const previewTax = document.getElementById('previewTax');
+            const previewTotal = document.getElementById('previewTotal');
+            const taxRow = document.getElementById('taxRow');
+
+            if (previewSubtotal) previewSubtotal.textContent = `${currency}${subtotal.toFixed(2)}`;
+            if (previewTax) previewTax.textContent = `${currency}${taxAmount.toFixed(2)}`;
+            if (previewTotal) previewTotal.textContent = `${currency}${total.toFixed(2)}`;
+
+            // Show/hide tax row
+            if (taxRow) {
+                taxRow.style.display = taxPercentage > 0 ? 'flex' : 'none';
+            }
+        }
+
+        function updateNotes() {
+            const notes = document.getElementById('invoiceNotes')?.value || '';
+            const previewNotes = document.getElementById('previewNotes');
+            if (previewNotes) {
+                previewNotes.textContent = notes;
+            }
+        }
+
+        function generateInvoice() {
+            updatePreview();
+            // Scroll to preview
+            document.getElementById('invoicePreview').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function downloadPDF() {
+            const invoiceElement = document.getElementById('invoicePreview');
+            
+            html2canvas(invoiceElement, {
+                scale: 2,
+                useCORS: true,
+                allowTaint: true
+            }).then(canvas => {
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF();
+                
+                const imgData = canvas.toDataURL('image/png');
+                const imgWidth = 210;
+                const pageHeight = 295;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                let heightLeft = imgHeight;
+                
+                let position = 0;
+                
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+                
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+                
+                pdf.save('invoice.pdf');
+            });
+        }
+                                
+        function printInvoice() {
+            window.print();
+        }
+
+        function resetForm() {
+            if (confirm('Are you sure you want to reset all fields?')) {
+                document.querySelectorAll('input, textarea').forEach(input => {
+                    if (input.type === 'file') {
+                        input.value = '';
+                    } else if (input.type === 'date') {
+                        // Keep dates as they are useful
+                    } else {
+                        input.value = '';
+                    }
+                });
+                
+                document.getElementById('currency').value = '₹';
+                document.getElementById('languageSelect').value = 'en';
+                
+                // Clear items
+                const itemsContainer = document.getElementById('itemsContainer');
+                if (itemsContainer) {
+                    itemsContainer.innerHTML = '';
+                }
+                
+                // Clear logo
+                const logoContainer = document.getElementById('logoContainer');
+                if (logoContainer) {
+                    logoContainer.innerHTML = '';
+                }
+                
+                // Reset counters and regenerate
+                itemCounter = 0;
+                currentLanguage = 'en';
+                generateInvoiceNumber();
+                addItemRow();
+                updateLanguageContent();
+                updatePreview();
+            }
+        }
+    </script>
+</body>
+</html>

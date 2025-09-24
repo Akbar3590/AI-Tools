@@ -1,0 +1,26 @@
+/* Tool built for https://freeaitoolsonline.com/ */
+.tip-card, .how-to-card {
+    border-radius: 12px;
+    border: 1px solid #e3e3e3;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+.tip-card:hover, .how-to-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.step-number {
+    background-color: #0d6efd;
+    color: white;
+    width: 32px;
+    height: 32px;
+    text-align: center;
+    line-height: 32px;
+    border-radius: 50%;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+#output {
+    font-size: 1rem;
+    line-height: 1.5;
+}

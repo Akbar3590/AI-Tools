@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endless Runner Game</title>
+    <style>
+        /* CSS Variables for Theme Colors */
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f39c12;
+            --danger-color: #e74c3c;
+            --success-color: #27ae60;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --neon-blue: #00ffff;
+            --neon-green: #00ff00;
+            --neon-purple: #ff00ff;
+        }
+
+        /* Base Styles - Mobile First */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            height: 100vh;
+            color: white;
+        }
+
+        /* Game Container */
+        .game-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Canvas Styles */
+        #gameCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 50%, #90EE90 100%);
+            display: block;
+        }
+
+        /* Parallax Background Layers */
+        .bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .bg-layer-1 {
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><polygon fill="%23336699" points="0,20 30,0 70,0 100,20"/></svg>') repeat-x;
+            opacity: 0.3;
+            animation: parallax1 20s linear infinite;
+        }
+
+        .bg-layer-2 {
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><polygon fill="%23445566" points="0,20 20,5 40,0 60,5 80,0 100,20"/></svg>') repeat-x;
+            opacity: 0.5;
+            animation: parallax2 15s linear infinite;
+        }
+
+        @keyframes parallax1 {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes parallax2 {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* UI Screens */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.3s ease;
+        }
+
+        .screen.hidden {
+            display: none;
+        }
+
+        /* Title */
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--neon-blue);
+            text-shadow: 0 0 20px var(--neon-blue);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px var(--neon-blue); }
+            to { text-shadow: 0 0 30px var(--neon-blue), 0 0 40px var(--neon-blue); }
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            margin: 8px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .btn:hover {
+            background: #357abd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-success { background: var(--success-color); }
+        .btn-danger { background: var(--danger-color); }
+        .btn-warning { background: var(--secondary-color); }
+
+        /* Difficulty Selector */
+        .difficulty-selector {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Controls Info */
+        .controls-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px;
+            max-width: 300px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        /* HUD */
+        .hud {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 50;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hud-item {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hud-controls {
+            display: flex;
+            gap: 5px;
+        }
+
+        .hud-controls .btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            min-width: auto;
+        }
+
+        /* Power-up Indicators */
+        .powerup-indicators {
+            position: absolute;
+            top: 80px;
+            left: 20px;
+            z-index: 50;
+        }
+
+        .powerup-indicator {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            display: none;
+            animation: pulse 1s infinite;
+        }
+
+        .powerup-indicator.active {
+            display: block;
+        }
+
+        .powerup-indicator.magnet {
+            border: 2px solid var(--neon-purple);
+            color: var(--neon-purple);
+        }
+
+        .powerup-indicator.shield {
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Mobile Controls */
+        .mobile-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 50;
+        }
+
+        .mobile-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .mobile-btn:active {
+            transform: scale(0.9);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Game Over Stats */
+        .game-stats {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 18px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+
+            .hud {
+                top: 10px;
+                left: 10px;
+                right: 10px;
+            }
+
+            .hud-item {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+
+            .controls-info {
+                margin: 10px;
+                padding: 15px;
+            }
+
+            .mobile-controls {
+                display: flex;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-controls {
+                display: none;
+            }
+        }
+
+        /* Accessibility */
+        .btn:focus,
+        .mobile-btn:focus {
+            outline: 2px solid var(--neon-blue);
+            outline-offset: 2px;
+        }
+
+        /* Screen Shake Animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        /* Particle Effect */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px;
+            backdrop-filter: blur(10px);
+            max-width: 300px;
+        }
+
+        .leaderboard h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--neon-green);
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Parallax Background Layers -->
+        <div class="bg-layer bg-layer-1"></div>
+        <div class="bg-layer bg-layer-2"></div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen">
+            <h2>Endless Runner</h2>
+            <div class="controls-info">
+                <h3>How to Play</h3>
+                <p><strong>Desktop:</strong> Space/↑ to jump, ↓/S to slide, Shift to dash</p>
+                <p><strong>Mobile:</strong> Tap to jump, swipe down to slide</p>
+            </div>
+            <div class="difficulty-selector">
+                <button class="btn" data-difficulty="easy">Easy</button>
+                <button class="btn btn-warning" data-difficulty="medium">Medium</button>
+                <button class="btn btn-danger" data-difficulty="hard">Hard</button>
+            </div>
+            <div class="leaderboard">
+                <h3>🏆 Best Scores</h3>
+                <div id="leaderboardList"></div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="screen hidden">
+            <h2>Game Over!</h2>
+            <div class="game-stats">
+                <div class="stat-row">
+                    <span>Score:</span>
+                    <span id="finalScore">0</span>
+                </div>
+                <div class="stat-row">
+                    <span>High Score:</span>
+                    <span id="highScore">0</span>
+                </div>
+                <div class="stat-row">
+                    <span>Coins:</span>
+                    <span id="finalCoins">0</span>
+                </div>
+                <div class="stat-row">
+                    <span>Distance:</span>
+                    <span id="finalDistance">0m</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                <button id="playAgainBtn" class="btn btn-success">Play Again</button>
+                <button id="backToMenuBtn" class="btn">Main Menu</button>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pauseScreen" class="screen hidden">
+            <h2>Paused</h2>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                <button id="resumeBtn" class="btn btn-success">Resume</button>
+                <button id="restartBtn" class="btn btn-warning">Restart</button>
+                <button id="menuBtn" class="btn">Main Menu</button>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div class="hud">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <div class="hud-item">Score: <span id="score">0</span></div>
+                <div class="hud-item">Coins: <span id="coins">0</span></div>
+                <div class="hud-item">Speed: <span id="speed">1</span>x</div>
+                <div class="hud-item">Combo: <span id="combo">0</span>x</div>
+            </div>
+            <div class="hud-controls">
+                <button id="pauseBtn" class="btn">⏸</button>
+                <button id="muteBtn" class="btn">🔊</button>
+            </div>
+        </div>
+
+        <!-- Power-up Indicators -->
+        <div class="powerup-indicators">
+            <div id="magnetIndicator" class="powerup-indicator magnet">
+                🧲 Magnet: <span class="timer">0s</span>
+            </div>
+            <div id="shieldIndicator" class="powerup-indicator shield">
+                🛡️ Shield: <span class="timer">0s</span>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="mobile-controls">
+            <div class="mobile-btn" id="jumpBtn" role="button" aria-label="Jump">⬆️</div>
+            <div class="mobile-btn" id="slideBtn" role="button" aria-label="Slide">⬇️</div>
+        </div>
+    </div>
+
+    <script>
+        /*
+         * ENDLESS RUNNER GAME
+         * ===================
+         * 
+         * CONFIGURATION:
+         * - Modify GAME_CONFIG object below to adjust difficulty, speeds, spawn rates
+         * - Change POWER_UP_CONFIG for power-up durations and effects
+         * - Adjust DIFFICULTY_PRESETS for easy/medium/hard settings
+         * 
+         * AUDIO:
+         * - Replace placeholder audio functions in AudioManager class
+         * - Add actual audio files and update URLs in createAudioElement method
+         * 
+         * GRAPHICS:
+         * - Modify render methods in Player, Obstacle, Coin, PowerUp classes
+         * - Use CSS or SVG for custom graphics, or add image loading
+         * 
+         * FEATURES:
+         * - Toggle features in FEATURES object (leaderboard, powerups, etc.)
+         * - Modify localStorage keys in STORAGE_KEYS for different save data
+         */
+
+        // =============================================================================
+        // CONFIGURATION
+        // =============================================================================
+
+        const GAME_CONFIG = {
+            gravity: 0.8,
+            jumpPower: -15,
+            slideSpeed: 0.3,
+            dashPower: 8,
+            baseSpeed: 4,
+            speedIncrement: 0.02,
+            maxSpeed: 12,
+            groundHeight: 100,
+            obstacleSpawnRate: 0.015,
+            coinSpawnRate: 0.02,
+            powerUpSpawnRate: 0.005,
+            difficultyScaling: 1.5
+        };
+
+        const POWER_UP_CONFIG = {
+            magnet: { duration: 8000, range: 150, color: '#ff00ff' },
+            shield: { duration: 6000, color: '#00ffff' }
+        };
+
+        const DIFFICULTY_PRESETS = {
+            easy: { speedMult: 0.7, spawnMult: 0.6, scoreMult: 1 },
+            medium: { speedMult: 1, spawnMult: 1, scoreMult: 1.2 },
+            hard: { speedMult: 1.4, spawnMult: 1.8, scoreMult: 1.5 }
+        };
+
+        const FEATURES = {
+            leaderboard: true,
+            powerups: true,
+            audio: true,
+            particles: true
+        };
+
+        const STORAGE_KEYS = {
+            highScore: 'endlessRunnerHighScore',
+            leaderboard: 'endlessRunnerLeaderboard',
+            settings: 'endlessRunnerSettings'
+        };
+
+        // =============================================================================
+        // CORE GAME CLASSES
+        // =============================================================================
+
+        class Game {
+            constructor() {
+                this.canvas = document.getElementById('gameCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.setupCanvas();
+                
+                this.gameState = 'start'; // start, playing, paused, gameOver
+                this.difficulty = 'medium';
+                this.score = 0;
+                this.coins = 0;
+                this.combo = 0;
+                this.distance = 0;
+                this.speed = GAME_CONFIG.baseSpeed;
+                this.gameTime = 0;
+                
+                this.entities = {
+                    obstacles: [],
+                    coins: [],
+                    powerups: [],
+                    particles: []
+                };
+                
+                this.player = new Player(100, 0);
+                this.inputManager = new InputManager();
+                this.audioManager = new AudioManager();
+                this.storageManager = new StorageManager();
+                this.uiManager = new UIManager();
+                
+                this.powerUpManager = new PowerUpManager();
+                this.collisionManager = new CollisionManager();
+                this.spawnManager = new SpawnManager();
+                
+                this.lastTime = 0;
+                this.animationId = null;
+                
+                this.setupEventListeners();
+                this.loadSettings();
+                this.uiManager.updateLeaderboard();
+            }
+            
+            setupCanvas() {
+                const resizeCanvas = () => {
+                    this.canvas.width = window.innerWidth;
+                    this.canvas.height = window.innerHeight;
+                };
+                
+                window.addEventListener('resize', resizeCanvas);
+                resizeCanvas();
+            }
+            
+            setupEventListeners() {
+                // UI Event Listeners
+                document.addEventListener('click', (e) => {
+                    const target = e.target;
+                    
+                    if (target.dataset.difficulty) {
+                        this.setDifficulty(target.dataset.difficulty);
+                        this.startGame();
+                    }
+                    
+                    switch (target.id) {
+                        case 'playAgainBtn':
+                            this.startGame();
+                            break;
+                        case 'backToMenuBtn':
+                        case 'menuBtn':
+                            this.showStartScreen();
+                            break;
+                        case 'pauseBtn':
+                            this.togglePause();
+                            break;
+                        case 'resumeBtn':
+                            this.resume();
+                            break;
+                        case 'restartBtn':
+                            this.startGame();
+                            break;
+                        case 'muteBtn':
+                            this.audioManager.toggleMute();
+                            this.uiManager.updateMuteButton();
+                            break;
+                    }
+                });
+            }
+            
+            setDifficulty(difficulty) {
+                this.difficulty = difficulty;
+                const preset = DIFFICULTY_PRESETS[difficulty];
+                
+                // Apply difficulty scaling
+                GAME_CONFIG.baseSpeed *= preset.speedMult;
+                GAME_CONFIG.obstacleSpawnRate *= preset.spawnMult;
+                GAME_CONFIG.coinSpawnRate *= preset.spawnMult;
+            }
+            
+            startGame() {
+                this.gameState = 'playing';
+                this.resetGameState();
+                this.hideAllScreens();
+                this.gameLoop();
+                this.audioManager.playSound('start');
+            }
+            
+            resetGameState() {
+                this.score = 0;
+                this.coins = 0;
+                this.combo = 0;
+                this.distance = 0;
+                this.speed = GAME_CONFIG.baseSpeed;
+                this.gameTime = 0;
+                
+                this.entities.obstacles = [];
+                this.entities.coins = [];
+                this.entities.powerups = [];
+                this.entities.particles = [];
+                
+                this.player.reset();
+                this.powerUpManager.reset();
+                
+                this.uiManager.updateHUD();
+            }
+            
+            gameLoop(currentTime = 0) {
+                if (this.gameState !== 'playing') return;
+                
+                const deltaTime = currentTime - this.lastTime;
+                this.lastTime = currentTime;
+                
+                this.update(deltaTime);
+                this.render();
+                
+                this.animationId = requestAnimationFrame((time) => this.gameLoop(time));
+            }
+            
+            update(deltaTime) {
+                this.gameTime += deltaTime;
+                this.distance += this.speed * 0.1;
+                
+                // Update speed
+                this.speed = Math.min(
+                    GAME_CONFIG.baseSpeed + (this.gameTime * 0.00001) * GAME_CONFIG.speedIncrement,
+                    GAME_CONFIG.maxSpeed
+                );
+                
+                // Update entities
+                this.inputManager.update();
+                this.player.update(deltaTime, this.inputManager);
+                this.powerUpManager.update(deltaTime);
+                this.spawnManager.update(this.speed, this.entities, this.canvas.width);
+                
+                // Update all game objects
+                this.updateEntities(deltaTime);
+                
+                // Check collisions
+                this.collisionManager.checkCollisions(this.player, this.entities, this.powerUpManager);
+                
+                // Update score
+                this.updateScore();
+                this.uiManager.updateHUD();
+            }
+            
+            updateEntities(deltaTime) {
+                // Update and filter entities
+                ['obstacles', 'coins', 'powerups', 'particles'].forEach(type => {
+                    this.entities[type] = this.entities[type].filter(entity => {
+                        entity.update(deltaTime, this.speed);
+                        return entity.x > -100; // Remove off-screen entities
+                    });
+                });
+            }
+            
+            updateScore() {
+                const baseScore = Math.floor(this.distance * DIFFICULTY_PRESETS[this.difficulty].scoreMult);
+                const comboBonus = Math.floor(this.combo * 10);
+                this.score = baseScore + comboBonus;
+            }
+            
+            render() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // Render ground
+                this.renderGround();
+                
+                // Render entities
+                this.entities.particles.forEach(particle => particle.render(this.ctx));
+                this.entities.obstacles.forEach(obstacle => obstacle.render(this.ctx));
+                this.entities.coins.forEach(coin => coin.render(this.ctx));
+                this.entities.powerups.forEach(powerup => powerup.render(this.ctx));
+                
+                // Render player
+                this.player.render(this.ctx, this.powerUpManager.isActive('shield'));
+            }
+            
+            renderGround() {
+                const groundY = this.canvas.height - GAME_CONFIG.groundHeight;
+                
+                this.ctx.fillStyle = '#4a4a4a';
+                this.ctx.fillRect(0, groundY, this.canvas.width, GAME_CONFIG.groundHeight);
+                
+                // Ground pattern
+                this.ctx.strokeStyle = '#666';
+                this.ctx.lineWidth = 2;
+                this.ctx.beginPath();
+                
+                const offset = (this.gameTime * this.speed * 0.1) % 50;
+                for (let x = -offset; x < this.canvas.width + 50; x += 50) {
+                    this.ctx.moveTo(x, groundY);
+                    this.ctx.lineTo(x + 25, groundY + 10);
+                }
+                this.ctx.stroke();
+            }
+            
+            collectCoin(coin) {
+                this.coins++;
+                this.combo++;
+                this.audioManager.playSound('coin');
+                this.createParticles(coin.x, coin.y, '#ffd700', 5);
+                
+                // Reset combo timeout
+                clearTimeout(this.comboTimeout);
+                this.comboTimeout = setTimeout(() => {
+                    this.combo = 0;
+                }, 3000);
+            }
+            
+            collectPowerUp(powerup) {
+                this.powerUpManager.activate(powerup.type);
+                this.audioManager.playSound('powerup');
+                this.createParticles(powerup.x, powerup.y, powerup.color, 8);
+            }
+            
+            createParticles(x, y, color, count) {
+                if (!FEATURES.particles) return;
+                
+                for (let i = 0; i < count; i++) {
+                    this.entities.particles.push(new Particle(x, y, color));
+                }
+            }
+            
+            gameOver() {
+                this.gameState = 'gameOver';
+                this.audioManager.playSound('gameOver');
+                
+                // Screen shake effect
+                document.body.classList.add('shake');
+                setTimeout(() => document.body.classList.remove('shake'), 500);
+                
+                // Save high score and update leaderboard
+                const currentHighScore = this.storageManager.getHighScore();
+                if (this.score > currentHighScore) {
+                    this.storageManager.saveHighScore(this.score);
+                }
+                
+                if (FEATURES.leaderboard) {
+                    this.storageManager.addToLeaderboard(this.score);
+                }
+                
+                this.showGameOverScreen();
+            }
+            
+            togglePause() {
+                if (this.gameState === 'playing') {
+                    this.pause();
+                } else if (this.gameState === 'paused') {
+                    this.resume();
+                }
+            }
+            
+            pause() {
+                if (this.gameState === 'playing') {
+                    this.gameState = 'paused';
+                    this.showPauseScreen();
+                    cancelAnimationFrame(this.animationId);
+                }
+            }
+            
+            resume() {
+                if (this.gameState === 'paused') {
+                    this.gameState = 'playing';
+                    this.hideAllScreens();
+                    this.gameLoop();
+                }
+            }
+            
+            showStartScreen() {
+                this.gameState = 'start';
+                this.hideAllScreens();
+                document.getElementById('startScreen').classList.remove('hidden');
+                cancelAnimationFrame(this.animationId);
+            }
+            
+            showGameOverScreen() {
+                this.hideAllScreens();
+                document.getElementById('gameOverScreen').classList.remove('hidden');
+                
+                // Update game over stats
+                document.getElementById('finalScore').textContent = this.score;
+                document.getElementById('highScore').textContent = this.storageManager.getHighScore();
+                document.getElementById('finalCoins').textContent = this.coins;
+                document.getElementById('finalDistance').textContent = Math.floor(this.distance) + 'm';
+                
+                if (FEATURES.leaderboard) {
+                    this.uiManager.updateLeaderboard();
+                }
+            }
+            
+            showPauseScreen() {
+                document.getElementById('pauseScreen').classList.remove('hidden');
+            }
+            
+            hideAllScreens() {
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.classList.add('hidden');
+                });
+            }
+            
+            loadSettings() {
+                const settings = this.storageManager.getSettings();
+                if (settings.muted) {
+                    this.audioManager.muted = true;
+                    this.uiManager.updateMuteButton();
+                }
+            }
+        }
+
+        // =============================================================================
+        // PLAYER CLASS
+        // =============================================================================
+
+        class Player {
+            constructor(x, y) {
+                this.x = x;
+                this.startY = y;
+                this.y = y;
+                this.width = 40;
+                this.height = 40;
+                this.velocityY = 0;
+                this.onGround = false;
+                this.isSliding = false;
+                this.isDashing = false;
+                this.dashCooldown = 0;
+                this.slideHeight = 20;
+                this.normalHeight = 40;
+                
+                this.groundY = 0; // Will be set based on canvas height
+            }
+            
+            update(deltaTime, inputManager) {
+                this.groundY = window.innerHeight - GAME_CONFIG.groundHeight - this.height;
+                
+                // Handle input
+                if (inputManager.jump && this.onGround && !this.isSliding) {
+                    this.jump();
+                }
+                
+                if (inputManager.slide && this.onGround) {
+                    this.startSlide();
+                } else if (!inputManager.slide && this.isSliding) {
+                    this.endSlide();
+                }
+                
+                if (inputManager.dash && !this.isDashing && this.dashCooldown <= 0) {
+                    this.dash();
+                }
+                
+                // Update dash cooldown
+                if (this.dashCooldown > 0) {
+                    this.dashCooldown -= deltaTime;
+                }
+                
+                // Apply gravity
+                if (!this.onGround) {
+                    this.velocityY += GAME_CONFIG.gravity;
+                }
+                
+                // Update position
+                this.y += this.velocityY;
+                
+                // Ground collision
+                if (this.y >= this.groundY) {
+                    this.y = this.groundY;
+                    this.velocityY = 0;
+                    this.onGround = true;
+                    this.isDashing = false;
+                } else {
+                    this.onGround = false;
+                }
+                
+                // Update height based on sliding
+                this.height = this.isSliding ? this.slideHeight : this.normalHeight;
+                if (this.isSliding) {
+                    this.y = this.groundY + (this.normalHeight - this.slideHeight);
+                }
+            }
+            
+            jump() {
+                if (this.onGround && !this.isSliding) {
+                    this.velocityY = GAME_CONFIG.jumpPower;
+                    this.onGround = false;
+                    game.audioManager.playSound('jump');
+                }
+            }
+            
+            startSlide() {
+                this.isSliding = true;
+                this.height = this.slideHeight;
+            }
+            
+            endSlide() {
+                this.isSliding = false;
+                this.height = this.normalHeight;
+            }
+            
+            dash() {
+                this.isDashing = true;
+                this.dashCooldown = 1000; // 1 second cooldown
+                this.velocityY = -GAME_CONFIG.dashPower;
+                game.audioManager.playSound('dash');
+            }
+            
+            reset() {
+                this.y = this.startY;
+                this.velocityY = 0;
+                this.onGround = false;
+                this.isSliding = false;
+                this.isDashing = false;
+                this.dashCooldown = 0;
+                this.height = this.normalHeight;
+            }
+            
+            render(ctx, hasShield = false) {
+                const centerX = this.x + this.width / 2;
+                const centerY = this.y + this.height / 2;
+                
+                // Shield effect
+                if (hasShield) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.6;
+                    ctx.strokeStyle = '#00ffff';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, this.width / 2 + 10, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+                
+                // Player body
+                ctx.fillStyle = this.isSliding ? '#ff6b6b' : (this.isDashing ? '#ffd93d' : '#4ecdc4');
+                ctx.fillRect(this.x, this.y, this.width, this.height);
+                
+                // Player face
+                ctx.fillStyle = '#2c3e50';
+                ctx.fillRect(this.x + 8, this.y + 8, 6, 6);
+                ctx.fillRect(this.x + 26, this.y + 8, 6, 6);
+                
+                // Player mouth
+                ctx.fillRect(this.x + 15, this.y + 22, 10, 3);
+                
+                // Dash effect
+                if (this.isDashing) {
+                    ctx.fillStyle = 'rgba(255, 217, 61, 0.3)';
+                    ctx.fillRect(this.x - 20, this.y, 20, this.height);
+                }
+            }
+            
+            getCollisionRect() {
+                return {
+                    x: this.x + 2,
+                    y: this.y + 2,
+                    width: this.width - 4,
+                    height: this.height - 4
+                };
+            }
+        }
+
+        // =============================================================================
+        // GAME ENTITIES
+        // =============================================================================
+
+        class Obstacle {
+            constructor(x, y, type = 'block') {
+                this.x = x;
+                this.y = y;
+                this.type = type;
+                this.width = type === 'spike' ? 30 : 40;
+                this.height = type === 'spike' ? 60 : 40;
+                this.color = type === 'spike' ? '#e74c3c' : '#34495e';
+            }
+            
+            update(deltaTime, speed) {
+                this.x -= speed;
+            }
+            
+            render(ctx) {
+                if (this.type === 'spike') {
+                    // Draw spike
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y + this.height);
+                    ctx.lineTo(this.x + this.width / 2, this.y);
+                    ctx.lineTo(this.x + this.width, this.y + this.height);
+                    ctx.fill();
+                } else {
+                    // Draw block
+                    ctx.fillStyle = this.color;
+                    ctx.fillRect(this.x, this.y, this.width, this.height);
+                    
+                    // Add some detail
+                    ctx.strokeStyle = '#2c3e50';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(this.x, this.y, this.width, this.height);
+                }
+            }
+            
+            getCollisionRect() {
+                return {
+                    x: this.x + 2,
+                    y: this.y + 2,
+                    width: this.width - 4,
+                    height: this.height - 4
+                };
+            }
+        }
+
+        class Coin {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.width = 20;
+                this.height = 20;
+                this.collected = false;
+                this.rotation = 0;
+                this.bobOffset = Math.random() * Math.PI * 2;
+                this.magnetized = false;
+                this.targetX = x;
+                this.targetY = y;
+            }
+            
+            update(deltaTime, speed) {
+                if (!this.collected) {
+                    if (this.magnetized) {
+                        // Move towards player
+                        const dx = this.targetX - this.x;
+                        const dy = this.targetY - this.y;
+                        this.x += dx * 0.2;
+                        this.y += dy * 0.2;
+                    } else {
+                        this.x -= speed;
+                    }
+                    
+                    this.rotation += 0.1;
+                    this.y += Math.sin(this.bobOffset + this.rotation) * 0.5;
+                }
+            }
+            
+            setMagnetTarget(playerX, playerY) {
+                this.magnetized = true;
+                this.targetX = playerX;
+                this.targetY = playerY;
+            }
+            
+            render(ctx) {
+                if (this.collected) return;
+                
+                ctx.save();
+                ctx.translate(this.x + this.width / 2, this.y + this.height / 2);
+                ctx.rotate(this.rotation);
+                
+                // Coin body
+                ctx.fillStyle = '#ffd700';
+                ctx.beginPath();
+                ctx.arc(0, 0, this.width / 2, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Coin shine
+                ctx.fillStyle = '#fff';
+                ctx.beginPath();
+                ctx.arc(-4, -4, 3, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Coin border
+                ctx.strokeStyle = '#f39c12';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, 0, this.width / 2, 0, Math.PI * 2);
+                ctx.stroke();
+                
+                ctx.restore();
+            }
+            
+            getCollisionRect() {
+                return {
+                    x: this.x + 4,
+                    y: this.y + 4,
+                    width: this.width - 8,
+                    height: this.height - 8
+                };
+            }
+        }
+
+        class PowerUp {
+            constructor(x, y, type) {
+                this.x = x;
+                this.y = y;
+                this.type = type;
+                this.width = 30;
+                this.height = 30;
+                this.collected = false;
+                this.pulse = 0;
+                this.color = POWER_UP_CONFIG[type].color;
+            }
+            
+            update(deltaTime, speed) {
+                if (!this.collected) {
+                    this.x -= speed;
+                    this.pulse += 0.15;
+                }
+            }
+            
+            render(ctx) {
+                if (this.collected) return;
+                
+                const scale = 1 + Math.sin(this.pulse) * 0.1;
+                const size = this.width * scale;
+                
+                ctx.save();
+                ctx.translate(this.x + this.width / 2, this.y + this.height / 2);
+                ctx.scale(scale, scale);
+                
+                // Power-up glow
+                ctx.fillStyle = this.color + '40';
+                ctx.beginPath();
+                ctx.arc(0, 0, size / 2 + 5, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Power-up body
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.width / 2, -this.height / 2, this.width, this.height);
+                
+                // Power-up icon
+                ctx.fillStyle = '#fff';
+                ctx.font = '16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(
+                    this.type === 'magnet' ? '🧲' : '🛡️',
+                    0,
+                    5
+                );
+                
+                ctx.restore();
+            }
+            
+            getCollisionRect() {
+                return {
+                    x: this.x + 4,
+                    y: this.y + 4,
+                    width: this.width - 8,
+                    height: this.height - 8
+                };
+            }
+        }
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 10;
+                this.vy = (Math.random() - 0.5) * 10;
+                this.life = 1;
+                this.decay = 0.02;
+                this.color = color;
+                this.size = Math.random() * 4 + 2;
+            }
+            
+            update(deltaTime) {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.2; // Gravity
+                this.life -= this.decay;
+                this.size *= 0.98;
+            }
+            
+            render(ctx) {
+                if (this.life <= 0) return;
+                
+                ctx.save();
+                ctx.globalAlpha = this.life;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // =============================================================================
+        // MANAGER CLASSES
+        // =============================================================================
+
+        class InputManager {
+            constructor() {
+                this.keys = {};
+                this.jump = false;
+                this.slide = false;
+                this.dash = false;
+                
+                this.setupEventListeners();
+            }
+            
+            setupEventListeners() {
+                // Keyboard events
+                document.addEventListener('keydown', (e) => {
+                    this.keys[e.code] = true;
+                    
+                    // Prevent scrolling
+                    if (['Space', 'ArrowUp', 'ArrowDown'].includes(e.code)) {
+                        e.preventDefault();
+                    }
+                });
+                
+                document.addEventListener('keyup', (e) => {
+                    this.keys[e.code] = false;
+                });
+                
+                // Mobile touch events
+                let touchStartY = 0;
+                
+                document.addEventListener('touchstart', (e) => {
+                    touchStartY = e.touches[0].clientY;
+                }, { passive: false });
+                
+                document.addEventListener('touchmove', (e) => {
+                    if (game.gameState === 'playing') {
+                        e.preventDefault();
+                        
+                        const touchY = e.touches[0].clientY;
+                        const deltaY = touchY - touchStartY;
+                        
+                        if (deltaY > 50) { // Swipe down
+                            this.slide = true;
+                        }
+                    }
+                }, { passive: false });
+                
+                document.addEventListener('touchend', () => {
+                    this.slide = false;
+                });
+                
+                // Mobile button events
+                document.getElementById('jumpBtn').addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    this.jump = true;
+                });
+                
+                document.getElementById('jumpBtn').addEventListener('touchend', () => {
+                    this.jump = false;
+                });
+                
+                document.getElementById('slideBtn').addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    this.slide = true;
+                });
+                
+                document.getElementById('slideBtn').addEventListener('touchend', () => {
+                    this.slide = false;
+                });
+                
+                // Canvas tap for jump
+                document.getElementById('gameCanvas').addEventListener('touchstart', (e) => {
+                    if (game.gameState === 'playing') {
+                        e.preventDefault();
+                        this.jump = true;
+                        setTimeout(() => this.jump = false, 100);
+                    }
+                });
+            }
+            
+            update() {
+                // Update input states based on keys
+                this.jump = this.keys['Space'] || this.keys['ArrowUp'] || this.keys['KeyW'];
+                this.slide = this.keys['ArrowDown'] || this.keys['KeyS'];
+                this.dash = this.keys['ShiftLeft'] || this.keys['ShiftRight'];
+            }
+        }
+
+        class AudioManager {
+            constructor() {
+                this.muted = false;
+                this.sounds = {
+                    jump: this.createAudioElement('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmCCBjmf2u7BcCMHLIDB8OBRFAIVA'); // Placeholder
+                    coin: this.createAudioElement('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmCCBjmf2u7BcCMHLIDB8OBRFAIVA'); // Placeholder
+                    powerup: this.createAudioElement('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmCCBjmf2u7BcCMHLIDB8OBRFAIVA'); // Placeholder
+                    gameOver: this.createAudioElement('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmCCBjmf2u7BcCMHLIDB8OBRFAIVA'); // Placeholder
+                    dash: this.createAudioElement('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmCCBjmf2u7BcCMHLIDB8OBRFAIVA'); // Placeholder
+                    start: this.createAudioElement('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmCCBjmf2u7BcCMHLIDB8OBRFAIVA') // Placeholder
+                };
+            }
+            
+            createAudioElement(src) {
+                // Placeholder audio creation - replace with actual audio files
+                const audio = new Audio();
+                // audio.src = src; // Uncomment and use actual audio files
+                audio.volume = 0.3;
+                return audio;
+            }
+            
+            playSound(soundName) {
+                if (!FEATURES.audio || this.muted || !this.sounds[soundName]) return;
+                
+                try {
+                    const audio = this.sounds[soundName].cloneNode();
+                    audio.play().catch(() => {}); // Ignore play errors
+                } catch (e) {
+                    // Ignore audio errors
+                }
+            }
+            
+            toggleMute() {
+                this.muted = !this.muted;
+                game.storageManager.saveSetting('muted', this.muted);
+            }
+        }
+
+        class StorageManager {
+            getHighScore() {
+                return parseInt(localStorage.getItem(STORAGE_KEYS.highScore) || '0');
+            }
+            
+            saveHighScore(score) {
+                localStorage.setItem(STORAGE_KEYS.highScore, score.toString());
+            }
+            
+            getLeaderboard() {
+                const stored = localStorage.getItem(STORAGE_KEYS.leaderboard);
+                return stored ? JSON.parse(stored) : [];
+            }
+            
+            addToLeaderboard(score) {
+                const leaderboard = this.getLeaderboard();
+                leaderboard.push({
+                    score: score,
+                    date: new Date().toISOString(),
+                    difficulty: game.difficulty
+                });
+                
+                // Sort and keep top 5
+                leaderboard.sort((a, b) => b.score - a.score);
+                const topScores = leaderboard.slice(0, 5);
+                
+                localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify(topScores));
+            }
+            
+            getSettings() {
+                const stored = localStorage.getItem(STORAGE_KEYS.settings);
+                return stored ? JSON.parse(stored) : {};
+            }
+            
+            saveSetting(key, value) {
+                const settings = this.getSettings();
+                settings[key] = value;
+                localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+            }
+        }
+
+        class UIManager {
+            updateHUD() {
+                document.getElementById('score').textContent = game.score;
+                document.getElementById('coins').textContent = game.coins;
+                document.getElementById('speed').textContent = (game.speed / GAME_CONFIG.baseSpeed).toFixed(1);
+                document.getElementById('combo').textContent = game.combo;
+            }
+            
+            updateMuteButton() {
+                const muteBtn = document.getElementById('muteBtn');
+                muteBtn.textContent = game.audioManager.muted ? '🔇' : '🔊';
+            }
+            
+            updateLeaderboard() {
+                if (!FEATURES.leaderboard) return;
+                
+                const leaderboard = game.storageManager.getLeaderboard();
+                const listElement = document.getElementById('leaderboardList');
+                
+                if (leaderboard.length === 0) {
+                    listElement.innerHTML = '<div class="leaderboard-item"><span>No scores yet</span><span>-</span></div>';
+                    return;
+                }
+                
+                listElement.innerHTML = leaderboard.map((entry, index) => 
+                    `<div class="leaderboard-item">
+                        <span>#${index + 1}</span>
+                        <span>${entry.score}</span>
+                    </div>`
+                ).join('');
+            }
+        }
+
+        class PowerUpManager {
+            constructor() {
+                this.activePowerUps = {};
+            }
+            
+            activate(type) {
+                const config = POWER_UP_CONFIG[type];
+                this.activePowerUps[type] = {
+                    timeLeft: config.duration,
+                    config: config
+                };
+                
+                this.updateIndicator(type);
+            }
+            
+            update(deltaTime) {
+                Object.keys(this.activePowerUps).forEach(type => {
+                    const powerUp = this.activePowerUps[type];
+                    powerUp.timeLeft -= deltaTime;
+                    
+                    if (powerUp.timeLeft <= 0) {
+                        delete this.activePowerUps[type];
+                        this.hideIndicator(type);
+                    } else {
+                        this.updateIndicator(type);
+                    }
+                });
+            }
+            
+            isActive(type) {
+                return this.activePowerUps[type] !== undefined;
+            }
+            
+            updateIndicator(type) {
+                const indicator = document.getElementById(`${type}Indicator`);
+                const powerUp = this.activePowerUps[type];
+                
+                if (powerUp) {
+                    indicator.classList.add('active');
+                    const seconds = Math.ceil(powerUp.timeLeft / 1000);
+                    indicator.querySelector('.timer').textContent = `${seconds}s`;
+                }
+            }
+            
+            hideIndicator(type) {
+                document.getElementById(`${type}Indicator`).classList.remove('active');
+            }
+            
+            reset() {
+                this.activePowerUps = {};
+                ['magnet', 'shield'].forEach(type => this.hideIndicator(type));
+            }
+        }
+
+        class CollisionManager {
+            checkCollisions(player, entities, powerUpManager) {
+                const playerRect = player.getCollisionRect();
+                
+                // Check obstacle collisions
+                entities.obstacles.forEach(obstacle => {
+                    if (this.rectIntersects(playerRect, obstacle.getCollisionRect())) {
+                        if (!powerUpManager.isActive('shield')) {
+                            game.gameOver();
+                        }
+                    }
+                });
+                
+                // Check coin collisions
+                entities.coins = entities.coins.filter(coin => {
+                    if (this.rectIntersects(playerRect, coin.getCollisionRect())) {
+                        game.collectCoin(coin);
+                        return false;
+                    }
+                    
+                    // Magnet effect
+                    if (powerUpManager.isActive('magnet')) {
+                        const distance = this.getDistance(
+                            player.x + player.width / 2,
+                            player.y + player.height / 2,
+                            coin.x + coin.width / 2,
+                            coin.y + coin.height / 2
+                        );
+                        
+                        if (distance < POWER_UP_CONFIG.magnet.range) {
+                            coin.setMagnetTarget(
+                                player.x + player.width / 2,
+                                player.y + player.height / 2
+                            );
+                        }
+                    }
+                    
+                    return true;
+                });
+                
+                // Check power-up collisions
+                entities.powerups = entities.powerups.filter(powerup => {
+                    if (this.rectIntersects(playerRect, powerup.getCollisionRect())) {
+                        game.collectPowerUp(powerup);
+                        return false;
+                    }
+                    return true;
+                });
+            }
+            
+            rectIntersects(rect1, rect2) {
+                return rect1.x < rect2.x + rect2.width &&
+                       rect1.x + rect1.width > rect2.x &&
+                       rect1.y < rect2.y + rect2.height &&
+                       rect1.y + rect1.height > rect2.y;
+            }
+            
+            getDistance(x1, y1, x2, y2) {
+                const dx = x2 - x1;
+                const dy = y2 - y1;
+                return Math.sqrt(dx * dx + dy * dy);
+            }
+        }
+
+        class SpawnManager {
+            constructor() {
+                this.lastObstacleX = 0;
+                this.lastCoinX = 0;
+                this.lastPowerUpX = 0;
+            }
+            
+            update(speed, entities, canvasWidth) {
+                this.spawnObstacles(speed, entities, canvasWidth);
+                this.spawnCoins(speed, entities, canvasWidth);
+                
+                if (FEATURES.powerups) {
+                    this.spawnPowerUps(speed, entities, canvasWidth);
+                }
+            }
+            
+            spawnObstacles(speed, entities, canvasWidth) {
+                if (Math.random() < GAME_CONFIG.obstacleSpawnRate) {
+                    const groundY = window.innerHeight - GAME_CONFIG.groundHeight;
+                    const type = Math.random() < 0.3 ? 'spike' : 'block';
+                    
+                    let obstacleY;
+                    if (type === 'spike') {
+                        obstacleY = groundY - 60;
+                    } else {
+                        obstacleY = Math.random() < 0.5 ? groundY - 40 : groundY - 80;
+                    }
+                    
+                    entities.obstacles.push(new Obstacle(canvasWidth, obstacleY, type));
+                }
+            }
+            
+            spawnCoins(speed, entities, canvasWidth) {
+                if (Math.random() < GAME_CONFIG.coinSpawnRate) {
+                    const groundY = window.innerHeight - GAME_CONFIG.groundHeight;
+                    const coinY = groundY - 40 - Math.random() * 100;
+                    
+                    entities.coins.push(new Coin(canvasWidth, coinY));
+                }
+            }
+            
+            spawnPowerUps(speed, entities, canvasWidth) {
+                if (Math.random() < GAME_CONFIG.powerUpSpawnRate) {
+                    const groundY = window.innerHeight - GAME_CONFIG.groundHeight;
+                    const powerUpY = groundY - 60 - Math.random() * 80;
+                    const type = Math.random() < 0.5 ? 'magnet' : 'shield';
+                    
+                    entities.powerups.push(new PowerUp(canvasWidth, powerUpY, type));
+                }
+            }
+        }
+
+        // =============================================================================
+        // GAME INITIALIZATION
+        // =============================================================================
+
+        let game;
+
+        // Initialize game when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            game = new Game();
+        });
+
+        // Handle page visibility for auto-pause
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && game && game.gameState === 'playing') {
+                game.pause();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF to BMP Converter - Free AI Tools Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+</head>
+<body>
+
+  <!-- Tool built for https://freeaitoolsonline.com/ -->
+
+  <!-- Header + Supported Format Section -->
+  <section class="py-5 text-center">
+    <h2 class="mb-3">PDF to BMP Converter</h2>
+    <p class="lead">Convert your PDF pages to BMP images instantly. No registration, no upload — works directly in your browser.</p>
+    <div class="bg-light p-3 rounded mb-4 d-inline-block">
+      <strong>Supported Format:</strong> <span class="badge bg-primary">PDF</span> → <span class="badge bg-success">BMP</span>
+    </div>
+  </section>
+
+  <section class="d-flex justify-content-center mb-5 px-3">
+  <div class="upload-box text-center p-5 rounded border border-primary border-dashed w-100" style="max-width: 800px;">
+    <div class="mb-4">
+      <i class="bi bi-cloud-arrow-up" style="font-size: 2.5rem; color: #0d6efd;"></i>
+      <p class="mt-2 mb-1 fs-5 fw-semibold">Drag and drop your PDF file here</p>
+      <p class="small text-muted">or click to browse and select a file</p>
+    </div>
+
+    <input type="file" id="pdfInput" accept="application/pdf" class="form-control mb-3" />
+
+    <input type="text" id="pageSelection" class="form-control mb-3" placeholder="Enter pages to convert (e.g., 1,3 or 2-4)" />
+
+    <button id="convertBtn" class="btn btn-primary px-4 py-2 rounded-3">Convert Selected Pages</button>
+  </div>
+</section>
+
+<!-- Output -->
+<section class="px-3 mb-5">
+  <div id="outputArea" class="row justify-content-center g-3"></div>
+</section>
+
+
+  <!-- Why Choose Section -->
+  <section class="bg-light py-5 px-3 text-center">
+    <h4 class="mb-4">Why Choose Our PDF to BMP Converter</h4>
+    <div class="row justify-content-center g-3">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <i class="bi bi-shield-check fs-2 text-primary"></i>
+            <h5 class="card-title mt-3">100% Secure</h5>
+            <p class="card-text">Your files are never uploaded. Conversion happens locally in your browser.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <i class="bi bi-lightning-charge fs-2 text-primary"></i>
+            <h5 class="card-title mt-3">Fast Conversion</h5>
+            <p class="card-text">Converts PDF pages to high-quality BMP images in seconds.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <i class="bi bi-laptop fs-2 text-primary"></i>
+            <h5 class="card-title mt-3">Works Everywhere</h5>
+            <p class="card-text">Compatible with all devices and modern browsers. No software needed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section class="py-5 px-3">
+    <h4 class="text-center mb-4">Tips and Best Practices</h4>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h5 class="card-title">🧠 Conversion Tips</h5>
+            <ul>
+              <li>Use PDFs with clean layouts for optimal results.</li>
+              <li>Smaller file sizes process faster.</li>
+              <li>Preview BMP before downloading if needed.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h5 class="card-title">📁 Output Information</h5>
+            <ul>
+              <li>Each page becomes a separate BMP file.</li>
+              <li>Download links appear below automatically.</li>
+              <li>All processing is done locally and safely.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PDF to BMP Converter",
+    "applicationCategory": "Utility",
+    "operatingSystem": "All",
+    "description": "Convert PDF pages to BMP images instantly with this free browser-based tool. No uploads, fast and secure.",
+    "url": "https://freeaitoolsonline.com/pdf-to-bmp",
+    "browserRequirements": "JavaScript enabled browser"
+  }
+  </script>
+
+  <script src="script.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Text Effects Generator Online Free</title>
+  <meta name="description" content="Generate beautiful CSS text effects instantly. Customize shadows, colors, gradients, letter spacing, and more with our free CSS Text Effects Generator tool.">
+  <meta name="keywords" content="CSS text effects generator, text shadow generator, gradient text generator, CSS glow effect, CSS styling tool, free CSS generator">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+</head>
+<body style="background:#fff; font-family:'Segoe UI',sans-serif; color:#333;">
+
+  <!-- Tool Title -->
+  <header class="py-4 px-3 px-md-4">
+    <h2 class="text-center mb-4 fw-bold text-primary">CSS Text Effects Generator</h2>
+    <p class="text-center mb-0">Customize and preview stunning CSS text styles instantly</p>
+  </header>
+
+  <!-- Tool Main Section -->
+  <section class="px-3 px-md-4">
+    <div class="row g-4">
+      <!-- Input Options -->
+      <div class="col-lg-5">
+        <div class="card shadow-sm border-0 p-3">
+          <div class="card-body">
+            <h5 class="mb-3">Customize Text</h5>
+
+            <div class="mb-3">
+              <label class="form-label">Text</label>
+              <input type="text" id="inputText" class="form-control" value="Sample Text">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Font Size (px)</label>
+              <input type="range" id="fontSize" min="12" max="100" value="36" class="form-range">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Font Color</label>
+              <input type="color" id="fontColor" value="#0d6efd" class="form-control form-control-color">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Text Shadow</label>
+              <input type="text" id="textShadow" class="form-control" placeholder="e.g. 2px 2px 5px #333">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Letter Spacing (px)</label>
+              <input type="number" id="letterSpacing" class="form-control" value="1">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Text Transform</label>
+              <select id="textTransform" class="form-select">
+                <option value="none">None</option>
+                <option value="uppercase">Uppercase</option>
+                <option value="lowercase">Lowercase</option>
+                <option value="capitalize">Capitalize</option>
+              </select>
+            </div>
+
+           <div class="mb-3">
+  <label class="form-label">Background Gradient</label>
+
+  <!-- Dropdown with pre-defined gradient options -->
+  <select id="bgGradientSelect" class="form-select mb-2">
+    <option value="">-- Select a gradient --</option>
+    <option value="linear-gradient(to right, #ff7e5f, #feb47b)">Sunset</option>
+    <option value="linear-gradient(to right, #00c6ff, #0072ff)">Blue Sky</option>
+    <option value="linear-gradient(to right, #f7971e, #ffd200)">Orange Shine</option>
+    <option value="linear-gradient(to right, #a1ffce, #faffd1)">Fresh Green</option>
+    <option value="linear-gradient(to right, #667eea, #764ba2)">Purple Dream</option>
+    <option value="linear-gradient(to right, #ff512f, #dd2476)">Passion</option>
+  </select>
+
+  <!-- Input for custom gradient -->
+  <input 
+    type="text" 
+    id="bgGradient" 
+    class="form-control" 
+    placeholder="e.g. linear-gradient(to right, #ff0000, #0000ff)">
+</div>
+
+<script>
+  // When user selects a gradient, update input field
+  document.getElementById("bgGradientSelect").addEventListener("change", function() {
+    document.getElementById("bgGradient").value = this.value;
+  });
+</script>
+
+
+            <button id="generateBtn" class="btn btn-primary w-100 mt-3">Generate CSS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Output Preview -->
+      <div class="col-lg-7">
+        <div class="card shadow-sm border-0 p-3">
+          <div class="card-body text-center">
+            <h5 class="mb-3">Live Preview</h5>
+            <div id="previewArea" class="border rounded p-4" style="min-height:150px;">
+              Sample Text
+            </div>
+            <h5 class="mt-4">Generated CSS</h5>
+            <textarea id="outputCss" class="form-control mt-2" rows="6" readonly></textarea>
+            <button id="copyBtn" class="btn btn-outline-primary btn-rounded mt-3">Copy CSS</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loader -->
+    <div class="d-flex justify-content-center">
+      <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section py-5 bg-light">
+    <div class="px-3 px-md-4">
+      <div class="row">
+        <div class="col-12">
+          <h3 class="section-title text-center mb-5">Why Choose Our CSS Text Effects Generator</h3>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-lightning-charge text-primary mb-3"></i>
+              <h5 class="card-title">Instant Preview</h5>
+              <p class="card-text">See your text styles update live as you customize them.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-brush text-success mb-3"></i>
+              <h5 class="card-title">Rich Styling</h5>
+              <p class="card-text">Supports shadows, gradients, spacing, and text transformations.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-clipboard-check text-info mb-3"></i>
+              <h5 class="card-title">Copy Ready</h5>
+              <p class="card-text">One-click copy feature makes it easy to use the generated CSS.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 text-center">
+            <div class="card-body">
+              <i class="bi bi-phone text-warning mb-3"></i>
+              <h5 class="card-title">Mobile Friendly</h5>
+              <p class="card-text">The generator works seamlessly across all devices.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Use Section -->
+  <section class="how-to-section mt-5">
+    <div class="px-3 px-md-4">
+      <div class="container-fluid">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10">
+            <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+            <div class="card how-to-card">
+              <div class="card-body">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="step-item">
+                      <div class="step-number">1</div>
+                      <div class="step-content">
+                        <h5>Enter Your Text</h5>
+                        <p>Type the text you want to style in the input box.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="step-item">
+                      <div class="step-number">2</div>
+                      <div class="step-content">
+                        <h5>Customize Styles</h5>
+                        <p>Adjust font size, color, shadows, spacing, transforms, and background gradients.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="step-item">
+                      <div class="step-number">3</div>
+                      <div class="step-content">
+                        <h5>Preview in Real-Time</h5>
+                        <p>See your text style update instantly in the live preview box.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="step-item">
+                      <div class="step-number">4</div>
+                      <div class="step-content">
+                        <h5>Copy and Use</h5>
+                        <p>Click “Generate CSS” then copy the output code to use in your projects.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section mt-5 py-5 bg-light">
+    <div class="px-3 px-md-4">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <h3 class="section-title text-center mb-4">Frequently Asked Questions</h3>
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                  What can I create with this text effects generator?
+                </button>
+              </h2>
+              <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  You can create CSS text shadows, glowing effects, gradient text, letter spacing, and styled text transformations instantly with live preview.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                  Do I need coding knowledge to use this tool?
+                </button>
+              </h2>
+              <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  No coding experience is required. Simply adjust the settings, preview changes, and copy the CSS code to use directly in your projects.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                  Is this tool free and safe?
+                </button>
+              </h2>
+              <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Yes, the generator is 100% free and works directly in your browser. No data is sent to any server, ensuring privacy and security.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                  Can I use the generated CSS in any project?
+                </button>
+              </h2>
+              <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Absolutely! The generated CSS can be used in websites, apps, blogs, and any project that supports CSS styling.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "SoftwareApplication",
+    "name": "CSS Text Effects Generator",
+    "operatingSystem": "Any",
+    "applicationCategory": "WebApplication",
+    "description": "Free online CSS Text Effects Generator tool to create stunning text shadows, gradients, and styles with live preview.",
+    "url": "https://freeaitoolsonline.com/css-text-effects-generator"
+  }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

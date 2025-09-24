@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ask AI: Am I Ready for This Job?</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Ask AI: Am I Ready for This Job?",
+      "applicationCategory": "JobApplicationTool",
+      "operatingSystem": "All",
+      "description": "Assess your job readiness using AI by providing your skills and the job role. Free AI career evaluation tool.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Tool built for https://freeaitoolsonline.com/ -->
+  <section class="py-5">
+    <div class="w-100 px-3 px-md-5">
+      <h2 class="mb-3 text-center fw-bold text-primary">Ask AI: Am I Ready for This Job?</h2>
+      <p class="text-center text-muted mb-4">Find out if you're ready for your dream job. Input your skills and the job role to get AI-powered feedback.</p>
+
+      <div class="bg-white shadow rounded p-4 mb-4">
+        <div class="mb-3">
+          <label for="jobRole" class="form-label fw-semibold">Job Role:</label>
+          <input id="jobRole" class="form-control" type="text" placeholder="e.g. Front-end Developer, Marketing Manager" />
+        </div>
+
+        <div class="mb-3">
+          <label for="yourSkills" class="form-label fw-semibold">Your Skills & Experience:</label>
+          <textarea id="yourSkills" class="form-control" rows="5" placeholder="e.g. HTML, CSS, JavaScript, 2 years experience in web dev..."></textarea>
+        </div>
+
+        <button id="analyzeBtn" class="btn btn-primary w-100">Analyze My Readiness</button>
+        <div id="loaderText" class="text-center text-muted mt-3 d-none">⏳ Analyzing your job readiness...</div>
+      </div>
+
+      <div id="resultContainer" class="d-none">
+        <div class="bg-light p-4 rounded shadow-sm">
+          <h4 class="mb-3 text-primary">🔍 AI Feedback</h4>
+          <div id="analysisOutput" class="mb-3"></div>
+
+          <div class="text-center">
+            <button id="copyAnalysisBtn" class="btn btn-outline-secondary me-2">📋 Copy</button>
+            <button id="downloadAnalysisBtn" class="btn btn-outline-success">⬇️ Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Cards Section -->
+  <section class="pt-0 pb-5 bg-light">
+    <div class="w-100 px-3 px-md-5">
+      <div class="row g-4">
+        <!-- How to Use -->
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+              <h5 class="card-title text-primary fw-bold mb-3">🧭 How to Use</h5>
+              <ul class="list-unstyled fs-6">
+                <li class="mb-2">1️⃣ Enter the job role you’re aiming for.</li>
+                <li class="mb-2">2️⃣ Describe your skills, experience, certifications, etc.</li>
+                <li class="mb-2">3️⃣ Click <strong>Analyze</strong> to get AI feedback.</li>
+                <li class="mb-2">4️⃣ Copy or download your personalized evaluation.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tips & Tricks -->
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+              <h5 class="card-title text-success fw-bold mb-3">💡 Tips & Tricks</h5>
+              <ul class="list-unstyled fs-6">
+                <li class="mb-2">🎯 Mention specific tools, frameworks, or soft skills.</li>
+                <li class="mb-2">📈 Highlight achievements and measurable outcomes.</li>
+                <li class="mb-2">🧩 Include certifications or degrees related to the role.</li>
+                <li class="mb-2">🗂 Use feedback to refine your resume or interview prep.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+  <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+</body>
+</html>

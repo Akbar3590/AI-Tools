@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free PDF Crop Tool Online - Crop PDF Pages Instantly</title>
+    <meta name="description" content="Free online PDF crop tool to crop PDF pages instantly. No registration required. Crop PDF documents easily with our responsive web tool.">
+    <meta name="keywords" content="PDF crop, crop PDF online, PDF cropping tool, free PDF crop, online PDF editor">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- PDF.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    
+    <!-- Override Fetch Script -->
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+</head>
+<body>
+    <!-- Tool built for https://freeaitoolsonline.com/ -->
+    
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "PDF Crop Tool",
+        "description": "Free online tool to crop PDF pages instantly without registration. Easy to use PDF cropping tool with responsive design.",
+        "url": "https://freeaitoolsonline.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Crop PDF pages",
+            "No registration required",
+            "Free to use",
+            "Responsive design",
+            "Instant processing"
+        ]
+    }
+    </script>
+
+    <main class="w-100">
+        <!-- Main Tool Section -->
+        <section class="tool-section py-4">
+            <div class="row">
+                <div class="col-12">
+                    <header class="text-center mb-4">
+                        <h2 class="tool-title">PDF Crop Tool</h2>
+                        <p class="lead text-muted">Crop your PDF pages easily and instantly</p>
+                    </header>
+                    
+                    <!-- File Upload Area -->
+                    <div class="upload-area mb-4">
+                        <div class="upload-box text-center p-4 border border-2 border-dashed rounded">
+                            <div class="upload-icon mb-3">
+                                <svg width="48" height="48" fill="currentColor" class="text-primary" viewBox="0 0 16 16">
+                                    <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2zM9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5v2z"/>
+                                </svg>
+                            </div>
+                            <h5>Choose PDF File</h5>
+                            <p class="text-muted mb-3">Drag and drop your PDF file here or click to browse</p>
+                            <input type="file" id="pdfFileInput" accept=".pdf" class="d-none">
+                            <button type="button" class="btn btn-primary btn-rounded" onclick="document.getElementById('pdfFileInput').click()">
+                                Select PDF File
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- PDF Preview and Crop Controls -->
+                    <div id="pdfPreviewSection" class="d-none">
+                        <div class="row">
+                            <div class="col-lg-8 mb-4">
+                                <div class="pdf-preview-container">
+                                    <h5>PDF Preview</h5>
+                                    <div class="pdf-canvas-container position-relative">
+                                        <canvas id="pdfCanvas" class="border"></canvas>
+                                        <div id="cropOverlay" class="crop-overlay">
+                                            <div class="crop-handle crop-handle-nw"></div>
+                                            <div class="crop-handle crop-handle-ne"></div>
+                                            <div class="crop-handle crop-handle-sw"></div>
+                                            <div class="crop-handle crop-handle-se"></div>
+                                            <div class="crop-handle crop-handle-n"></div>
+                                            <div class="crop-handle crop-handle-s"></div>
+                                            <div class="crop-handle crop-handle-w"></div>
+                                            <div class="crop-handle crop-handle-e"></div>
+                                        </div>
+                                    </div>
+                                    <div class="page-controls mt-3 text-center">
+                                        <button type="button" class="btn btn-outline-primary btn-sm" id="prevPageBtn">Previous</button>
+                                        <span class="mx-3">Page <span id="currentPage">1</span> of <span id="totalPages">1</span></span>
+                                        <button type="button" class="btn btn-outline-primary btn-sm" id="nextPageBtn">Next</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="crop-controls">
+                                    <h5>Crop Settings</h5>
+                                    <div class="crop-instructions mb-4">
+                                        <div class="alert alert-info">
+                                            <small>
+                                                <strong>How to crop:</strong><br>
+                                                • Drag the blue rectangle to move crop area<br>
+                                                • Drag corner handles to resize<br>
+                                                • Drag edge handles to adjust width/height
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="applyToAllPages">
+                                            <label class="form-check-label" for="applyToAllPages">
+                                                Apply to all pages
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-success btn-rounded w-100 mb-2" id="cropPdfBtn">
+                                        Crop PDF
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary btn-rounded w-100" id="resetCropBtn">
+                                        Reset Crop Area
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Download Section -->
+                    <div id="downloadSection" class="d-none text-center mt-4">
+                        <div class="alert alert-success">
+                            <h5>PDF Cropped Successfully!</h5>
+                            <p>Your PDF has been cropped and is ready for download.</p>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-rounded btn-lg" id="downloadBtn">
+                            Download Cropped PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Use Section -->
+        <section class="how-to-use-section py-5 bg-light">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">How to Use the PDF Crop Tool</h3>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                                        <strong>1</strong>
+                                    </div>
+                                    <h5 class="card-title">Upload PDF</h5>
+                                    <p class="card-text">Click the upload area or drag and drop your PDF file to get started.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                                        <strong>2</strong>
+                                    </div>
+                                    <h5 class="card-title">Set Crop Area</h5>
+                                    <p class="card-text">Drag the blue rectangle to move the crop area and use the handles to resize it to select the area you want to keep.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                                        <strong>3</strong>
+                                    </div>
+                                    <h5 class="card-title">Download</h5>
+                                    <p class="card-text">Click the crop button and download your newly cropped PDF file instantly.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips and Tricks Section -->
+        <section class="tips-section py-5">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Tips and Tricks</h3>
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">
+                                        <svg width="20" height="20" fill="currentColor" class="me-2" viewBox="0 0 16 16">
+                                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                            <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+                                        </svg>
+                                        Manual Cropping
+                                    </h5>
+                                    <p class="card-text">Drag the blue crop area to move it around and use the corner and edge handles to resize precisely for professional results.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">
+                                        <svg width="20" height="20" fill="currentColor" class="me-2" viewBox="0 0 16 16">
+                                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                            <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+                                        </svg>
+                                        Multiple Pages
+                                    </h5>
+                                    <p class="card-text">Check Apply to all pages to crop all pages with the same dimensions, or crop each page individually for different results.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">
+                                        <svg width="20" height="20" fill="currentColor" class="me-2" viewBox="0 0 16 16">
+                                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                            <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+                                        </svg>
+                                        File Security
+                                    </h5>
+                                    <p class="card-text">Your PDF files are processed entirely in your browser. No files are uploaded to any server, ensuring complete privacy.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">
+                                        <svg width="20" height="20" fill="currentColor" class="me-2" viewBox="0 0 16 16">
+                                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                            <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+                                        </svg>
+                                        Best Results
+                                    </h5>
+                                    <p class="card-text">For best results, use high-quality PDF files. The tool maintains the original quality of your PDF content.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+

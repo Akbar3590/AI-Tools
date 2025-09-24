@@ -1,0 +1,83 @@
+/* Custom styles for Image Generator Tool */
+/* Tool built for https://freeaitoolsonline.com/ */
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+    background-color: #fff; /* White background */
+}
+
+/* Button customizations */
+.btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    border-radius: 8px; /* Rounded corners */
+    padding: 0.5rem 1rem; /* Medium size padding */
+}
+
+.btn-primary:hover {
+    background-color: #0a58ca;
+    border-color: #0a53be;
+}
+
+/* Section titles */
+.tool-title, .section-title {
+    color: #333;
+    font-weight: bold;
+}
+
+/* Cards for attractive design */
+.feature-card, .tip-card, .how-to-card {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.feature-icon {
+    font-size: 2rem;
+}
+
+/* Step items for How to Use */
+.step-item {
+    display: flex;
+    align-items: flex-start;
+}
+
+.step-number {
+    background-color: #0d6efd;
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.step-content h5 {
+    margin-bottom: 0.5rem;
+}
+
+/* Ensure fluid layout and 100% width usage */
+.row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.col-12 {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Mobile-first adjustments */
+@media (max-width: 576px) {
+    .px-3 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+/* Tool built for https://freeaitoolsonline.com/ */

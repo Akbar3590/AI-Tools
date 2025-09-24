@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schema Markup Generator - Free SEO Tool</title>
+    <meta name="description" content="Generate structured data schema markup for your website. Create JSON-LD schema for articles, products, local business, and more to improve SEO rankings.">
+    <meta name="keywords" content="schema markup generator, structured data, JSON-LD, SEO tool, schema.org, rich snippets">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Schema.org structured data for the tool itself -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Schema Markup Generator",
+        "description": "A free online tool to generate structured data schema markup for websites. Create JSON-LD schema for articles, products, local business, and more to improve SEO rankings.",
+        "url": "https://freeaitoolsonline.com/",
+        "applicationCategory": "SEO Tool",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "creator": {
+            "@type": "Organization",
+            "name": "Free AI Tools Online"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Main Tool Section -->
+    <section class="tool-section">
+        <div class="px-3 px-md-4">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <header class="text-center mb-4">
+                        <h2 class="tool-title">Schema Markup Generator</h2>
+                        <p class="tool-description">Generate structured data schema markup to improve your website's SEO and search engine visibility</p>
+                    </header>
+                </div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <div class="card tool-card">
+                        <div class="card-body">
+                            <!-- Schema Type Selection -->
+                            <div class="mb-4">
+                                <label for="schemaType" class="form-label">Select Schema Type</label>
+                                <select class="form-select" id="schemaType">
+                                    <option value="Article">Article</option>
+                                    <option value="Product">Product</option>
+                                    <option value="LocalBusiness">Local Business</option>
+                                    <option value="Organization">Organization</option>
+                                    <option value="Person">Person</option>
+                                    <option value="Event">Event</option>
+                                    <option value="Recipe">Recipe</option>
+                                    <option value="FAQ">FAQ</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Dynamic Form Container -->
+                            <div id="schemaForm">
+                                <!-- Form fields will be dynamically generated here -->
+                            </div>
+                            
+                            <!-- Generate Button -->
+                            <div class="text-center mb-4 mt-4">
+                                <button type="button" class="btn btn-primary btn-generate" id="generateBtn">
+                                    Generate Schema Markup
+                                </button>
+                            </div>
+                            
+                            <!-- Loader -->
+                            <div class="d-flex justify-content-center">
+                                <div id="loader" class="spinner-border text-primary mt-4 d-none" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Results Section -->
+                            <div id="resultsSection" class="d-none">
+                                <div class="mb-3">
+                                    <label for="schemaOutput" class="form-label">Generated Schema Markup (JSON-LD)</label>
+                                    <textarea class="form-control" id="schemaOutput" rows="15" readonly></textarea>
+                                </div>
+                                <div class="text-center">
+                                    <button type="button" class="btn btn-success btn-copy" id="copyBtn">
+                                        Copy to Clipboard
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips and Tricks section -->
+    <section class="tips-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title text-center mb-4">Tips and Tricks</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Complete Information</h5>
+                            <p class="card-text">Fill in as many fields as possible to create comprehensive schema markup that provides maximum value to search engines.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Test Your Schema</h5>
+                            <p class="card-text">Always validate your generated schema markup using Google's Rich Results Test tool before implementing it on your website.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Placement Matters</h5>
+                            <p class="card-text">Place the generated JSON-LD script in the head section of your HTML document for optimal search engine recognition.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use section -->
+    <section class="how-to-section mt-5">
+        <div class="px-3 px-md-4">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-10">
+                        <h3 class="section-title text-center mb-4">How to Use This Tool</h3>
+                        <div class="card how-to-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">1</div>
+                                            <div class="step-content">
+                                                <h5>Choose Schema Type</h5>
+                                                <p>Select the appropriate schema type from the dropdown menu based on your content type (Article, Product, Local Business, etc.).</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">2</div>
+                                            <div class="step-content">
+                                                <h5>Fill Required Fields</h5>
+                                                <p>Complete the form fields with accurate information about your content. Required fields are marked and must be filled.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">3</div>
+                                            <div class="step-content">
+                                                <h5>Generate Markup</h5>
+                                                <p>Click the Generate Schema Markup button to create your structured data in JSON-LD format.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="step-item">
+                                            <div class="step-number">4</div>
+                                            <div class="step-content">
+                                                <h5>Copy and Implement</h5>
+                                                <p>Copy the generated schema markup and paste it into the head section of your HTML document.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Override Fetch Script -->
+    <script src="https://freeaitoolsonline.com/cdn/overrideFetch.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+
